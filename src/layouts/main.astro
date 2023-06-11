@@ -1,5 +1,5 @@
 ---
-const { content } = Astro.props;
+const props = Astro.props;
 ---
 
 <html lang="en">
@@ -7,9 +7,19 @@ const { content } = Astro.props;
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<title>{content.title}</title>
+		<title>{props.title || "Matt Yount"}</title>
+
+		<!-- 100% privacy friendly analytics -->
+		<script async defer src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+		<noscript
+			><img
+				src="https://queue.simpleanalyticscdn.com/noscript.gif"
+				alt=""
+				referrerpolicy="no-referrer-when-downgrade"
+			/></noscript
+		>
 	</head>
-	<body>
+	<body class={props.class || undefined}>
 		<slot />
 	</body>
 </html>

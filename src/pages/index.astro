@@ -1,24 +1,46 @@
 ---
-// Component Imports
-import Button from '../components/Button.astro';
-
-// Full Astro Component Syntax:
-// https://docs.astro.build/core-concepts/astro-components/
+import Main from "../layouts/main.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro + TailwindCSS</title>
-	</head>
+<Main class="bg-black text-neutral-300">
+	<div class="text-center mx-6 pt-[30vh] text-2xl select-none cursor-default">
+		<h1 id="greeting" class="font-bold text-5xl mb-2 text-white inline-block">Loading...</h1>
+		<p>I'm still working on this site.</p>
+		<p>Maybe come back later.</p>
+		<p>- Matt</p>
+	</div>
 
-	<body>
-		<div class="grid place-items-center h-screen content-center">
-			<Button>Tailwind Button in Astro!</Button>
-			<a href="/markdown-page" class="p-4 underline">Markdown is also supported...</a>
-		</div>
-	</body>
-</html>
+	<script is:inline>
+		// shuffle-greeting.js
+		window.addEventListener("DOMContentLoaded", function () {
+			// Array of greetings
+			const greetings = ["Hi there!", "Howdy!", "Hello!", "Wassup!"];
+
+			// Randomly select a greeting
+			const randomIndex = Math.floor(Math.random() * greetings.length);
+			const selectedGreeting = greetings[randomIndex];
+
+			// Update the greeting message on the page
+			const greetingElement = document.getElementById("greeting");
+			greetingElement.textContent = selectedGreeting;
+		});
+	</script>
+
+	<script>
+		import confetti from "canvas-confetti";
+		const trigger = document.getElementById("greeting");
+
+		function confettiHandler() {
+			confetti({
+				spread: 360,
+				startVelocity: 20,
+				origin: {
+					y: 0.3,
+				},
+			});
+		}
+
+		trigger.addEventListener("mouseover", confettiHandler);
+		trigger.addEventListener("click", confettiHandler);
+	</script>
+</Main>
