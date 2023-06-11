@@ -4,33 +4,22 @@ import Main from "../layouts/main.astro";
 
 <Main class="bg-black text-neutral-300">
 	<div class="text-center mx-6 pt-[30vh] text-2xl select-none cursor-default">
-		<h1 id="greeting" class="font-bold text-5xl mb-2 text-white inline-block">Loading...</h1>
+		<h1 id="greeting" class="font-bold text-5xl mb-2 text-white inline-block cursor-pointer">👋🏻</h1>
 		<p>I'm still working on this site.</p>
 		<p>Maybe come back later.</p>
 		<p>- Matt</p>
 	</div>
 
-	<script is:inline>
-		// shuffle-greeting.js
-		window.addEventListener("DOMContentLoaded", function () {
-			// Array of greetings
-			const greetings = ["Hi there!", "Howdy!", "Hello!", "Wassup!"];
-
-			// Randomly select a greeting
-			const randomIndex = Math.floor(Math.random() * greetings.length);
-			const selectedGreeting = greetings[randomIndex];
-
-			// Update the greeting message on the page
-			const greetingElement = document.getElementById("greeting");
-			greetingElement.textContent = selectedGreeting;
-		});
-	</script>
-
 	<script>
 		import confetti from "canvas-confetti";
-		const trigger = document.getElementById("greeting");
+		const greet = document.getElementById("greeting");
+		
+		function effectHandler() {
+			const greetings = ["Hi there!", "Howdy!", "Hello!", "Wassup!"];
+			const randomIndex = Math.floor(Math.random() * greetings.length);
+			const selectedGreeting = greetings[randomIndex];
+			greet.textContent = selectedGreeting;
 
-		function confettiHandler() {
 			confetti({
 				spread: 360,
 				startVelocity: 20,
@@ -40,7 +29,6 @@ import Main from "../layouts/main.astro";
 			});
 		}
 
-		trigger.addEventListener("mouseover", confettiHandler);
-		trigger.addEventListener("click", confettiHandler);
+		greet.addEventListener("click", effectHandler);
 	</script>
 </Main>
