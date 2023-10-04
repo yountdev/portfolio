@@ -16,14 +16,14 @@ projects.trinitypools.image = screenshot_trinitypools;
 
 <Main class="bg-black text-neutral-200 mx-12">
   <div class="h-screen flex flex-col">
-    <div class="grid grid-cols-2 mt-12">
+    <div class="grid md:grid-cols-2 mt-12">
       <div>
-        <h1 class="font-semibold font-header text-9xl mb-2 text-white">
+        <h1 class="font-semibold font-header text-9xl mb-2 text-white leading-[0.8]">
           Hi, I'm Matt.
         </h1>
       </div>
       <div>
-        <p class="text-3xl text-center">I'm a web designer, but I work with all kinds of technology.</p>
+        <p class="text-3xl text-center mt-10 md:mt-0">I'm a web designer, but I work with all kinds of technology.</p>
       </div>
     </div>
     <a href="#Projects" class="mx-auto mt-auto mb-12 bottom-5">
@@ -38,7 +38,7 @@ projects.trinitypools.image = screenshot_trinitypools;
     <h1 class="font-semibold text-5xl font-header py-6" id="Projects">
       Projects
     </h1>
-    <div class="grid grid-cols-3 gap-4">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {
         Object.values(projects).map((entry) => (
           <div class="bg-white text-black p-5 rounded-xl hover:scale-105 transition-all">
@@ -47,7 +47,7 @@ projects.trinitypools.image = screenshot_trinitypools;
                 src={entry.image}
                 alt=`${entry.title} website screenshot`
 				width=450
-                class="rounded-lg"
+                class="rounded-lg w-full"
               />
             </a>
             <p class="text-xl font-medium mt-3 leading-tight">{entry.title}</p>
