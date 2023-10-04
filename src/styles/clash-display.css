@@ -1,0 +1,75 @@
+@font-face {
+  font-family: 'Clash Display';
+  src: url('../fonts/Clash Display/ClashDisplay-Variable.woff2') format('woff2'),
+       url('../fonts/Clash Display/ClashDisplay-Variable.woff') format('woff'),
+       url('../fonts/Clash Display/ClashDisplay-Variable.ttf') format('truetype');
+       font-weight: 200 700;
+       font-display: swap;
+       font-style: normal;
+}
+
+
+/* @font-face {
+  font-family: 'ClashDisplay-Extralight';
+  src: url('../fonts/Clash Display/ClashDisplay-Extralight.woff2') format('woff2'),
+       url('../fonts/Clash Display/ClashDisplay-Extralight.woff') format('woff'),
+       url('../fonts/Clash Display/ClashDisplay-Extralight.ttf') format('truetype');
+       font-weight: 200;
+       font-display: swap;
+       font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'ClashDisplay-Light';
+  src: url('../fonts/Clash Display/ClashDisplay-Light.woff2') format('woff2'),
+       url('../fonts/Clash Display/ClashDisplay-Light.woff') format('woff'),
+       url('../fonts/Clash Display/ClashDisplay-Light.ttf') format('truetype');
+       font-weight: 300;
+       font-display: swap;
+       font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'ClashDisplay-Regular';
+  src: url('../fonts/Clash Display/ClashDisplay-Regular.woff2') format('woff2'),
+       url('../fonts/Clash Display/ClashDisplay-Regular.woff') format('woff'),
+       url('../fonts/Clash Display/ClashDisplay-Regular.ttf') format('truetype');
+       font-weight: 400;
+       font-display: swap;
+       font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'ClashDisplay-Medium';
+  src: url('../fonts/Clash Display/ClashDisplay-Medium.woff2') format('woff2'),
+       url('../fonts/Clash Display/ClashDisplay-Medium.woff') format('woff'),
+       url('../fonts/Clash Display/ClashDisplay-Medium.ttf') format('truetype');
+       font-weight: 500;
+       font-display: swap;
+       font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'ClashDisplay-Semibold';
+  src: url('../fonts/Clash Display/ClashDisplay-Semibold.woff2') format('woff2'),
+       url('../fonts/Clash Display/ClashDisplay-Semibold.woff') format('woff'),
+       url('../fonts/Clash Display/ClashDisplay-Semibold.ttf') format('truetype');
+       font-weight: 600;
+       font-display: swap;
+       font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'ClashDisplay-Bold';
+  src: url('../fonts/Clash Display/ClashDisplay-Bold.woff2') format('woff2'),
+       url('../fonts/Clash Display/ClashDisplay-Bold.woff') format('woff'),
+       url('../fonts/Clash Display/ClashDisplay-Bold.ttf') format('truetype');
+       font-weight: 700;
+       font-display: swap;
+       font-style: normal;
+} */

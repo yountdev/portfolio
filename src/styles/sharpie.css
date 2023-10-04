@@ -1,0 +1,65 @@
+@font-face {
+  font-family: 'Sharpie';
+  src: url('../fonts/Sharpie/Sharpie-Variable.woff2') format('woff2'),
+       url('../fonts/Sharpie/Sharpie-Variable.woff') format('woff'),
+       url('../fonts/Sharpie/Sharpie-Variable.ttf') format('truetype');
+       font-weight: 300 900;
+       font-display: swap;
+       font-style: normal;
+}
+
+
+/* @font-face {
+  font-family: 'Sharpie-Light';
+  src: url('../fonts/Sharpie/Sharpie-Light.woff2') format('woff2'),
+       url('../fonts/Sharpie/Sharpie-Light.woff') format('woff'),
+       url('../fonts/Sharpie/Sharpie-Light.ttf') format('truetype');
+       font-weight: 300;
+       font-display: swap;
+       font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'Sharpie-Regular';
+  src: url('../fonts/Sharpie/Sharpie-Regular.woff2') format('woff2'),
+       url('../fonts/Sharpie/Sharpie-Regular.woff') format('woff'),
+       url('../fonts/Sharpie/Sharpie-Regular.ttf') format('truetype');
+       font-weight: 400;
+       font-display: swap;
+       font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'Sharpie-Bold';
+  src: url('../fonts/Sharpie/Sharpie-Bold.woff2') format('woff2'),
+       url('../fonts/Sharpie/Sharpie-Bold.woff') format('woff'),
+       url('../fonts/Sharpie/Sharpie-Bold.ttf') format('truetype');
+       font-weight: 700;
+       font-display: swap;
+       font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'Sharpie-Extrabold';
+  src: url('../fonts/Sharpie/Sharpie-Extrabold.woff2') format('woff2'),
+       url('../fonts/Sharpie/Sharpie-Extrabold.woff') format('woff'),
+       url('../fonts/Sharpie/Sharpie-Extrabold.ttf') format('truetype');
+       font-weight: 800;
+       font-display: swap;
+       font-style: normal;
+}
+
+
+@font-face {
+  font-family: 'Sharpie-Black';
+  src: url('../fonts/Sharpie/Sharpie-Black.woff2') format('woff2'),
+       url('../fonts/Sharpie/Sharpie-Black.woff') format('woff'),
+       url('../fonts/Sharpie/Sharpie-Black.ttf') format('truetype');
+       font-weight: 900;
+       font-display: swap;
+       font-style: normal;
+}
+ */
