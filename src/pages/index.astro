@@ -14,8 +14,8 @@ projects.hernandovotes.image = screenshot_hernandovotes;
 projects.trinitypools.image = screenshot_trinitypools;
 ---
 
-<Main class="bg-black text-neutral-200 mx-5 md:mx-12">
-  <div class="h-screen flex flex-col">
+<Main class="bg-black text-white mx-5 md:mx-12">
+  <div class="h-[100svh] flex flex-col">
     <div class="grid md:grid-cols-2 mt-12">
       <div>
         <h1 class="font-semibold font-header text-9xl mb-2 text-white leading-[0.8]">
@@ -23,14 +23,14 @@ projects.trinitypools.image = screenshot_trinitypools;
         </h1>
       </div>
       <div>
-        <p class="text-4xl mt-10 md:mt-0">I'm a web designer, but I work with all kinds of technology.</p>
+        <p class="text-4xl mt-8 md:mt-0">I'm a web designer, but I work with various types of technology.</p>
       </div>
     </div>
     <a href="#Projects" class="mx-auto mt-auto mb-12 bottom-5">
       <Icon
         pack="tabler"
         name="arrow-down"
-        class="h-10 w-10 bg-white text-black inline-block"
+        class="h-12 w-12 bg-white text-black inline-block p-1"
       />
     </a>
   </div>
@@ -41,19 +41,21 @@ projects.trinitypools.image = screenshot_trinitypools;
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {
         Object.values(projects).map((entry) => (
-          <div class="bg-white text-black p-5 rounded-xl hover:scale-105 transition-all">
-            <a href={entry.url}>
+		<a href={entry.url} target="_blank" rel="noopener noreferrer">
+          <div class="bg-white text-black p-5 !pt-4 rounded-xl hover:scale-105 transition-all duration-[250]">
+			<p class="text-xl mb-3 leading-tight"><span class="font-medium">{entry.title}</span>, {entry.year}</p>
               <Image
                 src={entry.image}
                 alt=`${entry.title} website screenshot`
 				width=450
                 class="rounded-lg w-full"
               />
-            </a>
-            <p class="text-xl font-medium mt-3 leading-tight">{entry.title}</p>
+
           </div>
+		</a>
         ))
       }
     </div>
+	<p class="text-center font-medium text-2xl mt-3">I've also written (confidential) multi-author blogs and business websites.</p>
   </div>
 </Main>

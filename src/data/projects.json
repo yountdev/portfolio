@@ -1,15 +1,18 @@
 {
   "photography": {
+    "year": "2023",
     "title": "Alyson Nicole Photography",
     "url": "https://alysonnicole.photography",
     "image": ""
   },
   "hernandovotes": {
-    "title": "Hernando County Supervisor of Elections Newsletter",
+    "year": "2022",
+    "title": "Hernando Votes Newsletter",
     "url": "https://web.archive.org/web/20221118163954if_/https://newsletter.hernandovotes.gov/",
     "image": ""
   },
   "trinitypools": {
+    "year": "2019",
     "title": "Pools by Trinity",
     "url": "https://pools-by-trinity.vercel.app",
     "image": ""
