@@ -7,5 +7,5 @@ module.exports = {
       script: ["Sharpie"],
     },
   },
-  plugins: [],
+  plugins: [require("@tailwindcss/typography")],
 };

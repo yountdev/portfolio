@@ -2,19 +2,11 @@
 import Main from "../layouts/main.astro";
 import { Icon } from "astro-iconify";
 import { Image } from "astro:assets";
-
-import projects from "../data/projects.json";
-
-import screenshot_photography from "../assets/Alyson Nicole Photography.png";
-import screenshot_hernandovotes from "../assets/Hernando Votes.png";
-import screenshot_trinitypools from "../assets/Trinity Pools Inc.png";
-
-projects.photography.image = screenshot_photography;
-projects.hernandovotes.image = screenshot_hernandovotes;
-projects.trinitypools.image = screenshot_trinitypools;
+import { getCollection } from 'astro:content';
+const projects = await getCollection('projects');
 ---
 
-<Main class="bg-black text-white mx-5 md:mx-12">
+<Main>
   <div class="h-[100svh] flex flex-col">
     <div class="grid md:grid-cols-2 mt-12">
       <div>
@@ -39,22 +31,19 @@ projects.trinitypools.image = screenshot_trinitypools;
       Projects
     </h1>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {
-        Object.values(projects).map((entry) => (
-		<a href={entry.url} target="_blank" rel="noopener noreferrer">
-          <div class="bg-white text-black p-5 !pt-4 rounded-xl hover:scale-105 transition-all duration-[250]">
-			<p class="text-xl mb-3 leading-tight"><span class="font-medium">{entry.title}</span>, {entry.year}</p>
-              <Image
-                src={entry.image}
-                alt={entry.title + " website screenshot"}
-				width=450
-                class="rounded-lg w-full"
-              />
-
-          </div>
-		</a>
-        ))
-      }
+    {projects.sort((a, b) => b.data.year - a.data.year).map(proj => (
+      <a href={`/projects/${proj.data.nick}`}>
+            <div class="bg-white text-black p-5 !pt-4 rounded-xl hover:scale-105 transition-all duration-[250]">
+       			 <p class="text-xl mb-3 leading-tight"><span class="font-medium">{proj.data.title}</span>, {proj.data.year}</p>
+                <Image
+                  src={proj.data.cover}
+                  alt={proj.data.title + " website screenshot"}
+                  width=450
+                  class="rounded-lg w-full"
+                />
+            </div>
+      </a>
+    ))}
     </div>
 	<p class="text-center font-medium text-2xl mt-3">I've also written (confidential) multi-author blogs and business websites.</p>
   </div>

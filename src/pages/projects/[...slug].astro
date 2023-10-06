@@ -1,0 +1,46 @@
+---
+import { getCollection } from "astro:content";
+import Main from "../../layouts/main.astro";
+import { Image } from "astro:assets";
+import { Icon } from "astro-iconify";
+
+export async function getStaticPaths() {
+  const blogEntries = await getCollection("projects");
+  return blogEntries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+---
+
+<Main>
+  <div class="max-w-screen-md mx-auto">
+    <div class="text-center font-header py-5">
+      <a href="/#Projects">
+        <Icon
+          pack="tabler"
+          name="arrow-left"
+          class="h-12 w-12 bg-white text-black inline-block p-1 mb-5"
+        />
+      </a>
+      <div class="mb-5">
+      <h1 class="text-4xl font-semibold">{entry.data.title}</h1>
+      <p class="text-lg uppercase">Built in {entry.data.year}</p>
+    </div>
+      <a href={entry.data.url} target="_blank" rel="noopener noreferrer">
+        <Image
+          src={entry.data.cover}
+          width="1000"
+          alt={entry.data.title + " website screenshot"}
+          class="mx-auto w-full rounded-xl hover:opacity-75 transition-opacity duration-300"
+        />
+      </a>
+    </div>
+    <div class="text-xl prose prose-xl prose-invert">
+      <Content />
+    </div>
+  </div>
+</Main>

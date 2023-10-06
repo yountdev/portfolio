@@ -10,8 +10,10 @@ import "../styles/clash-grotesk.css";
 
 <html lang="en">
   <Head {props} />
-  <body class={props.class || undefined}>
-    <slot />
+  <body class="bg-black text-neutral-200 mx-5 md:mx-12">
+    <div class="min-h-screen">
+      <slot />
+    </div>
     <Footer />
   </body>
 </html>
