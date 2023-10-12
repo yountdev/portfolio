@@ -13,6 +13,7 @@
     "@astrojs/markdown-remark": "^3.2.0",
     "@astrojs/mdx": "^1.1.0",
     "@astrojs/tailwind": "^5.0.0",
+    "@astrolib/seo": "^0.6.0",
     "astro": "^3.2.2",
     "astro-iconify": "^1.2.0",
     "autoprefixer": "^10.4.16",

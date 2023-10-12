@@ -1,5 +1,6 @@
 ---
 const props = Astro.props;
+import { AstroSeo } from '@astrolib/seo';
 ---
 
 <head>
@@ -22,4 +23,19 @@ const props = Astro.props;
       referrerpolicy="no-referrer-when-downgrade"
     /></noscript
   >
+
+  <AstroSeo
+    title="Matt Yount"
+    description="I'm a web designer, but I work with various types of technology."
+    openGraph={{
+      images: [
+        { 
+          url: 'https://yount.dev/og-image.jpg',
+          width: 1280,
+          height: 800,
+          type: 'image/jpeg'
+        }
+      ]
+    }}
+  />
 </head>
