@@ -38,7 +38,7 @@ Here's a simplified version of the json I was working with, but don't be fooled 
 
 To work around the extra loading time, I set all the images that weren't in the onload viewport to lazy load. While that did decrease pageload time, it also made it so that the images may not have started loading until it comes into view.
 
-This compression method also presewnts some pretty large visual issues with the logo and background upon page load. I created the logo in svg, but Gumlet is set to "compress" it to webp upon load, which creates a blank spot in the page header for a split second, and also introduces fairly significant layout shift. The background is also blank until it processes. Both of these would improve UX by a lot, I think. 
+This compression method also presents some pretty large visual issues with the logo and background upon page load. I created the logo in svg, but Gumlet is set to "compress" it to webp upon load, which creates a blank spot in the page header for a split second, and also introduces fairly significant layout shift. The background is also blank until it processes. Both of these would improve UX by a lot, I think. 
 
 The GTMetrix numbers aren't terrible though:
 
