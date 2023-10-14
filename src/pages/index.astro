@@ -1,8 +1,10 @@
 ---
 import Main from "../layouts/main.astro";
-import { Icon } from "astro-iconify";
+import Arrow from "../components/arrow.astro";
+
 import { Image } from "astro:assets";
 import { getCollection } from 'astro:content';
+
 const projects = await getCollection('projects');
 ---
 
@@ -19,11 +21,7 @@ const projects = await getCollection('projects');
       </div>
     </div>
     <a href="#Projects" class="mx-auto mt-auto mb-12 bottom-5">
-      <Icon
-        pack="tabler"
-        name="arrow-down"
-        class="h-12 w-12 bg-white text-black inline-block p-1"
-      />
+      <Arrow direction="down" />
     </a>
   </div>
   <div class="h-screen">

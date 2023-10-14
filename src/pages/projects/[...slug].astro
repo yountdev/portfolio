@@ -1,8 +1,9 @@
 ---
-import { getCollection } from "astro:content";
 import Main from "../../layouts/main.astro";
+import Arrow from "../../components/arrow.astro";
+
 import { Image } from "astro:assets";
-import { Icon } from "astro-iconify";
+import { getCollection } from "astro:content";
 
 export async function getStaticPaths() {
   const blogEntries = await getCollection("projects");
@@ -20,16 +21,12 @@ const { Content } = await entry.render();
   <div class="max-w-screen-md mx-auto">
     <div class="text-center font-header py-5">
       <a href="/#Projects">
-        <Icon
-          pack="tabler"
-          name="arrow-left"
-          class="h-12 w-12 bg-white text-black inline-block p-1 my-5"
-        />
+        <Arrow direction="left"></arrow>
       </a>
-      <div class="mb-5">
-      <h1 class="text-4xl font-semibold">{entry.data.title}</h1>
-      <p class="text-lg uppercase">Built in {entry.data.year}</p>
-    </div>
+      <div class="my-5">
+        <h1 class="text-4xl font-semibold">{entry.data.title}</h1>
+        <p class="text-lg uppercase">Built in {entry.data.year}</p>
+      </div>
       <a href={entry.data.url} target="_blank" rel="noopener noreferrer">
         <Image
           src={entry.data.cover}
@@ -39,7 +36,7 @@ const { Content } = await entry.render();
         />
       </a>
     </div>
-    <div class="text-xl prose prose-xl prose-invert">
+    <div class="text-xl prose prose-xl prose-invert prose-blockquote:font-normal prose-quoteless">
       <Content />
     </div>
   </div>

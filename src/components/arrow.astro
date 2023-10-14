@@ -1,0 +1,11 @@
+---
+import { Icon } from "astro-iconify";
+const props = Astro.props;
+const name = ("arrow-" + props.direction)
+---
+
+<Icon
+  pack="tabler"
+  name={name}
+  class="h-12 w-12 bg-white text-black inline-block p-1"
+/>
