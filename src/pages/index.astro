@@ -3,21 +3,26 @@ import Main from "../layouts/main.astro";
 import Arrow from "../components/arrow.astro";
 
 import { Image } from "astro:assets";
-import { getCollection } from 'astro:content';
+import { Icon } from "astro-iconify";
+import { getCollection } from "astro:content";
 
-const projects = await getCollection('projects');
+const projects = await getCollection("projects");
 ---
 
 <Main>
   <div class="h-[100svh] flex flex-col">
     <div class="grid md:grid-cols-2 mt-12">
       <div>
-        <h1 class="font-semibold font-header text-9xl mb-2 text-white leading-[0.8]">
+        <h1
+          class="font-semibold font-header text-9xl mb-2 text-white leading-[0.8]"
+        >
           Hi, I'm<br />Matt.
         </h1>
       </div>
       <div>
-        <p class="text-4xl mt-8 md:mt-0">I'm a web designer, but I work with various types of technology.</p>
+        <p class="text-4xl mt-8 md:mt-0">
+          I'm a web designer, but I work with various types of technology.
+        </p>
       </div>
     </div>
     <a href="#Projects" class="mx-auto mt-auto mb-12 bottom-5">
@@ -29,20 +34,30 @@ const projects = await getCollection('projects');
       Projects
     </h1>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-    {projects.sort((a, b) => b.data.year - a.data.year).map(proj => (
-      <a href={`/projects/${proj.data.nick}`}>
-            <div class="bg-white text-black p-5 !pt-4 rounded-xl hover:scale-105 transition-all duration-[250] h-full">
-       			 <p class="text-xl mb-3 leading-tight"><span class="font-medium">{proj.data.title}</span>, {proj.data.year}</p>
+      {
+        projects
+          .filter((p) => !p.data.hidden)
+          .sort((a, b) => b.data.year - a.data.year)
+          .map((proj) => (
+            <a href={`/projects/${proj.data.nick}`}>
+              <div class="bg-white text-black p-5 !pt-4 rounded-xl hover:scale-105 transition-all duration-[250] h-full">
+                <p class="text-xl mb-3 leading-tight">
+                  <span class="font-medium">{proj.data.title}</span>,{" "}
+                  {proj.data.year}
+                </p>
                 <Image
                   src={proj.data.cover}
                   alt={proj.data.title + " website screenshot"}
-                  width=450
+                  width="450"
                   class="rounded-lg w-full"
                 />
-            </div>
-      </a>
-    ))}
+              </div>
+            </a>
+          ))
+      }
     </div>
-	<p class="text-center font-medium text-2xl mt-3">I've also written (confidential) multi-author blogs and business websites.</p>
+    <p class="text-center text-2xl mt-3">
+      I've also written (confidential) multi-author blogs and business websites.
+    </p>
   </div>
 </Main>

@@ -9,6 +9,7 @@ const projectCollection = defineCollection({
       nick: z.string(),
       url: z.string().url(),
       cover: image(),
+      hidden: z.boolean().optional(),
     }),
 });
 
