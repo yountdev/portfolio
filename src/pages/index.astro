@@ -31,7 +31,7 @@ const projects = await getCollection('projects');
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
     {projects.sort((a, b) => b.data.year - a.data.year).map(proj => (
       <a href={`/projects/${proj.data.nick}`}>
-            <div class="bg-white text-black p-5 !pt-4 rounded-xl hover:scale-105 transition-all duration-[250]">
+            <div class="bg-white text-black p-5 !pt-4 rounded-xl hover:scale-105 transition-all duration-[250] h-full">
        			 <p class="text-xl mb-3 leading-tight"><span class="font-medium">{proj.data.title}</span>, {proj.data.year}</p>
                 <Image
                   src={proj.data.cover}
