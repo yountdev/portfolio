@@ -3,7 +3,7 @@ year: 2022
 title: "Hernando Votes Newsletter"
 nick: "hernandovotes"
 url: "https://newsletter.hernandovotes.gov/22Primary/"
-cover: "/src/assets/Hernando Votes.png"
+cover: "/src/assets/hernandovotes.png"
 ---
 
 import { Image } from "astro:assets";
@@ -21,26 +21,26 @@ I hadn't worked with an API on this scale yet, and it was a lot of data to sort 
 
 ```json
 {
-	"Summary": {
-		"TotalRegisteredVoters": 146758,
-		"ElectionName": "2022 Primary Election",
-		"ElectionDate": "08/23/2022",
-		"LastUpdatedTime": "2022-09-06T03:50:02.5093378+00:00",
-		"CountyName": "HERNANDO",
-		"FvrsElectionNumber": 26905
-	},
-	"PrecinctSplit": {},
-	"Location": {},
-	"HideTypes": [],
-	"Turnout": {
-		"DateType": {},
-		"PartyType": {},
-		"LocationParty": {
-			"EarlyVoting": {},
-			"ElectionDay": {},
-		},
-		"PrecinctType": {}
-	}
+  "Summary": {
+    "TotalRegisteredVoters": 146758,
+    "ElectionName": "2022 Primary Election",
+    "ElectionDate": "08/23/2022",
+    "LastUpdatedTime": "2022-09-06T03:50:02.5093378+00:00",
+    "CountyName": "HERNANDO",
+    "FvrsElectionNumber": 26905
+  },
+  "PrecinctSplit": {},
+  "Location": {},
+  "HideTypes": [],
+  "Turnout": {
+    "DateType": {},
+    "PartyType": {},
+    "LocationParty": {
+      "EarlyVoting": {},
+      "ElectionDay": {}
+    },
+    "PrecinctType": {}
+  }
 }
 ```
 
@@ -50,13 +50,13 @@ Here's a simplified version of the json I was working with, but don't be fooled 
 
 **Translation.** One of the major features was [internationalization](https://en.wikipedia.org/wiki/Internationalization_and_localization) (aka. i18n), which allowed the visitor to read the newsletter in Spanish. Each section was translated individually as components, which definitely made everything more complex in the codebase -- but it was the last step in the project, so it'd just have to be restarted for the next issue. If I were to implement a similar feature again, I'd definitely put more time into making sure the implementation was clean and easy to update for the next issue.
 
-**Fonts.** Funny enough, custom fonts presented an issue I'd never had before. I had purchased a license for the headline font (which is "MADE Outer Sans") for personal projects before, but a government license was entirely different. I sent an email to the font publisher and they gave me permission to use it for free. Nothing necessarily difficult, but I thought it was cool. 
+**Fonts.** Funny enough, custom fonts presented an issue I'd never had before. I had purchased a license for the headline font (which is "MADE Outer Sans") for personal projects before, but a government license was entirely different. I sent an email to the font publisher and they gave me permission to use it for free. Nothing necessarily difficult, but I thought it was cool.
 
-**Image compression.** At the time, I didn't feel like the Astro Images integration wasn't suitable for production, so I ended up using [Gumlet](https://www.gumlet.com/) for image optimization. Looking back, this wasn't a great solution... the images are optimized *upon request,* so it takes an extra second(ish) to load the image while Gumlet is compressing it.
+**Image compression.** At the time, I didn't feel like the Astro Images integration wasn't suitable for production, so I ended up using [Gumlet](https://www.gumlet.com/) for image optimization. Looking back, this wasn't a great solution... the images are optimized _upon request,_ so it takes an extra second(ish) to load the image while Gumlet is compressing it.
 
 To work around the extra loading time, I set all the images that weren't in the onload viewport to lazy load. While that did decrease pageload time, it also made it so that the images may not have started loading until it comes into view.
 
-This compression method also presents some pretty large visual issues with the logo and background upon page load. I created the logo in svg, but Gumlet is set to "compress" it to webp upon load, which creates a blank spot in the page header for a split second, and also introduces fairly significant layout shift. The background is also blank until it processes. Both of these would improve UX by a lot, I think. 
+This compression method also presents some pretty large visual issues with the logo and background upon page load. I created the logo in svg, but Gumlet is set to "compress" it to webp upon load, which creates a blank spot in the page header for a split second, and also introduces fairly significant layout shift. The background is also blank until it processes. Both of these would improve UX by a lot, I think.
 
 The GTMetrix numbers aren't terrible though:
 
