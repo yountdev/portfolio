@@ -21,7 +21,7 @@ const projects = await getCollection("projects");
       </div>
       <div>
         <p class="text-4xl mt-8 md:mt-0">
-          I'm a web designer, but I work with various types of technology.
+          I specialize in web design, but I work with several tech fields.
         </p>
       </div>
     </div>
@@ -30,34 +30,52 @@ const projects = await getCollection("projects");
     </a>
   </div>
   <div class="h-screen">
-    <h1 class="font-semibold text-5xl font-header py-6" id="Projects">
-      Projects
-    </h1>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {
-        projects
-          .filter((p) => !p.data.hidden)
-          .sort((a, b) => b.data.year - a.data.year)
-          .map((proj) => (
-            <a href={`/projects/${proj.data.nick}`}>
-              <div class="bg-white text-black p-5 !pt-4 rounded-xl hover:scale-105 transition-all duration-[250] h-full">
-                <p class="text-xl mb-3 leading-tight">
-                  <span class="font-medium">{proj.data.title}</span>,{" "}
-                  {proj.data.year}
-                </p>
-                <Image
-                  src={proj.data.cover}
-                  alt={proj.data.title + " website screenshot"}
-                  width="450"
-                  class="rounded-lg w-full"
-                />
-              </div>
-            </a>
-          ))
-      }
+    <div>
+      <h1 class="font-semibold text-5xl font-header py-6" id="Projects">
+        Projects
+      </h1>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {
+          projects
+            .filter((p) => !p.data.hidden)
+            .sort((a, b) => b.data.year - a.data.year)
+            .map((proj) => (
+              <a href={`/projects/${proj.data.nick}`}>
+                <div class="bg-white text-black p-5 !pt-4 rounded-xl hover:scale-105 transition-all duration-[250] h-full">
+                  <p class="text-xl mb-3 leading-tight">
+                    <span class="font-medium">{proj.data.title}</span>,{" "}
+                    {proj.data.year}
+                  </p>
+                  <Image
+                    src={proj.data.cover}
+                    alt={proj.data.title + " website screenshot"}
+                    width="450"
+                    class="rounded-lg w-full"
+                  />
+                </div>
+              </a>
+            ))
+        }
+      </div>
+      <p class="text-center text-2xl mt-3">
+        I've also written several (confidential) business websites, multi-author
+        blogs, etc.
+      </p>
     </div>
-    <p class="text-center text-2xl mt-3">
-      I've also written (confidential) multi-author blogs and business websites.
-    </p>
+    <div class="mt-24">
+      <h1 class="font-semibold text-5xl font-header py-6" id="work-with-me">
+        Book Me
+      </h1>
+      <p class="text-2xl">
+        If you'd like to work with me, feel free to send me an email: <span
+          class="inline text-xl font-mono bg-neutral-800 rounded-lg px-2 py-1"
+        >
+          booking.s0it9 (at) 8shield.net
+        </span>
+      </p>
+      <p class="italic text-xl text-neutral-400 mt-1">
+        * Make sure to replace "(at)" with @
+      </p>
+    </div>
   </div>
 </Main>
