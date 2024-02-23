@@ -19,13 +19,19 @@ const { Content } = await entry.render();
 
 <Main>
   <div class="max-w-screen-md mx-auto">
-    <div class="text-center font-header py-5">
-      <a href="/#Projects">
-        <Arrow direction="left"></arrow>
-      </a>
-      <div class="my-5">
-        <h1 class="text-4xl font-semibold">{entry.data.title}</h1>
-        <p class="text-lg uppercase">Built in {entry.data.year}</p>
+    <div class="font-header py-10">
+      <div class="flex flex-row mb-5">
+        <a href="/#Projects">
+          <Arrow direction="left" />
+        </a>
+        <div class="ml-3">
+          <h1 class="text-3xl font-semibold leading-none">
+            {entry.data.title}
+          </h1>
+          <p class="text-lg uppercase leading-none tracking-wide">
+            Built in {entry.data.year}
+          </p>
+        </div>
       </div>
       <a href={entry.data.url} target="_blank" rel="noopener noreferrer">
         <Image
@@ -36,7 +42,9 @@ const { Content } = await entry.render();
         />
       </a>
     </div>
-    <div class="text-xl prose prose-xl prose-invert prose-blockquote:font-normal prose-quoteless">
+    <div
+      class="text-xl prose prose-xl prose-invert prose-blockquote:font-normal prose-quoteless prose-headings:font-header"
+    >
       <Content />
     </div>
   </div>
