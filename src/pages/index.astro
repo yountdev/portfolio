@@ -31,8 +31,11 @@ const projects = await getCollection("projects");
   </div>
   <div class="h-screen">
     <div>
-      <h1 class="font-semibold text-5xl font-header py-6" id="Projects">
-        Projects
+      <h1
+        class="font-semibold text-5xl font-header py-6 text-white"
+        id="Projects"
+      >
+        My Work
       </h1>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {
@@ -56,11 +59,19 @@ const projects = await getCollection("projects");
               </a>
             ))
         }
+
+        <div
+          class="bg-neutral-800 text-neutral-100 border-white border-4 p-5 !pt-4 rounded-xl h-full"
+        >
+          <p class="text-2xl mb-3 leading-tight font-semibold">
+            And more...
+            <p class="text-xl mt-3">
+              I've also been contracted to create a range of (non-disclosure)
+              websites, including business pages and fully-featured blogs.
+            </p>
+          </p>
+        </div>
       </div>
-      <p class="text-center text-2xl mt-3">
-        I've also written a handful of (non-disclosure) business websites, multi-author
-        blogs, etc.
-      </p>
     </div>
   </div>
 </Main>
