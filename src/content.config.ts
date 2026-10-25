@@ -8,6 +8,9 @@ const projectCollection = defineCollection({
     z.object({
       year: z.number(),
       title: z.string(),
+      description: z.string(),
+      // Lower ranks are shown first and larger on the homepage
+      rank: z.number().optional(),
       nick: z.string(),
       url: z.string().url(),
       cover: image(),

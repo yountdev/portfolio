@@ -5,14 +5,20 @@ import Footer from "../components/vital/Footer.astro";
 import "../styles/global.css";
 import "../styles/clash-display.css";
 import "../styles/clash-grotesk.css";
+import "../styles/source-serif.css";
+
+// body and main are flex columns: WebKit paints selection gap fills (wide bands
+// between selected blocks) only inside normal block containers
 ---
 
 <html lang="en">
   <Head {title} {description} />
-  <body class="bg-black text-neutral-200 mx-5 md:mx-12">
-    <div class="min-h-screen">
+  <body
+    class="flex flex-col bg-ink text-neutral-200 px-5 md:px-12 overflow-x-clip"
+  >
+    <main class="flex flex-col min-h-screen">
       <slot />
-    </div>
+    </main>
     <Footer />
     <noscript
       ><img

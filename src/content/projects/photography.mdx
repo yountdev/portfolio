@@ -2,6 +2,8 @@
 year: 2023
 title: "Alyson Nicole Photography"
 nick: "photography"
+description: "A fast, image-heavy portfolio with a mosaic gallery, price list, and email contact form."
+rank: 2
 url: "https://alysonnicole.photography"
 cover: "../../assets/photography.png"
 ---
@@ -9,22 +11,13 @@ cover: "../../assets/photography.png"
 import { Image } from "astro:assets";
 import photography_gtmetrix from "../../assets/photography-gtmetrix.jpg";
 
-This website I made for a photographer, to showcase photos and list
-prices. It features a logo I designed, a responsive mosaic of photos, and
-an HTML form which sends responses via email.
+I made this website for a photographer to showcase photos and list prices. It features a logo I designed, a responsive mosaic of photos, and an HTML form that sends responses by email.
 
 ## What was challenging?
 
-**Keeping recurring costs down.** One of
-the goals of this project was to minimize recurring costs, especially for
-image compression and web hosting. I used Astro Assets to compress photos
-at buildtime, and I used Vercel to host the site which is free since the
-site is static. As a result, costs are $0/mo.
+**Keeping recurring costs down.** One goal was to minimize ongoing costs, especially for image compression and hosting. I used Astro Assets to compress photos at build time, and I host the site on Vercel, which is free for a static site. As a result, it costs $0/mo.
 
-**Lowering pageload times.** Since the site
-is so image-heavy, keeping pageload speeds fast was a little more
-difficult than usual. The images on the site were compressed to a total
-size of about 1MB.
+**Lowering page load times.** The site is image-heavy, so keeping it fast took more care than usual. The images are compressed to about 1MB in total.
 
 <Image
   src={photography_gtmetrix}
@@ -32,26 +25,10 @@ size of about 1MB.
   class="rounded-lg !my-5"
 />
 
-The site loads the viewport in about half a second, and the full page in
-746ms. The structure metric takes a hit because GTMetrix is encouraging
-enabling Keep-Alive, which isn't an option for Vercel.
+The viewport loads in about half a second, and the full page in 746ms. The structure score takes a hit because GTmetrix recommends enabling Keep-Alive, which Vercel doesn't allow.
 
-**Image compression.** I had used Gumlet
-for image compression in the past (which requests an API for compression
-real-time), but I wasn't happy with those loading speeds, and I wanted to
-rely on less external services. During development and the following
-improvements, Astro was replacing its Astro/Image plugin for an
-experimental Astro:Assets feature, so there were several changes in usage
-that I had to adapt to — in addition to learning an entirely new way to
-perform image compression.
+**Image compression.** I had used Gumlet for image compression in the past, which optimizes each image in real time through an API. I wasn't happy with the loading speeds, and I wanted to rely on fewer external services. Midway through the project, Astro replaced its image plugin with a new one, Astro Assets, so I had to adapt my code and learn a different way of compressing images.
 
-**The contact form.** My goal was to have a
-custom-styled form that just sent response data through email. I tested
-several options, including FormSpree and FormSubmit. I had implemented a
-honeypot, but I quickly realized that I'd need more protection against
-spam — within a day, the receiving email box filled with robot messages in
-foreign languages. I landed with FormCarry, and implemented hCaptcha to
-prevent robots form filling the form. Neither of these services cause any
-additional costs, at least at this scale.
+**The contact form.** I wanted a custom-styled form that simply sent responses by email. I tested several options, including FormSpree and FormSubmit. I added a honeypot, but it wasn't enough: within a day, the inbox filled with robot messages in foreign languages. I ended up with FormCarry and added hCaptcha to block bots. Neither service costs anything at this scale.
 
 See it in action: [alysonnicole.photography](https://alysonnicole.photography/)

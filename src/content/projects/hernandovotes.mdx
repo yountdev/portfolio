@@ -2,22 +2,22 @@
 year: 2022
 title: "Hernando Votes Newsletter"
 nick: "hernandovotes"
-url: "https://newsletter.hernandovotes.gov/22Primary/"
+description: "A bilingual newsletter site that turns live election data into charts and stats."
+rank: 1
+url: "https://hcsoe-newsletter-project.vercel.app"
 cover: "../../assets/hernandovotes.png"
 ---
 
 import { Image } from "astro:assets";
 import hernandovotes_gtmetrix from "../../assets/hernandovotes-gtmetrix.jpg";
 
-> Please note that the linked page has undergone very slight modifications since my involvement in the project to accommodate new issues of the newsletter. For a carbon copy of the site as I created it, refer to the (much slower and unoptimized) [archive.org version](https://web.archive.org/web/20221118163954/https://newsletter.hernandovotes.gov/).
+I made this single-page website for the Hernando County Supervisor of Elections. They had been publishing a pdf newsletter regularly, and distributing it digitally. Since it wasn't being printed anyway, I figured it would work better as a website. It was my first big project with Astro, and I learned a lot from it.
 
-I made this single-page website for the Hernando County Supervisor of Elections. They had been publishing a pdf newsletter regularly, and distributing it digitally... I figured since it wouldn't be printed anyway, it'd be better as a website. It was my first big project with Astro, and I definitely learned a lot from it.
-
-## What did you learn?
+## What was challenging?
 
 **Data manipulation.** I was digging through the main [hernandovotes.gov](https://hernandovotes.gov/) website and found that there are dynamically updated election stats throughout the site. By searching through the source files and network requests, I found that all this data comes from one source, which is public (albeit hidden in the source code).
 
-I hadn't worked with an API on this scale yet, and it was a lot of data to sort through, so that was a big deal at the time. All of the stats in the newsletter is pulled from the json, most have to be calculated from the mass of data in the file.
+I hadn't worked with an API on this scale before, and there was a lot of data to sort through, so it was a big step at the time. All of the stats in the newsletter are pulled from the json, most have to be calculated from the mass of data in the file.
 
 ```json
 {
@@ -44,21 +44,21 @@ I hadn't worked with an API on this scale yet, and it was a lot of data to sort 
 }
 ```
 
-Here's a simplified version of the json I was working with, but don't be fooled - the original was almost 900 lines long. The output data is placed in cards or charts, which are built using components.
+This is a simplified version of the JSON I worked with. The original was almost 900 lines long. The output data is placed in cards or charts, which are built using components.
 
-**Charts.** I knew that I wanted to display data visually too, somehow. I landed with [Chart.js](https://www.chartjs.org/) to accomplish this, which creates interactive HTML5 charts. I also added a noscript backup, in case the browser had Javascript disabled, so the charts could be loaded via image. I hadn't worked with charts before, so this was definitely a learning experience.
+**Charts.** I also wanted to show the data visually, so I used [Chart.js](https://www.chartjs.org/), which creates interactive HTML5 charts. I also added a noscript backup, in case the browser had Javascript disabled, so the charts could be loaded via image. I hadn't worked with charts before, so there was a lot to learn.
 
-**Translation.** One of the major features was [internationalization](https://en.wikipedia.org/wiki/Internationalization_and_localization) (aka. i18n), which allowed the visitor to read the newsletter in Spanish. Each section was translated individually as components, which definitely made everything more complex in the codebase -- but it was the last step in the project, so it'd just have to be restarted for the next issue. If I were to implement a similar feature again, I'd definitely put more time into making sure the implementation was clean and easy to update for the next issue.
+**Translation.** One of the major features was [internationalization](https://en.wikipedia.org/wiki/Internationalization_and_localization) (aka. i18n), which allowed the visitor to read the newsletter in Spanish. Each section was translated individually as components, which made the codebase more complex. Since translation was the last step, it had to be redone for every new issue. If I built something similar again, I'd spend more time making it clean and easy to update.
 
-**Fonts.** Funny enough, custom fonts presented an issue I'd never had before. I had purchased a license for the headline font (which is "MADE Outer Sans") for personal projects before, but a government license was entirely different. I sent an email to the font publisher and they gave me permission to use it for free. Nothing necessarily difficult, but I thought it was cool.
+**Fonts.** Custom fonts raised a licensing question I hadn't faced before. I already had a personal license for the headline font (MADE Outer Sans), but a government project needs a different one. I emailed the publisher, and they gave me permission to use it for free. It was an easy fix, but a good reminder to check licenses early.
 
-**Image compression.** At the time, I didn't feel like the Astro Images integration wasn't suitable for production, so I ended up using [Gumlet](https://www.gumlet.com/) for image optimization. Looking back, this wasn't a great solution... the images are optimized _upon request,_ so it takes an extra second(ish) to load the image while Gumlet is compressing it.
+**Image compression.** At the time, I didn't think Astro's image integration was ready for production, so I used [Gumlet](https://www.gumlet.com/) for image optimization. Looking back, this wasn't a great solution. Gumlet optimizes each image on request, so every image takes an extra second or so to load.
 
-To work around the extra loading time, I set all the images that weren't in the onload viewport to lazy load. While that did decrease pageload time, it also made it so that the images may not have started loading until it comes into view.
+To work around the delay, I lazy-loaded every image outside the first screen. That shortened the page load, but it also meant images didn't start loading until they came into view.
 
-This compression method also presents some pretty large visual issues with the logo and background upon page load. I created the logo in svg, but Gumlet is set to "compress" it to webp upon load, which creates a blank spot in the page header for a split second, and also introduces fairly significant layout shift. The background is also blank until it processes. Both of these would improve UX by a lot, I think.
+This approach also causes visible glitches on page load. I made the logo as an SVG, but Gumlet converts it to WebP, which leaves a blank spot in the header for a moment and shifts the layout. The background is also blank until it finishes processing. Fixing both would noticeably improve the experience.
 
-The GTMetrix numbers aren't terrible though:
+The GTmetrix numbers are still decent:
 
 <Image
   src={hernandovotes_gtmetrix}
@@ -66,4 +66,4 @@ The GTMetrix numbers aren't terrible though:
   class="rounded-lg !my-5"
 />
 
-Visit an archive of the project: [newsletter.hernandovotes.gov](https://newsletter.hernandovotes.gov/22Primary/)
+Visit an archive of the project: [hcsoe-newsletter-project.vercel.app](https://hcsoe-newsletter-project.vercel.app)

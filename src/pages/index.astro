@@ -1,79 +1,118 @@
 ---
 import Main from "../layouts/main.astro";
-import Arrow from "../components/arrow.astro";
 
-import { Image } from "astro:assets";
-import { Icon } from "astro-iconify";
-import { getCollection } from "astro:content";
+import ProjectCard from "../components/ProjectCard.astro";
+import { getVisibleProjects, pad } from "../lib/projects";
 
-const projects = await getCollection("projects");
+const projects = await getVisibleProjects();
+const years = projects.map((p) => p.data.year);
+
+// The top project gets the full width, the next two get big cards
+const variantFor = (i: number): "feature" | "large" | "compact" =>
+  i === 0 ? "feature" : i < 3 ? "large" : "compact";
+
+// Pulled from the case studies, so every item is something I've shipped
+const stack = [
+  "Astro",
+  "Tailwind CSS",
+  "Javascript",
+  "Version Control",
+  "Performance",
+  "Accessibility",
+  "Chart.js",
+  "Internationalization",
+  "Image optimization",
+];
 ---
 
 <Main>
-  <div class="h-[100svh] flex flex-col">
-    <div class="grid md:grid-cols-2 mt-12">
-      <div>
-        <h1
-          class="font-semibold font-header text-9xl mb-2 text-white leading-[0.8]"
-        >
-          Hi, I'm<br />Matt.
-        </h1>
-      </div>
-      <div>
-        <p class="text-4xl mt-8 md:mt-0">
-          I specialize in web design, but I work with a variety of IT systems.
-        </p>
-      </div>
-    </div>
-    <a
-      href="#Projects"
-      aria-label="Scroll to my work"
-      class="mx-auto mt-auto mb-12 bottom-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+  <section class="flex flex-col pt-6 md:pt-8 pb-20 md:pb-28">
+    <div
+      class="flex justify-between gap-4 border-b border-neutral-800 pb-4 mb-10 md:mb-14 font-mono text-xs uppercase tracking-[0.2em] text-neutral-400"
     >
-      <Arrow direction="down" />
-    </a>
-  </div>
-  <div class="min-h-screen">
-    <div>
-      <h2
-        class="font-semibold text-5xl font-header py-6 text-white"
-        id="Projects"
-      >
-        My Work
-      </h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {
-          projects
-            .filter((p) => !p.data.hidden)
-            .sort((a, b) => b.data.year - a.data.year)
-            .map((proj) => (
-              <a href={`/projects/${proj.data.nick}`}>
-                <div class="bg-white text-black p-5 !pt-4 rounded-xl hover:scale-105 transition-all duration-[250ms] h-full">
-                  <p class="text-xl mb-3 leading-tight">
-                    <span class="font-medium">{proj.data.title}</span>,{" "}
-                    {proj.data.year}
-                  </p>
-                  <Image
-                    src={proj.data.cover}
-                    alt={proj.data.title + " website screenshot"}
-                    width="450"
-                    class="rounded-lg w-full"
-                  />
-                </div>
-              </a>
-            ))
-        }
-
-        <div
-          class="bg-neutral-800 text-neutral-100 border-white border-4 p-5 !pt-4 rounded-xl h-full"
-        >
-          <p class="text-2xl mb-3 leading-tight font-semibold">And more...</p>
-          <p class="text-xl mt-3">
-            I've also been contracted to create a range of (non-disclosure)
-            websites, including business pages and fully-featured blogs.
-          </p>
-        </div>
-      </div>
+      <span>Matt Yount</span>
+      <span class="hidden sm:inline">Web design &amp; IT support</span>
+      <span>{Math.min(...years)}&ndash;CURRENT</span>
     </div>
+    <h1
+      class="font-header font-semibold text-white leading-[0.82] tracking-[-0.03em] text-[clamp(4.5rem,17vw,16rem)]"
+    >
+      <span class="reveal block">Hi, I'm</span>
+      <span class="reveal block" style="--d: 90ms"
+        >Matt<span class="text-accent">.</span></span
+      >
+    </h1>
+    <div class="grid md:grid-cols-12 mt-10 md:mt-14">
+      <p
+        class="reveal md:col-start-6 md:col-span-7 text-2xl md:text-4xl leading-snug"
+        style="--d: 180ms"
+      >
+        I do IT support by day, and I've <span class="text-accent"
+          >designed and built websites</span
+        > for clients along the way.
+      </p>
+    </div>
+  </section>
+
+  <div
+    class="-mx-5 md:-mx-12 -rotate-2 bg-accent text-black py-3 md:py-4 overflow-hidden"
+  >
+    <p class="sr-only">Tools and skills: {stack.join(", ")}</p>
+    <div class="marquee-track" aria-hidden="true">
+      {
+        [0, 1].map(() => (
+          <ul class="flex shrink-0">
+            {stack.map((item) => (
+              <li class="font-header font-semibold uppercase text-xl md:text-3xl whitespace-nowrap px-6 md:px-8 flex items-center gap-12 md:gap-16">
+                {item}
+                <span class="text-base" aria-hidden="true">
+                  &#10038;
+                </span>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+    <script is:inline>
+      // Shuffle the ticker on each visit; both copies get the same order so the loop stays seamless
+      (() => {
+        const lists = document.querySelectorAll(".marquee-track ul");
+        const count = lists[0].children.length;
+        const order = Array.from({ length: count }, (_, i) => i);
+        for (let i = count - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        lists.forEach((ul) => {
+          const items = Array.from(ul.children);
+          order.forEach((i) => ul.appendChild(items[i]));
+        });
+      })();
+    </script>
   </div>
+
+  <section id="Projects" class="pt-28 md:pt-36 scroll-mt-6">
+    <div
+      class="flex items-end justify-between gap-4 border-b border-neutral-800 pb-4 mb-10"
+    >
+      <h2
+        class="font-header font-semibold text-white text-5xl md:text-7xl leading-none tracking-[-0.02em]"
+      >
+        Selected Work
+      </h2>
+      <span class="font-mono text-sm text-neutral-400"
+        >({pad(projects.length)})</span
+      >
+    </div>
+    <ol class="grid sm:grid-cols-2 gap-x-6 gap-y-14 md:gap-x-10 md:gap-y-20">
+      {
+        projects.map((proj, i) => (
+          <li class:list={[i === 0 && "sm:col-span-2"]}>
+            <ProjectCard project={proj} index={i} variant={variantFor(i)} />
+          </li>
+        ))
+      }
+    </ol>
+  </section>
 </Main>

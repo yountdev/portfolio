@@ -1,0 +1,96 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { pad } from "../lib/projects";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  index: number;
+  variant: "feature" | "large" | "compact";
+}
+
+const { project, index, variant } = Astro.props;
+const { title, description, year, cover, nick } = project.data;
+
+const sizes = {
+  feature: { width: 1200, title: "text-4xl md:text-6xl" },
+  large: { width: 800, title: "text-3xl md:text-4xl" },
+  compact: { width: 400, title: "text-xl md:text-2xl" },
+}[variant];
+---
+
+<a
+  href={`/projects/${nick}`}
+  class:list={[
+    "group rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-accent",
+    variant === "feature" && "block lg:grid lg:grid-cols-12 lg:gap-10 lg:items-end",
+    variant === "large" && "block",
+    variant === "compact" && "flex gap-5 items-center",
+  ]}
+>
+  <div
+    class:list={[
+      "relative overflow-hidden rounded-xl bg-neutral-900 ring-1 ring-neutral-800",
+      variant === "feature" && "lg:col-span-8",
+      variant === "compact" && "w-2/5 shrink-0",
+    ]}
+  >
+    <Image
+      src={cover}
+      alt={title + " website screenshot"}
+      width={sizes.width}
+      loading={index < 3 ? "eager" : "lazy"}
+      class="w-full aspect-[16/10] object-cover object-top transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
+      style={`view-transition-name: cover-${nick}`}
+    />
+    {
+      variant !== "compact" && (
+        <span
+          class="absolute top-4 right-4 size-11 rounded-full bg-accent text-black grid place-items-center text-xl opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition duration-300"
+          aria-hidden="true"
+        >
+          &#8599;
+        </span>
+      )
+    }
+  </div>
+
+  <div
+    class:list={[
+      "min-w-0",
+      variant === "feature" && "mt-6 lg:mt-0 lg:col-span-4 lg:pb-2",
+      variant === "large" && "mt-5",
+    ]}
+  >
+    <div
+      class="flex justify-between gap-4 font-mono text-sm text-neutral-400"
+    >
+      <span>{pad(index + 1)}</span>
+      <span>{year}</span>
+    </div>
+    <h3
+      class:list={[
+        "font-header font-semibold text-white group-hover:text-accent transition-colors leading-[0.95] tracking-[-0.01em] mt-2",
+        sizes.title,
+      ]}
+    >
+      {title}
+    </h3>
+    <p
+      class:list={[
+        "text-neutral-300 leading-relaxed tracking-[0.01em] mt-2 max-w-prose",
+        variant === "feature" && "text-lg md:text-xl mt-4",
+        variant === "compact" && "text-sm md:text-base",
+      ]}
+    >
+      {description}
+    </p>
+    {
+      variant === "feature" && (
+        <span class="inline-flex items-center gap-2 mt-6 font-mono text-xs uppercase tracking-[0.2em] text-accent">
+          Read the case study <span aria-hidden="true">&rarr;</span>
+        </span>
+      )
+    }
+  </div>
+</a>

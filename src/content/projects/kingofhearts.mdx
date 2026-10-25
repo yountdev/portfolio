@@ -2,8 +2,38 @@
 year: 2024
 title: "King of Hearts Studios"
 nick: "kingofhearts"
-url: "https://kingofheartsstudios.com/"
+description: "A one-page home for a student-run podcast, with every platform and the latest episode in one place."
+rank: 5
+url: "https://king-of-hearts.vercel.app"
 cover: "../../assets/kingofhearts.png"
 ---
 
-_This page isn't complete yet! Check back later._
+This is a single-page website I made for King of Hearts Studios, a podcast run by two college students. They needed a simple home base to point listeners to, rather than a pile of social media links.
+
+## What was the goal?
+
+A podcast is spread across a lot of platforms, so the goal was one page that gets someone from "what is this?" to pressing play in a single scroll.
+
+**A hero that sets the tone.** The page opens on a full-screen photo of a studio microphone behind a dark gradient, with the logo and the five platform links (YouTube, Instagram, Apple Podcasts, TikTok, and Spotify) pinned right at the bottom. Anyone who just wants to listen on their app of choice can do it without scrolling.
+
+**Always up to date.** Instead of a hand-picked video, the page embeds the show's YouTube playlist, so the newest episode shows up on its own. The hosts never have to touch the site when they publish a new one.
+
+**A personal touch.** The site puts faces to the show with a bio and photo for each of the two hosts. The warm serif typeface (self-hosted, so there's no third-party font request) and the dark theme give it a more editorial feel than a typical podcast template.
+
+**One clear ask.** The only call to action is a single button to a giving page for anyone who wants to support the show.
+
+## How was it built?
+
+The site is built with Astro and hosted on Vercel. Since it's entirely static, hosting costs $0/mo, which matters for a small independent project. It ships zero JavaScript of its own, and styling comes from a single 2.9KB stylesheet.
+
+Images are served as compressed WebP using Astro Assets: the logo is about 20KB, and each host photo is about 12KB. The social icons are inlined SVGs from [Simple Icons](https://simpleicons.org/), so there are no icon fonts or extra requests. The latest episodes come from an embedded YouTube playlist, which is lazy-loaded so it doesn't slow down the initial page.
+
+## How fast is it?
+
+I ran the site through Lighthouse, and my first pass found a few problems. On mobile it scored 76 for performance and 83 for accessibility, and the largest paint took 5.8s on Lighthouse's throttled connection. The biggest culprit was the hero background: a 685KB image that was loading at nearly twice the size it needed to be.
+
+**Fixing the hero image.** I resized it and re-encoded it at a lower quality. It's behind a dark gradient anyway, so the difference isn't visible, and it dropped from 685KB to 110KB. I also gave the logo (the largest visible element) a high fetch priority so it isn't competing with the background.
+
+**Fixing accessibility.** The icon-only social links had no labels for screen readers, so I added them. I also wrapped the page content in a proper `main` landmark and brightened two low-contrast text colors.
+
+After those changes, the live site scores 100 for performance, 100 for accessibility, and 100 for SEO on both mobile and desktop, with 96 for best practices. On mobile, the first paint is 0.9s and the largest paint is 1.0s, with zero layout shift and zero blocking time. Most of the remaining page weight isn't mine: about 800KB comes from the YouTube player.

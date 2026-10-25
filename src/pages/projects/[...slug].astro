@@ -1,54 +1,90 @@
 ---
 import Main from "../../layouts/main.astro";
-import Arrow from "../../components/arrow.astro";
 
 import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
+import { getVisibleProjects, pad } from "../../lib/projects";
 
 export async function getStaticPaths() {
-  const blogEntries = await getCollection("projects");
-  return blogEntries.map((entry) => ({
-    params: { slug: entry.id },
-    props: { entry },
-  }));
+  const all = await getCollection("projects");
+  const visible = await getVisibleProjects();
+  return all.map((entry) => {
+    const i = visible.findIndex((p) => p.id === entry.id);
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        index: i === -1 ? null : i + 1,
+      },
+    };
+  });
 }
 
-const { entry } = Astro.props;
+const { entry, index } = Astro.props;
 const { Content } = await render(entry);
 ---
 
 <Main
   title={`${entry.data.title} | Matt Yount`}
-  description={`${entry.data.title}, a website built in ${entry.data.year}.`}
+  description={entry.data.description}
 >
-  <div class="max-w-screen-md mx-auto">
-    <div class="font-header py-10">
-      <div class="flex flex-row mb-5">
-        <a href="/#Projects" aria-label="Back to my work">
-          <Arrow direction="left" />
-        </a>
-        <div class="ml-3">
-          <h1 class="text-3xl font-semibold leading-none">
-            {entry.data.title}
-          </h1>
-          <p class="text-lg uppercase leading-[1.1] tracking-wide">
-            Built in {entry.data.year}
-          </p>
-        </div>
-      </div>
-      <a href={entry.data.url} target="_blank" rel="noopener noreferrer">
-        <Image
-          src={entry.data.cover}
-          width="1000"
-          alt={entry.data.title + " website screenshot"}
-          class="mx-auto w-full rounded-xl hover:opacity-75 transition-opacity duration-300"
-        />
-      </a>
-    </div>
+  <article class="flex flex-col pt-6 md:pt-8">
     <div
-      class="text-xl prose prose-xl prose-invert prose-blockquote:font-normal prose-quoteless prose-headings:font-header"
+      class="flex justify-between gap-4 border-b border-neutral-800 pb-4 font-mono text-xs uppercase tracking-[0.2em] text-neutral-400"
+    >
+      <a href="/#Projects" class="hover:text-accent transition-colors"
+        >&larr; All work</a
+      >
+      <span>{index && `${pad(index)} / `}{entry.data.year}</span>
+    </div>
+
+    <h1
+      class="reveal font-header font-semibold text-white leading-[0.88] tracking-[-0.03em] text-[clamp(3rem,10vw,9rem)] mt-10 md:mt-14"
+    >
+      {entry.data.title}
+    </h1>
+
+    <div class="grid md:grid-cols-12 gap-6 mt-8 md:mt-10 items-end">
+      <p
+        class="reveal md:col-span-8 text-xl md:text-2xl leading-relaxed tracking-[0.01em] text-neutral-300"
+        style="--d: 90ms"
+      >
+        {entry.data.description}
+      </p>
+      <div class="reveal md:col-span-4 md:text-right" style="--d: 180ms">
+        <a
+          href={entry.data.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full bg-accent text-black font-header font-semibold text-lg px-6 py-3 hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        >
+          Visit site <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+
+    <a
+      href={entry.data.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="block mt-12 md:mt-16"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <Image
+        src={entry.data.cover}
+        width="1600"
+        loading="eager"
+        alt=""
+        class="w-full rounded-2xl ring-1 ring-neutral-800"
+        style={`view-transition-name: cover-${entry.data.nick}`}
+      />
+    </a>
+
+    <div
+      class="case-study w-full max-w-screen-md mx-auto mt-16 md:mt-24 font-text text-xl prose prose-xl prose-invert [--tw-prose-invert-body:var(--color-neutral-300)] [--tw-prose-invert-bold:#fff] prose-p:leading-[1.7] prose-li:leading-[1.7] prose-p:tracking-normal prose-blockquote:font-normal prose-quoteless prose-headings:font-header prose-headings:text-white prose-strong:text-white prose-a:text-accent prose-a:underline-offset-4 prose-a:decoration-1 hover:prose-a:text-white prose-code:text-white prose-code:before:content-none prose-code:after:content-none"
     >
       <Content />
     </div>
-  </div>
+  </article>
 </Main>

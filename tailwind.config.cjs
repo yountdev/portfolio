@@ -2,8 +2,13 @@ module.exports = {
   content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
   theme: {
     extend: {
+      colors: {
+        accent: "var(--accent)",
+        ink: "var(--ink)",
+      },
       fontFamily: {
         sans: ['"Clash Grotesk"', "system-ui", "sans-serif"],
+        text: ['"Source Serif 4"', "Georgia", "serif"],
         header: ['"Clash Display"', "system-ui", "sans-serif"],
       },
       typography: {
