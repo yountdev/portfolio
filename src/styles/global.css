@@ -7,6 +7,9 @@
 }
 
 html {
+  /* Paints overscroll and browser chrome tint; body alone leaves them white */
+  background: var(--ink);
+  color-scheme: dark;
   scroll-behavior: smooth;
   /* the tilted ticker band overshoots the viewport by a pixel on phones */
   overflow-x: clip;
