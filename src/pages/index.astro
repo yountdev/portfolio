@@ -25,18 +25,22 @@ const projects = await getCollection("projects");
         </p>
       </div>
     </div>
-    <a href="#Projects" class="mx-auto mt-auto mb-12 bottom-5">
+    <a
+      href="#Projects"
+      aria-label="Scroll to my work"
+      class="mx-auto mt-auto mb-12 bottom-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+    >
       <Arrow direction="down" />
     </a>
   </div>
-  <div class="h-screen">
+  <div class="min-h-screen">
     <div>
-      <h1
+      <h2
         class="font-semibold text-5xl font-header py-6 text-white"
         id="Projects"
       >
         My Work
-      </h1>
+      </h2>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {
           projects
@@ -44,7 +48,7 @@ const projects = await getCollection("projects");
             .sort((a, b) => b.data.year - a.data.year)
             .map((proj) => (
               <a href={`/projects/${proj.data.nick}`}>
-                <div class="bg-white text-black p-5 !pt-4 rounded-xl hover:scale-105 transition-all duration-[250] h-full">
+                <div class="bg-white text-black p-5 !pt-4 rounded-xl hover:scale-105 transition-all duration-[250ms] h-full">
                   <p class="text-xl mb-3 leading-tight">
                     <span class="font-medium">{proj.data.title}</span>,{" "}
                     {proj.data.year}
@@ -63,12 +67,10 @@ const projects = await getCollection("projects");
         <div
           class="bg-neutral-800 text-neutral-100 border-white border-4 p-5 !pt-4 rounded-xl h-full"
         >
-          <p class="text-2xl mb-3 leading-tight font-semibold">
-            And more...
-            <p class="text-xl mt-3">
-              I've also been contracted to create a range of (non-disclosure)
-              websites, including business pages and fully-featured blogs.
-            </p>
+          <p class="text-2xl mb-3 leading-tight font-semibold">And more...</p>
+          <p class="text-xl mt-3">
+            I've also been contracted to create a range of (non-disclosure)
+            websites, including business pages and fully-featured blogs.
           </p>
         </div>
       </div>

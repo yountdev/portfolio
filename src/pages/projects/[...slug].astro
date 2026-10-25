@@ -3,25 +3,28 @@ import Main from "../../layouts/main.astro";
 import Arrow from "../../components/arrow.astro";
 
 import { Image } from "astro:assets";
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
   const blogEntries = await getCollection("projects");
   return blogEntries.map((entry) => ({
-    params: { slug: entry.slug },
+    params: { slug: entry.id },
     props: { entry },
   }));
 }
 
 const { entry } = Astro.props;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 ---
 
-<Main>
+<Main
+  title={`${entry.data.title} | Matt Yount`}
+  description={`${entry.data.title}, a website built in ${entry.data.year}.`}
+>
   <div class="max-w-screen-md mx-auto">
     <div class="font-header py-10">
       <div class="flex flex-row mb-5">
-        <a href="/#Projects">
+        <a href="/#Projects" aria-label="Back to my work">
           <Arrow direction="left" />
         </a>
         <div class="ml-3">

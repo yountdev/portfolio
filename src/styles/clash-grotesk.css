@@ -1,76 +1,10 @@
 @font-face {
-  font-family: 'Clash Grotesk';
-  src: url('../fonts/Clash Grotesk/ClashGrotesk-Variable.woff2') format('woff2'),
-       url('../fonts/Clash Grotesk/ClashGrotesk-Variable.woff') format('woff'),
-       url('../fonts/Clash Grotesk/ClashGrotesk-Variable.ttf') format('truetype');
-       font-weight: 200 700;
-       font-display: swap;
-       font-style: normal;
+  font-family: "Clash Grotesk";
+  src:
+    url("/fonts/Clash Grotesk/ClashGrotesk-Variable.woff2") format("woff2"),
+    url("/fonts/Clash Grotesk/ClashGrotesk-Variable.woff") format("woff"),
+    url("/fonts/Clash Grotesk/ClashGrotesk-Variable.ttf") format("truetype");
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
 }
-
-
-/* @font-face {
-  font-family: 'ClashGrotesk-Extralight';
-  src: url('../fonts/Clash Grotesk/ClashGrotesk-Extralight.woff2') format('woff2'),
-       url('../fonts/Clash Grotesk/ClashGrotesk-Extralight.woff') format('woff'),
-       url('../fonts/Clash Grotesk/ClashGrotesk-Extralight.ttf') format('truetype');
-       font-weight: 200;
-       font-display: swap;
-       font-style: normal;
-}
-
-
-@font-face {
-  font-family: 'ClashGrotesk-Light';
-  src: url('../fonts/Clash Grotesk/ClashGrotesk-Light.woff2') format('woff2'),
-       url('../fonts/Clash Grotesk/ClashGrotesk-Light.woff') format('woff'),
-       url('../fonts/Clash Grotesk/ClashGrotesk-Light.ttf') format('truetype');
-       font-weight: 300;
-       font-display: swap;
-       font-style: normal;
-}
-
-
-@font-face {
-  font-family: 'ClashGrotesk-Regular';
-  src: url('../fonts/Clash Grotesk/ClashGrotesk-Regular.woff2') format('woff2'),
-       url('../fonts/Clash Grotesk/ClashGrotesk-Regular.woff') format('woff'),
-       url('../fonts/Clash Grotesk/ClashGrotesk-Regular.ttf') format('truetype');
-       font-weight: 400;
-       font-display: swap;
-       font-style: normal;
-}
-
-
-@font-face {
-  font-family: 'ClashGrotesk-Medium';
-  src: url('../fonts/Clash Grotesk/ClashGrotesk-Medium.woff2') format('woff2'),
-       url('../fonts/Clash Grotesk/ClashGrotesk-Medium.woff') format('woff'),
-       url('../fonts/Clash Grotesk/ClashGrotesk-Medium.ttf') format('truetype');
-       font-weight: 500;
-       font-display: swap;
-       font-style: normal;
-}
-
-
-@font-face {
-  font-family: 'ClashGrotesk-Semibold';
-  src: url('../fonts/Clash Grotesk/ClashGrotesk-Semibold.woff2') format('woff2'),
-       url('../fonts/Clash Grotesk/ClashGrotesk-Semibold.woff') format('woff'),
-       url('../fonts/Clash Grotesk/ClashGrotesk-Semibold.ttf') format('truetype');
-       font-weight: 600;
-       font-display: swap;
-       font-style: normal;
-}
-
-
-@font-face {
-  font-family: 'ClashGrotesk-Bold';
-  src: url('../fonts/Clash Grotesk/ClashGrotesk-Bold.woff2') format('woff2'),
-       url('../fonts/Clash Grotesk/ClashGrotesk-Bold.woff') format('woff'),
-       url('../fonts/Clash Grotesk/ClashGrotesk-Bold.ttf') format('truetype');
-       font-weight: 700;
-       font-display: swap;
-       font-style: normal;
-}
- */

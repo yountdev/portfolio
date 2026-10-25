@@ -3,9 +3,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Clash Grotesk"],
-        header: ["Clash Display"],
-        script: ["Sharpie"],
+        sans: ['"Clash Grotesk"', "system-ui", "sans-serif"],
+        header: ['"Clash Display"', "system-ui", "sans-serif"],
       },
       typography: {
         quoteless: {
