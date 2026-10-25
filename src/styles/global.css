@@ -8,6 +8,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* the tilted ticker band overshoots the viewport by a pixel on phones */
+  overflow-x: clip;
 }
 
 a {
@@ -77,13 +79,18 @@ body::after {
 }
 
 /* Case study headings get an accent dot */
+.case-study h2 {
+  display: flex;
+  align-items: baseline;
+}
+
 .case-study h2::before {
   content: "";
   display: inline-block;
   width: 0.45em;
   height: 0.45em;
   margin-right: 0.6em;
-  vertical-align: middle;
+  flex: none;
   border-radius: 9999px;
   background: var(--accent);
 }

@@ -7,7 +7,7 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "^5.18.2",
+    "astro": "astro",
     "format": "npx prettier --write ."
   },
   "dependencies": {

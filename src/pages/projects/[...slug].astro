@@ -32,7 +32,7 @@ const { Content } = await render(entry);
     <div
       class="flex justify-between gap-4 border-b border-neutral-800 pb-4 font-mono text-xs uppercase tracking-[0.2em] text-neutral-400"
     >
-      <a href="/#Projects" class="hover:text-accent transition-colors"
+      <a href="/#Projects" class="hover:text-accent transition-colors py-3 -my-3"
         >&larr; All work</a
       >
       <span>{index && `${pad(index)} / `}{entry.data.year}</span>
@@ -82,7 +82,7 @@ const { Content } = await render(entry);
     </a>
 
     <div
-      class="case-study w-full max-w-screen-md mx-auto mt-16 md:mt-24 font-text text-xl prose prose-xl prose-invert [--tw-prose-invert-body:var(--color-neutral-300)] [--tw-prose-invert-bold:#fff] prose-p:leading-[1.7] prose-li:leading-[1.7] prose-p:tracking-normal prose-blockquote:font-normal prose-quoteless prose-headings:font-header prose-headings:text-white prose-strong:text-white prose-a:text-accent prose-a:underline-offset-4 prose-a:decoration-1 hover:prose-a:text-white prose-code:text-white prose-code:before:content-none prose-code:after:content-none"
+      class="case-study w-full max-w-screen-md mx-auto mt-16 md:mt-24 font-text text-lg md:text-xl prose prose-lg md:prose-xl prose-invert [--tw-prose-invert-body:var(--color-neutral-300)] [--tw-prose-invert-bold:#fff] prose-p:leading-[1.7] prose-li:leading-[1.7] prose-p:tracking-normal prose-blockquote:font-normal prose-quoteless prose-headings:font-header prose-headings:text-white prose-strong:text-white prose-a:text-accent prose-a:underline-offset-4 prose-a:decoration-1 hover:prose-a:text-white prose-code:text-white prose-code:before:content-none prose-code:after:content-none"
     >
       <Content />
     </div>
