@@ -1,0 +1,231 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  cover: ImageMetadata;
+  url: string;
+  nick: string;
+  shots: { image: ImageMetadata; alt: string }[];
+}
+
+// The cover sits flat at the top; the first shot is the desktop view and the
+// rest are phone-sized. They slide out from behind it as the stack scrolls in
+const { cover, url, nick, shots } = Astro.props;
+const frame = "block rounded-2xl ring-1 ring-neutral-800 shadow-2xl shadow-black/60";
+
+// `sizes` for a box that takes `share` of the article width, or `mdShare` from
+// md up. Mirrors the page gutters (px-5, md:px-12), the 1280px article cap, and
+// the --dw / --ph values below
+const sizes = (share: number, mdShare = share) =>
+  [
+    `(min-width: 1376px) ${Math.round(1280 * mdShare)}px`,
+    `(min-width: 768px) calc((100vw - 6rem) * ${mdShare.toFixed(3)})`,
+    `calc((100vw - 2.5rem) * ${share.toFixed(3)})`,
+  ].join(", ");
+---
+
+<div class:list={["stack", shots.length === 0 && "stack-flat"]} data-stack>
+  <div class="stack-scene">
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="cover"
+      transition:name={`cover-${nick}`}
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <Image
+        src={cover}
+        widths={[640, 960, 1280]}
+        sizes={sizes(1)}
+        loading="eager"
+        alt=""
+        class={frame}
+      />
+    </a>
+    {
+      shots.map((shot, i) => {
+        const aspect = shot.image.width / shot.image.height;
+        return (
+          <div
+            class:list={["layer", i === 0 ? "layer-main" : "layer-float", i > 1 && "layer-extra"]}
+            style={`--i: ${i}; --aspect: ${aspect.toFixed(3)}`}
+          >
+            <Image
+              src={shot.image}
+              widths={i === 0 ? [480, 800, 1100, 1440] : [300, 520, 780]}
+              sizes={i === 0 ? sizes(0.7, 0.58) : sizes(0.56 * aspect, 0.5 * aspect)}
+              alt={shot.alt}
+              loading="lazy"
+              class={frame}
+            />
+          </div>
+        );
+      })
+    }
+  </div>
+</div>
+
+<style>
+  .stack {
+    --p: 0; /* scroll progress, 0 = tucked behind the cover, 1 = fanned out */
+    --tx: 0; /* pointer tilt, -1..1 */
+    --ty: 0;
+    --over: 0.34; /* how far the extra shots hang below the cover, as a share of width */
+    --dw: 70%; /* desktop shot width */
+    --ph: 0.56; /* phone shot height, as a share of width */
+    position: relative;
+    perspective: 1800px;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .stack {
+      --over: 0.22;
+      --dw: 58%;
+      --ph: 0.5;
+      margin-top: 2.5rem;
+    }
+  }
+
+  .stack.stack-flat {
+    --over: 0;
+  }
+
+  .stack-scene {
+    position: relative;
+    padding-bottom: calc(var(--over) * 100%);
+    transform-style: preserve-3d;
+    transform: rotateX(calc(var(--ty) * -5deg)) rotateY(calc(var(--tx) * 8deg));
+    transition: transform 0.35s ease-out;
+  }
+
+  .cover {
+    position: relative;
+    display: block;
+  }
+
+  .stack :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .layer {
+    position: absolute;
+    bottom: 0;
+    transform-style: preserve-3d;
+    will-change: transform;
+    /* Parallax: layers nearer the viewer drift further with the pointer */
+    translate: calc(var(--tx) * var(--drift) * -1px) calc(var(--ty) * var(--drift) * -0.6px);
+    transition: translate 0.35s ease-out;
+  }
+
+  .layer-main {
+    --drift: 14;
+    left: 0;
+    width: var(--dw);
+    /* Starts tucked up behind the cover, then slides down and settles flat */
+    transform: translate3d(calc((1 - var(--p)) * 30%), calc((1 - var(--p)) * -45%), calc(-140px * (1 - var(--p)) + 60px * var(--p)))
+      rotateY(calc((1 - var(--p)) * -22deg + 3deg * var(--p)))
+      rotateX(calc((1 - var(--p)) * 10deg))
+      rotateZ(calc((1 - var(--p)) * 2deg));
+  }
+
+  .layer-float {
+    --drift: 30;
+    right: 5%;
+    width: calc(var(--ph) * var(--aspect) * 100%);
+    transform: translate3d(calc((1 - var(--p)) * -140%), calc((1 - var(--p)) * -60%), calc(-140px * (1 - var(--p)) + 120px * var(--p)))
+      rotateY(calc((1 - var(--p)) * -22deg - 5deg * var(--p)))
+      rotateX(calc((1 - var(--p)) * 10deg))
+      rotateZ(calc((1 - var(--p)) * -3deg));
+  }
+
+  .layer-extra {
+    bottom: calc((var(--i) - 1) * 6%);
+    right: calc(3% + (var(--i) - 1) * 14%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stack {
+      --p: 1 !important;
+    }
+
+    .stack-scene {
+      transition: none;
+      transform: none !important;
+    }
+
+    .layer {
+      translate: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const clamp = (n: number) => Math.min(1, Math.max(0, n));
+  // Ease-out so the layers decelerate into place
+  const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const stacks = new Set<HTMLElement>();
+  let tracking = false;
+
+  // Tracks the pointer across the whole viewport, not just over the stack
+  function track() {
+    if (tracking) return;
+    tracking = true;
+    const set = (x: number, y: number) =>
+      stacks.forEach((el) => {
+        el.style.setProperty("--tx", x.toFixed(3));
+        el.style.setProperty("--ty", y.toFixed(3));
+      });
+    window.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      set((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1);
+    });
+    document.documentElement.addEventListener("mouseleave", () => set(0, 0));
+  }
+
+  function init() {
+    const found = document.querySelectorAll<HTMLElement>("[data-stack]:not([data-ready])");
+    // With reduced motion the CSS already holds the stack fanned out and still
+    if (!found.length || reduced.matches) return;
+    track();
+    // Drops this page's listeners when the router swaps in the next one
+    const ac = new AbortController();
+    document.addEventListener("astro:before-swap", () => ac.abort(), { once: true });
+
+    found.forEach((el) => {
+      el.dataset.ready = "true";
+      stacks.add(el);
+      ac.signal.addEventListener("abort", () => stacks.delete(el));
+      let frame = 0;
+
+      const update = () => {
+        frame = 0;
+        const r = el.getBoundingClientRect();
+        const vh = window.innerHeight;
+        // 0 as the stack's top enters the bottom of the viewport, 1 once it
+        // reaches 30% from the top
+        const t = clamp((vh - r.top) / (vh * 0.7));
+        el.style.setProperty("--p", ease(t).toFixed(4));
+      };
+      const queue = () => {
+        if (!frame) frame = requestAnimationFrame(update);
+      };
+
+      window.addEventListener("scroll", queue, { passive: true, signal: ac.signal });
+      window.addEventListener("resize", queue, { signal: ac.signal });
+      update();
+    });
+  }
+
+  // Runs right away for the first page, then on after-swap so client-side
+  // navigations get their starting pose before the transition captures the page
+  init();
+  document.addEventListener("astro:after-swap", init);
+</script>

@@ -75,6 +75,10 @@ body::after {
   animation: marquee 60s linear infinite;
 }
 
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
 /* Makes the article its own selection root so WebKit paints selection gaps
    at column width instead of across the whole page */
 .case-study {

@@ -1,7 +1,7 @@
 ---
 import Main from "../../layouts/main.astro";
 
-import { Image } from "astro:assets";
+import GalleryStack from "../../components/GalleryStack.astro";
 import { getCollection, render } from "astro:content";
 import { getVisibleProjects, pad } from "../../lib/projects";
 
@@ -10,17 +10,20 @@ export async function getStaticPaths() {
   const visible = await getVisibleProjects();
   return all.map((entry) => {
     const i = visible.findIndex((p) => p.id === entry.id);
+    // Wraps around so the first and last projects still link onward
+    const next = i === -1 ? null : visible[(i + 1) % visible.length];
     return {
       params: { slug: entry.id },
       props: {
         entry,
         index: i === -1 ? null : i + 1,
+        next: next && next.id !== entry.id ? next : null,
       },
     };
   });
 }
 
-const { entry, index } = Astro.props;
+const { entry, index, next } = Astro.props;
 const { Content } = await render(entry);
 ---
 
@@ -28,11 +31,13 @@ const { Content } = await render(entry);
   title={`${entry.data.title} | Matt Yount`}
   description={entry.data.description}
 >
-  <article class="flex flex-col pt-6 md:pt-8">
+  <article class="flex flex-col w-full max-w-[1280px] mx-auto pt-6 md:pt-8">
     <div
       class="flex justify-between gap-4 border-b border-neutral-800 pb-4 font-mono text-xs uppercase tracking-[0.2em] text-neutral-400"
     >
-      <a href="/#Projects" class="hover:text-accent transition-colors py-3 -my-3"
+      <a
+        href="/#Projects"
+        class="hover:text-accent transition-colors py-3 -my-3"
         >&larr; All work</a
       >
       <span>{index && `${pad(index)} / `}{entry.data.year}</span>
@@ -44,13 +49,32 @@ const { Content } = await render(entry);
       {entry.data.title}
     </h1>
 
-    <div class="grid md:grid-cols-12 gap-6 mt-8 md:mt-10 items-end">
-      <p
-        class="reveal md:col-span-8 text-xl md:text-2xl leading-relaxed tracking-[0.02em] text-neutral-100"
-        style="--d: 90ms"
-      >
-        {entry.data.description}
-      </p>
+    <div
+      class="grid md:grid-cols-12 gap-x-6 gap-y-8 mt-8 md:mt-10 pb-8 md:pb-10 border-b border-neutral-800 items-end"
+    >
+      <div class="md:col-span-8">
+        <p
+          class="reveal text-xl md:text-2xl leading-relaxed tracking-[0.02em] text-neutral-100"
+          style="--d: 90ms"
+        >
+          {entry.data.description}
+        </p>
+        {
+          entry.data.tags.length > 0 && (
+            <ul
+              class="reveal flex flex-wrap gap-2 mt-6 font-mono text-xs uppercase tracking-[0.15em]"
+              style="--d: 135ms"
+              aria-label="Focus"
+            >
+              {entry.data.tags.map((tag) => (
+                <li class="rounded-full border border-neutral-700 px-3 py-1.5 text-neutral-300">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
       <div class="reveal md:col-span-4 md:text-right" style="--d: 180ms">
         <a
           href={entry.data.url}
@@ -58,33 +82,40 @@ const { Content } = await render(entry);
           rel="noopener noreferrer"
           class="inline-flex items-center gap-2 rounded-full bg-accent text-black font-header font-semibold text-lg px-6 py-3 hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
-          Visit site <span aria-hidden="true">&#8599;</span>
+          {entry.data.archived ? "View archive" : "Visit site"}
+          <span aria-hidden="true">&#8599;</span>
         </a>
       </div>
     </div>
 
-    <a
-      href={entry.data.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="block mt-12 md:mt-16"
-      transition:name={`cover-${entry.data.nick}`}
-      tabindex="-1"
-      aria-hidden="true"
-    >
-      <Image
-        src={entry.data.cover}
-        width="1600"
-        loading="eager"
-        alt=""
-        class="w-full rounded-2xl ring-1 ring-neutral-800"
-      />
-    </a>
+    <GalleryStack
+      cover={entry.data.cover}
+      url={entry.data.url}
+      nick={entry.data.nick}
+      shots={entry.data.gallery}
+    />
 
     <div
-      class="case-study w-full max-w-screen-md mx-auto mt-16 md:mt-24 font-sans tracking-[0.02em] text-lg md:text-[1.3125rem] prose prose-lg md:prose-xl prose-invert [--tw-prose-invert-body:var(--color-neutral-100)] font-[450] [--tw-prose-invert-bold:#fff] prose-p:leading-[1.7] prose-li:leading-[1.7] prose-p:my-6 prose-blockquote:font-normal prose-quoteless prose-headings:font-header prose-headings:text-white prose-strong:text-white prose-a:text-accent prose-a:underline-offset-4 prose-a:decoration-1 prose-a:hover:text-white prose-code:text-white prose-code:before:content-none prose-code:after:content-none"
+      class="case-study w-full max-w-4xl mx-auto mt-16 md:mt-24 font-sans tracking-[0.02em] text-lg md:text-[1.3125rem] prose prose-lg md:prose-xl prose-invert [--tw-prose-invert-body:var(--color-neutral-100)] font-[450] [--tw-prose-invert-bold:#fff] prose-p:leading-[1.7] prose-li:leading-[1.7] prose-p:my-6 prose-blockquote:font-normal prose-quoteless prose-headings:font-header prose-headings:text-white prose-strong:text-white prose-a:text-accent prose-a:underline-offset-4 prose-a:decoration-1 prose-a:hover:text-white prose-code:text-white prose-code:before:content-none prose-code:after:content-none"
     >
       <Content />
     </div>
+
+    {
+      next && (
+        <a
+          href={`/projects/${next.data.nick}`}
+          class="group block w-full max-w-4xl mx-auto mt-24 md:mt-32 border-t border-neutral-800 pt-6 focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-accent"
+        >
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-400">
+            Next project
+          </span>
+          <span class="block font-header font-semibold text-white group-hover:text-accent transition-colors text-4xl md:text-6xl leading-[0.95] tracking-[-0.02em] mt-3">
+            {next.data.title}
+            <span aria-hidden="true">&rarr;</span>
+          </span>
+        </a>
+      )
+    }
   </article>
 </Main>

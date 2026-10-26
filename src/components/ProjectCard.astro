@@ -37,7 +37,7 @@ const sizes = {
   >
     <Image
       src={cover}
-      alt={title + " website screenshot"}
+      alt={`Screenshot of the ${title} homepage`}
       width={sizes.width}
       loading={index < 3 ? "eager" : "lazy"}
       class:list={[
@@ -68,7 +68,7 @@ const sizes = {
       >
         {title}
         <span
-          class="inline-block text-neutral-500 text-[0.6em] align-top ml-2 transition group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1"
+          class="inline-block text-neutral-400 text-[0.6em] align-top ml-2 transition group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1"
           aria-hidden="true">&#8599;</span
         >
       </h3>
