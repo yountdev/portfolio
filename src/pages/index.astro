@@ -7,9 +7,9 @@ import { getVisibleProjects, pad } from "../lib/projects";
 const projects = await getVisibleProjects();
 const years = projects.map((p) => p.data.year);
 
-// The top project gets the full width, the next two get big cards
-const variantFor = (i: number): "feature" | "large" | "compact" =>
-  i === 0 ? "feature" : i < 3 ? "large" : "compact";
+// The top project gets the full width, the rest share a two-column grid
+const variantFor = (i: number): "feature" | "large" =>
+  i === 0 ? "feature" : "large";
 
 // Pulled from the case studies, so every item is something I've shipped
 const stack = [
@@ -26,13 +26,15 @@ const stack = [
 ---
 
 <Main>
-  <section class="flex flex-col pt-6 md:pt-8 pb-20 md:pb-28">
+  <section
+    class="flex flex-col w-full max-w-[1800px] mx-auto pt-6 md:pt-8 pb-20 md:pb-28"
+  >
     <div
       class="flex justify-between gap-4 border-b border-neutral-800 pb-4 mb-10 md:mb-14 font-mono text-xs uppercase tracking-[0.2em] text-neutral-400"
     >
       <span>Matt Yount</span>
-      <span class="hidden sm:inline">Web design &amp; IT support</span>
-      <span>{Math.min(...years)}&ndash;CURRENT</span>
+      <span class="text-right sm:text-center">Web design &amp; IT support</span>
+      <span class="hidden sm:inline">{Math.min(...years)}&ndash;CURRENT</span>
     </div>
     <h1
       class="font-header font-semibold text-white leading-[0.82] tracking-[-0.03em] text-[clamp(4.5rem,17vw,16rem)]"
@@ -44,7 +46,7 @@ const stack = [
     </h1>
     <div class="grid md:grid-cols-12 mt-10 md:mt-14">
       <p
-        class="reveal md:col-start-6 md:col-span-7 text-2xl md:text-4xl leading-snug"
+        class="reveal md:col-start-6 md:col-span-7 text-2xl md:text-4xl 2xl:text-5xl leading-snug"
         style="--d: 180ms"
       >
         I do IT support by day, and I've <span class="text-accent"
@@ -74,25 +76,12 @@ const stack = [
         ))
       }
     </div>
-    <script is:inline>
-      // Shuffle the ticker on each visit; both copies get the same order so the loop stays seamless
-      (() => {
-        const lists = document.querySelectorAll(".marquee-track ul");
-        const count = lists[0].children.length;
-        const order = Array.from({ length: count }, (_, i) => i);
-        for (let i = count - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [order[i], order[j]] = [order[j], order[i]];
-        }
-        lists.forEach((ul) => {
-          const items = Array.from(ul.children);
-          order.forEach((i) => ul.appendChild(items[i]));
-        });
-      })();
-    </script>
   </div>
 
-  <section id="Projects" class="pt-28 md:pt-36 scroll-mt-6">
+  <section
+    id="Projects"
+    class="w-full max-w-[1800px] mx-auto pt-28 md:pt-36 scroll-mt-6"
+  >
     <div
       class="flex items-end justify-between gap-4 border-b border-neutral-800 pb-4 mb-10"
     >
@@ -101,10 +90,16 @@ const stack = [
       >
         Selected Work
       </h2>
-      <span class="font-mono text-sm text-neutral-400"
+      <span class="font-mono text-base text-accent"
         >({pad(projects.length)})</span
       >
     </div>
+    <p
+      class="text-lg md:text-xl 2xl:text-2xl text-neutral-100 max-w-prose mb-10 md:mb-14"
+    >
+      Sites I've designed and built for local businesses, organizations, and
+      creatives.
+    </p>
     <ol class="grid sm:grid-cols-2 gap-x-6 gap-y-14 md:gap-x-10 md:gap-y-20">
       {
         projects.map((proj, i) => (

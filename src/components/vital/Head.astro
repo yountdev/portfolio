@@ -1,4 +1,6 @@
 ---
+import { ClientRouter } from "astro:transitions";
+
 const {
   title = "Matt Yount",
   description = "I do IT support by day, and I've designed and built websites for clients along the way.",
@@ -18,6 +20,7 @@ const ogImage = new URL("/og-image.jpg", Astro.site);
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  <ClientRouter />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />

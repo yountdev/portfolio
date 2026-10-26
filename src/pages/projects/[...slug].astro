@@ -46,7 +46,7 @@ const { Content } = await render(entry);
 
     <div class="grid md:grid-cols-12 gap-6 mt-8 md:mt-10 items-end">
       <p
-        class="reveal md:col-span-8 text-xl md:text-2xl leading-relaxed tracking-[0.01em] text-neutral-300"
+        class="reveal md:col-span-8 text-xl md:text-2xl leading-relaxed tracking-[0.02em] text-neutral-100"
         style="--d: 90ms"
       >
         {entry.data.description}
@@ -68,6 +68,7 @@ const { Content } = await render(entry);
       target="_blank"
       rel="noopener noreferrer"
       class="block mt-12 md:mt-16"
+      transition:name={`cover-${entry.data.nick}`}
       tabindex="-1"
       aria-hidden="true"
     >
@@ -77,12 +78,11 @@ const { Content } = await render(entry);
         loading="eager"
         alt=""
         class="w-full rounded-2xl ring-1 ring-neutral-800"
-        style={`view-transition-name: cover-${entry.data.nick}`}
       />
     </a>
 
     <div
-      class="case-study w-full max-w-screen-md mx-auto mt-16 md:mt-24 font-text text-lg md:text-xl prose prose-lg md:prose-xl prose-invert [--tw-prose-invert-body:var(--color-neutral-300)] [--tw-prose-invert-bold:#fff] prose-p:leading-[1.7] prose-li:leading-[1.7] prose-p:tracking-normal prose-blockquote:font-normal prose-quoteless prose-headings:font-header prose-headings:text-white prose-strong:text-white prose-a:text-accent prose-a:underline-offset-4 prose-a:decoration-1 hover:prose-a:text-white prose-code:text-white prose-code:before:content-none prose-code:after:content-none"
+      class="case-study w-full max-w-screen-md mx-auto mt-16 md:mt-24 font-sans tracking-[0.02em] text-lg md:text-[1.3125rem] prose prose-lg md:prose-xl prose-invert [--tw-prose-invert-body:var(--color-neutral-100)] font-[450] [--tw-prose-invert-bold:#fff] prose-p:leading-[1.7] prose-li:leading-[1.7] prose-p:my-6 prose-blockquote:font-normal prose-quoteless prose-headings:font-header prose-headings:text-white prose-strong:text-white prose-a:text-accent prose-a:underline-offset-4 prose-a:decoration-1 prose-a:hover:text-white prose-code:text-white prose-code:before:content-none prose-code:after:content-none"
     >
       <Content />
     </div>
