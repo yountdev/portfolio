@@ -16,12 +16,6 @@ const projectCollection = defineCollection({
       nick: z.string(),
       url: z.string().url(),
       cover: image(),
-      // Extra screenshots shown under the cover: a wide detail view, then a phone view
-      gallery: z
-        .array(z.object({ image: image(), alt: z.string() }))
-        .default([]),
-      // True when `url` points to an archive instead of the live site
-      archived: z.boolean().default(false),
       hidden: z.boolean().optional(),
     }),
 });
