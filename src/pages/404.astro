@@ -1,0 +1,30 @@
+---
+import Main from "../layouts/main.astro";
+---
+
+<Main
+  title="Page not found | Matt Yount"
+  description="This page doesn't exist."
+>
+  <section
+    class="flex flex-col flex-1 justify-center w-full max-w-[1800px] mx-auto py-20 md:py-28"
+  >
+    <span
+      class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 mb-6"
+      >Error 404</span
+    >
+    <h1
+      class="font-header font-semibold text-white leading-[0.82] tracking-[-0.03em] text-[clamp(4.5rem,17vw,16rem)]"
+    >
+      Not found
+    </h1>
+    <p class="mt-8 max-w-xl text-lg text-neutral-400">
+      There's nothing at this address. It may have moved, or the link is wrong.
+    </p>
+    <a
+      href="/"
+      class="mt-10 self-start font-mono text-xs uppercase tracking-[0.2em] text-white border-b border-neutral-600 pb-1 hover:border-white transition-colors"
+      >Back to home</a
+    >
+  </section>
+</Main>
