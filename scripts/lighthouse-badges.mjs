@@ -1,54 +1,19 @@
-import {
-  appendFileSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  writeFileSync,
-} from "node:fs";
+import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { CATEGORIES, readHistory, readScores } from "./lighthouse-lib.mjs";
 
-// Reads Lighthouse JSON reports from .lighthouseci/ and writes
-//   badges/<category>.json   shields.io endpoint badges
-//   a Markdown table to $GITHUB_STEP_SUMMARY (and stdout)
-const IN = ".lighthouseci";
 const OUT = "badges";
-const CATEGORIES = {
-  performance: "Performance",
-  accessibility: "Accessibility",
-  "best-practices": "Best Practices",
-  seo: "SEO",
-};
+const MAX_HISTORY = 200;
 
-const median = (xs) => {
-  const s = [...xs].sort((a, b) => a - b);
-  const m = s.length >> 1;
-  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
-};
 const color = (n) => (n >= 90 ? "brightgreen" : n >= 50 ? "orange" : "red");
 
-const byUrl = new Map();
-for (const f of readdirSync(IN).filter((f) => /^lhr-.*\.json$/.test(f))) {
-  const lhr = JSON.parse(readFileSync(join(IN, f), "utf8"));
-  const url = new URL(lhr.finalDisplayedUrl ?? lhr.finalUrl).pathname;
-  if (!byUrl.has(url)) byUrl.set(url, []);
-  byUrl.get(url).push(lhr);
-}
-if (byUrl.size === 0) throw new Error(`No Lighthouse reports in ${IN}`);
-
-const scores = {};
-for (const [url, runs] of byUrl) {
-  scores[url] = Object.fromEntries(
-    Object.keys(CATEGORIES).map((c) => [
-      c,
-      Math.round(median(runs.map((r) => r.categories[c].score * 100))),
-    ]),
-  );
-}
+const scores = readScores();
+const pages = Object.values(scores);
 
 mkdirSync(OUT, { recursive: true });
 for (const [key, label] of Object.entries(CATEGORIES)) {
   const avg = Math.round(
-    Object.values(scores).reduce((sum, s) => sum + s[key], 0) / byUrl.size,
+    pages.reduce((sum, s) => sum + s[key], 0) / pages.length,
   );
   writeFileSync(
     join(OUT, `${key}.json`),
@@ -56,20 +21,40 @@ for (const [key, label] of Object.entries(CATEGORIES)) {
   );
 }
 
+const retested = Object.keys(scores).filter((p) => scores[p].runs > 1);
+const history = readHistory();
+history.push({
+  sha: process.env.GITHUB_SHA ?? null,
+  date: new Date().toISOString(),
+  event: process.env.GITHUB_EVENT_NAME ?? null,
+  scores: Object.fromEntries(
+    Object.entries(scores).map(([page, { runs, ...s }]) => [page, s]),
+  ),
+  retested,
+});
+writeFileSync(
+  join(OUT, "history.json"),
+  `${JSON.stringify(history.slice(-MAX_HISTORY), null, 2)}\n`,
+);
+
 const rows = Object.entries(scores).map(
   ([url, s]) =>
     `| \`${url}\` | ${Object.keys(CATEGORIES)
       .map((c) => s[c])
-      .join(" | ")} |`,
+      .join(" | ")} | ${s.runs} |`,
 );
 const md = [
-  "### Lighthouse (median of runs)",
+  "### Lighthouse",
   "",
-  `| Page | ${Object.values(CATEGORIES).join(" | ")} |`,
+  `| Page | ${Object.values(CATEGORIES).join(" | ")} | Runs |`,
   `| --- | ${Object.keys(CATEGORIES)
     .map(() => "---:")
-    .join(" | ")} |`,
+    .join(" | ")} | ---: |`,
   ...rows,
+  "",
+  retested.length
+    ? `Re-tested because a score was out of line with recent runs: ${retested.map((p) => `\`${p}\``).join(", ")}`
+    : "No page was out of line with recent runs.",
   "",
 ].join("\n");
 console.log(md);

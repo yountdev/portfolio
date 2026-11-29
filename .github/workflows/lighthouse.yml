@@ -38,15 +38,45 @@ jobs:
           SHA: ${{ github.sha }}
         run: scripts/wait-for-deploy.sh
 
+      - name: Load score history from the lighthouse branch
+        run: |
+          echo "HISTORY=$RUNNER_TEMP/history.json" >> "$GITHUB_ENV"
+          if git fetch --depth=1 --quiet origin lighthouse &&
+             git show FETCH_HEAD:history.json > "$RUNNER_TEMP/history.json" 2>/dev/null; then
+            echo "Loaded $(jq length "$RUNNER_TEMP/history.json") earlier runs"
+          else
+            echo "No history yet"
+            echo "[]" > "$RUNNER_TEMP/history.json"
+          fi
+
       - name: Run Lighthouse against the live site
         run: |
+          urls=(--url="$SITE/")
+          for f in src/content/projects/*.mdx; do
+            if awk '/^---[[:space:]]*$/ { if (++n == 2) exit } n == 1 && /^hidden:[[:space:]]*true[[:space:]]*$/ { found = 1 } END { exit !found }' "$f"; then
+              echo "Skipping hidden project $f"
+              continue
+            fi
+            urls+=(--url="$SITE/projects/$(basename "$f" .mdx)/")
+          done
           npx lhci collect \
-            --url="$SITE/" \
-            --url="$SITE/projects/lotlegends/" \
-            --numberOfRuns=3 \
+            "${urls[@]}" \
+            --numberOfRuns=1 \
             --settings.chromeFlags="--no-sandbox --headless=new"
 
-      - name: Write scores (job summary and badge JSON)
+      - name: Re-test pages whose scores look abnormal
+        run: |
+          mapfile -t outliers < <(node scripts/lighthouse-outliers.mjs)
+          if [ ${#outliers[@]} -eq 0 ]; then
+            echo "All scores are in line with recent runs."
+            exit 0
+          fi
+          npx lhci collect --additive \
+            "${outliers[@]/#/--url=}" \
+            --numberOfRuns=2 \
+            --settings.chromeFlags="--no-sandbox --headless=new"
+
+      - name: Write scores (job summary, badge JSON and history)
         run: node scripts/lighthouse-badges.mjs
 
       - uses: actions/upload-artifact@v4
@@ -55,7 +85,7 @@ jobs:
           path: .lighthouseci
           retention-days: 30
 
-      - name: Publish badge JSON to the lighthouse branch
+      - name: Publish badge JSON and history to the lighthouse branch
         run: |
           mv badges "$RUNNER_TEMP/badges"
           git config user.name "github-actions[bot]"

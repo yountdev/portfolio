@@ -27,7 +27,7 @@ A fast, fully static site: one homepage and a case study page for each project I
 
 ## Lighthouse
 
-Scores for [yount.dev](https://yount.dev), measured by a GitHub Action after every deploy (median of 3 runs, mobile defaults):
+Scores for [yount.dev](https://yount.dev), measured by a GitHub Action after every deploy (one run per page, median of 3 when a score is out of line with recent runs, averaged across the homepage and every visible project page, mobile defaults):
 
 [![Performance](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyountdev%2Fportfolio%2Flighthouse%2Fperformance.json)](https://github.com/yountdev/portfolio/actions/workflows/lighthouse.yml)
 [![Accessibility](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyountdev%2Fportfolio%2Flighthouse%2Faccessibility.json)](https://github.com/yountdev/portfolio/actions/workflows/lighthouse.yml)
