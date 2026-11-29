@@ -1,7 +1,6 @@
 ---
-import Main from "../layouts/main.astro";
-
 import ProjectCard from "../components/ProjectCard.astro";
+import Main from "../layouts/main.astro";
 import { getVisibleProjects, pad } from "../lib/projects";
 
 const projects = await getVisibleProjects();

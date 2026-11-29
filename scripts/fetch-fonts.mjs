@@ -42,12 +42,12 @@ function unzip(buf) {
 
 async function fromFontshare(file) {
   const family = dirname(file);
-  const zip = (fromFontshare.cache ??= {})[family] ??= await fetch(
+  const zip = ((fromFontshare.cache ??= {})[family] ??= await fetch(
     `https://api.fontshare.com/v2/fonts/download/${FONTS[family]}`,
   ).then(async (res) => {
     if (!res.ok) throw new Error(`Fontshare ${res.status} for ${family}`);
     return unzip(Buffer.from(await res.arrayBuffer()));
-  });
+  }));
   const ext = file.split(".").pop();
   const dir = ext === "ttf" ? "/Fonts/TTF/" : "/Fonts/WEB/fonts/";
   const entry = [...zip.keys()].find(

@@ -1,8 +1,7 @@
 ---
-import Main from "../../layouts/main.astro";
-
 import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
+import Main from "../../layouts/main.astro";
 import { getVisibleProjects, pad } from "../../lib/projects";
 
 export async function getStaticPaths() {
