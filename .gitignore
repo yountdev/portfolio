@@ -19,3 +19,7 @@ pnpm-debug.log*
 
 # macOS-specific files
 .DS_Store
+
+# licensed fonts, fetched from R2 at build time
+public/fonts/Clash Display/
+public/fonts/Clash Grotesk/
