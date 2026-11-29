@@ -1,7 +1,10 @@
 <div align="center">
 
 <a href="https://yount.dev">
-  <img src="public/og-image.jpg" alt="Hi, I'm Matt." width="720">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
+    <img src="docs/hero-light.png" alt="Hi, I'm Matt." width="300">
+  </picture>
 </a>
 
 # yount.dev
