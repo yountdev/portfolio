@@ -14,7 +14,7 @@ const projectCollection = defineCollection({
       // Short labels shown on the homepage cards
       tags: z.array(z.string()).default([]),
       nick: z.string(),
-      url: z.string().url(),
+      url: z.url(),
       cover: image(),
       hidden: z.boolean().optional(),
     }),

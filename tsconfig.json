@@ -2,11 +2,10 @@
   "extends": "astro/tsconfigs/base",
   "compilerOptions": {
     "strictNullChecks": true,
-    "baseUrl": "/src",
     "paths": {
-      "@layouts/*": ["layouts/*.astro"],
-      "@components/*": ["components/*"],
-      "@data/*": ["data/*"]
+      "@layouts/*": ["./src/layouts/*.astro"],
+      "@components/*": ["./src/components/*"],
+      "@data/*": ["./src/data/*"]
     }
   }
 }
