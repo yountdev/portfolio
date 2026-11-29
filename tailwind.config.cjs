@@ -7,9 +7,9 @@ module.exports = {
         ink: "var(--ink)",
       },
       fontFamily: {
-        sans: ['"Clash Grotesk"', "system-ui", "sans-serif"],
+        sans: ['"Funnel Sans"', "system-ui", "sans-serif"],
         text: ['"Source Serif 4"', "Georgia", "serif"],
-        header: ['"Clash Display"', "system-ui", "sans-serif"],
+        header: ['"Funnel Display"', "system-ui", "sans-serif"],
       },
       typography: {
         quoteless: {

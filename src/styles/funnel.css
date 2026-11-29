@@ -1,0 +1,26 @@
+/* Funnel Display and Funnel Sans (SIL OFL 1.1), subset to Latin and Latin
+   Extended-A. Display is the headline cut, Sans the reading cut. */
+@font-face {
+  font-family: "Funnel Display";
+  src: url("/fonts/Funnel Display/FunnelDisplay-Variable.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Funnel Sans";
+  src: url("/fonts/Funnel Sans/FunnelSans-Variable.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Funnel Sans";
+  src: url("/fonts/Funnel Sans/FunnelSans-Italic-Variable.woff2")
+    format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+  font-style: italic;
+}

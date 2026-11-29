@@ -38,14 +38,14 @@ const { Content } = await render(entry);
     </div>
 
     <h1
-      class="reveal font-header font-semibold text-white leading-[0.88] tracking-[-0.03em] text-[clamp(3rem,10vw,9rem)] mt-10 md:mt-14"
+      class="reveal font-header font-bold text-white leading-[0.88] tracking-[-0.03em] text-[clamp(3rem,10vw,9rem)] mt-10 md:mt-14"
     >
       {entry.data.title}
     </h1>
 
     <div class="grid md:grid-cols-12 gap-6 mt-8 md:mt-10 items-end">
       <p
-        class="reveal md:col-span-8 text-xl md:text-2xl leading-relaxed tracking-[0.02em] text-neutral-100"
+        class="reveal md:col-span-8 text-xl md:text-2xl leading-relaxed text-neutral-100"
         style="--d: 90ms"
       >
         {entry.data.description}
@@ -55,7 +55,7 @@ const { Content } = await render(entry);
           href={entry.data.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-full bg-accent text-black font-header font-semibold text-lg px-6 py-3 hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          class="inline-flex items-center gap-2 rounded-full bg-accent text-black font-header font-bold text-lg px-6 py-3 hover:bg-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           Visit site <span aria-hidden="true">&#8599;</span>
         </a>
@@ -81,7 +81,7 @@ const { Content } = await render(entry);
     </a>
 
     <div
-      class="case-study w-full max-w-3xl mx-auto mt-16 md:mt-24 font-sans tracking-[0.02em] text-lg md:text-[1.3125rem] prose prose-lg md:prose-xl prose-invert [--tw-prose-invert-body:var(--color-neutral-100)] font-[450] [--tw-prose-invert-bold:#fff] prose-p:leading-[1.7] prose-li:leading-[1.7] prose-p:my-6 prose-blockquote:font-normal prose-quoteless prose-headings:font-header prose-headings:text-white prose-strong:text-white prose-a:text-accent prose-a:underline-offset-4 prose-a:decoration-1 prose-a:hover:text-white prose-code:text-white prose-code:before:content-none prose-code:after:content-none"
+      class="case-study w-full max-w-3xl mx-auto mt-16 md:mt-24 font-sans text-lg md:text-[1.3125rem] prose prose-lg md:prose-xl prose-invert [--tw-prose-invert-body:var(--color-neutral-100)] [--tw-prose-invert-bold:#fff] prose-p:leading-[1.7] prose-li:leading-[1.7] prose-p:my-6 prose-blockquote:font-normal prose-quoteless prose-headings:font-header prose-headings:text-white prose-strong:text-white prose-a:text-accent prose-a:underline-offset-4 prose-a:decoration-1 prose-a:hover:text-white prose-code:text-white prose-code:before:content-none prose-code:after:content-none"
     >
       <Content />
     </div>
