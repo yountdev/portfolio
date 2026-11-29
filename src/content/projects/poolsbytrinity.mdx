@@ -10,6 +10,7 @@ cover: "../../assets/poolsbytrinity.png"
 ---
 
 import { Image } from "astro:assets";
+import Lighthouse from "../../components/Lighthouse.astro";
 import poolsbytrinity_gtmetrix from "../../assets/poolsbytrinity-gtmetrix.jpg";
 
 This was the first paid project I did, for Trinity Pools, a family-owned pool company in Spring Hill, Florida that has been building and servicing pools since 1991. They needed a simple, good-looking site that told people what they do and made it easy to get in touch.
@@ -36,7 +37,9 @@ The site is plain HTML and CSS built with Bootstrap Studio and Bootstrap 5, with
 
 ## How fast is it?
 
-I ran the archived copy through GTmetrix. It scores an A, with 100% for performance and 98% for structure. Largest contentful paint is 302ms, total blocking time is 0ms, and there is no layout shift.
+<Lighthouse url={frontmatter.url} />
+
+I also ran the archived copy through GTmetrix:
 
 <Image
   src={poolsbytrinity_gtmetrix}

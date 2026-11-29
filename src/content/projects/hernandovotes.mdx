@@ -10,6 +10,7 @@ cover: "../../assets/hernandovotes.png"
 ---
 
 import { Image } from "astro:assets";
+import Lighthouse from "../../components/Lighthouse.astro";
 import hernandovotes_gtmetrix from "../../assets/hernandovotes-gtmetrix.jpg";
 
 I made this single-page website for the Hernando County Supervisor of Elections. They had been publishing a pdf newsletter regularly, and distributing it digitally. Since it wasn't being printed anyway, I figured it would work better as a website. It was my first big project with Astro, and I learned a lot from it.
@@ -66,5 +67,9 @@ The GTmetrix numbers are still decent:
   alt="GTmetrix screenshot"
   class="rounded-lg !my-5"
 />
+
+## How fast is it?
+
+<Lighthouse url={frontmatter.url} />
 
 Visit an archive of the project: [hcsoe-newsletter-project.vercel.app](https://hcsoe-newsletter-project.vercel.app)

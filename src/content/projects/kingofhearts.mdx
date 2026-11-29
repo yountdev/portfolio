@@ -9,6 +9,8 @@ tags: ["Design", "Astro", "YouTube embed"]
 cover: "../../assets/kingofhearts.png"
 ---
 
+import Lighthouse from "../../components/Lighthouse.astro";
+
 This is a single-page website I made for King of Hearts Studios, a podcast run by two college students. They needed a simple home base to point listeners to, rather than a pile of social media links.
 
 ## What was the goal?
@@ -37,4 +39,8 @@ I ran the site through Lighthouse, and my first pass found a few problems. On mo
 
 **Fixing accessibility.** The icon-only social links had no labels for screen readers, so I added them. I also wrapped the page content in a proper `main` landmark and brightened two low-contrast text colors.
 
-After those changes, the live site scores 100 for performance, 100 for accessibility, and 100 for SEO on both mobile and desktop, with 96 for best practices. On mobile, the first paint is 0.9s and the largest paint is 1.0s, with zero layout shift and zero blocking time. Most of the remaining page weight isn't mine: about 800KB comes from the YouTube player.
+Here's where the live site stands now:
+
+<Lighthouse url={frontmatter.url} />
+
+Most of the remaining page weight isn't mine: about 800KB comes from the YouTube player.

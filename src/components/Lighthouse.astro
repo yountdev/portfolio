@@ -1,0 +1,207 @@
+---
+interface Props {
+  url: string;
+}
+
+type Scores = Record<string, number>;
+
+interface Run {
+  date: string;
+  scores: Record<string, Scores>;
+}
+
+const HISTORY =
+  "https://raw.githubusercontent.com/yountdev/portfolio/lighthouse/history.json";
+const CATEGORIES = {
+  performance: "Performance",
+  accessibility: "Accessibility",
+  "best-practices": "Best Practices",
+  seo: "SEO",
+};
+const BANDS = [
+  { name: "fail", min: 0, max: 49 },
+  { name: "average", min: 50, max: 89 },
+  { name: "pass", min: 90, max: 100 },
+] as const;
+type Band = (typeof BANDS)[number];
+const RADIUS = 56;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+
+const band = (score: number) =>
+  (BANDS.find((b) => score <= b.max) ?? BANDS[2]).name;
+
+// One request per build, shared by every page; a failed fetch hides the scores
+let history: Promise<Run[]> | undefined;
+const loadHistory = (): Promise<Run[]> =>
+  (history ??= fetch(HISTORY)
+    .then((r) => (r.ok ? r.json() : []))
+    .catch(() => []));
+
+// Dev only: two green, one orange and one red score, in random order
+function sampleScores(): Scores {
+  const [fail, average, pass] = BANDS;
+  const picks: Band[] = [fail, average, pass, pass];
+  for (let i = picks.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [picks[i], picks[j]] = [picks[j], picks[i]];
+  }
+  return Object.fromEntries(
+    Object.keys(CATEGORIES).map((category, i) => {
+      const min = Math.max(picks[i].min, 20);
+      const max = picks[i].max;
+      return [category, min + Math.floor(Math.random() * (max - min + 1))];
+    }),
+  );
+}
+
+const { url } = Astro.props;
+const site = new URL(url);
+const key = `${site.host}${site.pathname}`;
+const real = (await loadHistory()).findLast((run) => run.scores?.[key]);
+const sample = import.meta.env.DEV && !real;
+const latest: Run | undefined = sample
+  ? { date: new Date().toISOString(), scores: { [key]: sampleScores() } }
+  : real;
+
+const tested =
+  latest &&
+  new Date(latest.date).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+---
+
+<section
+  class="lighthouse not-prose my-10 rounded-2xl bg-neutral-900/60 ring-1 ring-neutral-800 px-5 py-8 md:px-8"
+  aria-label={`Lighthouse scores for ${site.host}`}
+>
+  {
+    latest ? (
+      <>
+        <ul class="grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-4">
+          {Object.entries(CATEGORIES).map(([id, label]) => {
+            const score = latest.scores[key][id];
+            return (
+              <li
+                class={`gauge ${band(score)} flex flex-col items-center gap-3 text-center`}
+              >
+                <div class="relative size-24">
+                  <svg
+                    viewBox="0 0 120 120"
+                    class="size-full"
+                    style={`--circumference: ${CIRCUMFERENCE}`}
+                    aria-hidden="true"
+                  >
+                    <circle class="gauge-base" cx="60" cy="60" r={RADIUS} />
+                    <circle
+                      class="gauge-arc"
+                      cx="60"
+                      cy="60"
+                      r={RADIUS}
+                      style={`stroke-dasharray: ${(score / 100) * CIRCUMFERENCE} ${CIRCUMFERENCE}`}
+                    />
+                  </svg>
+                  <span class="gauge-score absolute inset-0 grid place-items-center font-mono text-[1.75rem]">
+                    <span class="sr-only">{label}: </span>
+                    {score}
+                  </span>
+                </div>
+                <span
+                  class="font-mono text-sm leading-tight text-neutral-200"
+                  aria-hidden="true"
+                >
+                  {label}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-neutral-800 pt-5 font-mono text-sm uppercase tracking-[0.08em] text-neutral-400">
+          <ul class="flex gap-5" aria-label="Score ranges">
+            {BANDS.map((b) => (
+              <li class={`legend ${b.name}`}>
+                {b.min}–{b.max}
+              </li>
+            ))}
+          </ul>
+          <span>
+            Mobile · Tested <time datetime={latest.date}>{tested}</time>
+            {sample && <span class="text-accent"> · Sample data</span>}
+          </span>
+        </div>
+      </>
+    ) : (
+      <p class="font-mono text-sm text-neutral-400">
+        Lighthouse hasn't tested {site.host} yet.
+      </p>
+    )
+  }
+</section>
+
+<style>
+  .lighthouse {
+    --pass: #0cce6b;
+    --average: #ffa400;
+    --fail: #ff4e42;
+  }
+  .pass {
+    --tone: var(--pass);
+  }
+  .average {
+    --tone: var(--average);
+  }
+  .fail {
+    --tone: var(--fail);
+  }
+
+  .gauge-base,
+  .gauge-arc {
+    fill: none;
+    stroke-width: 8;
+  }
+  .gauge-base {
+    fill: color-mix(in srgb, var(--tone) 10%, transparent);
+    stroke: color-mix(in srgb, var(--tone) 18%, transparent);
+  }
+  .gauge-arc {
+    stroke: var(--tone);
+    stroke-linecap: butt;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    animation: fill-arc 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .gauge-score {
+    color: var(--tone);
+  }
+
+  @keyframes fill-arc {
+    from {
+      stroke-dasharray: 0 var(--circumference);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gauge-arc {
+      animation: none;
+    }
+  }
+
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .legend::before {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    background: var(--tone);
+  }
+  .legend.pass::before {
+    border-radius: 50%;
+  }
+  .legend.fail::before {
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+</style>

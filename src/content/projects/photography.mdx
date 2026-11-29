@@ -10,6 +10,7 @@ cover: "../../assets/photography.png"
 ---
 
 import { Image } from "astro:assets";
+import Lighthouse from "../../components/Lighthouse.astro";
 import photography_gtmetrix from "../../assets/photography-gtmetrix.jpg";
 
 I made this website for a photographer to showcase photos and list prices. It features a logo I designed, a responsive mosaic of photos, and an HTML form that sends responses by email.
@@ -31,5 +32,9 @@ The viewport loads in about half a second, and the full page in 746ms. The struc
 **Image compression.** I had used Gumlet for image compression in the past, which optimizes each image in real time through an API. I wasn't happy with the loading speeds, and I wanted to rely on fewer external services. Midway through the project, Astro replaced its image plugin with a new one, Astro Assets, so I had to adapt my code and learn a different way of compressing images.
 
 **The contact form.** I wanted a custom-styled form that simply sent responses by email. I tested several options, including FormSpree and FormSubmit. I added a honeypot, but it wasn't enough: within a day, the inbox filled with robot messages in foreign languages. I ended up with FormCarry and added hCaptcha to block bots. Neither service costs anything at this scale.
+
+## How fast is it?
+
+<Lighthouse url={frontmatter.url} />
 
 See it in action: [alysonnicole.photography](https://alysonnicole.photography/)

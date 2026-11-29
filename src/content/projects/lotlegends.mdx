@@ -9,6 +9,8 @@ tags: ["Design", "Astro", "Lead generation"]
 cover: "../../assets/lotlegends.png"
 ---
 
+import Lighthouse from "../../components/Lighthouse.astro";
+
 This is a single-page website I made for Lot Legends, LLC, a locally owned land maintenance business in Hernando County, Florida. The whole page is built around one goal: getting someone from "I need my yard done" to a request for a quote as quickly as possible.
 
 ## What's on the site?
@@ -35,4 +37,6 @@ The site is built with Astro and Tailwind CSS, with the carousel handled by Spli
 
 ## How fast is it?
 
-I ran the live site through Lighthouse. On mobile it scores 100 for performance and 100 for SEO, with a first paint of 1.0s, a largest paint of 1.6s, and zero blocking time. Accessibility is 96 on mobile and 93 on desktop. Best practices comes in at 77, and that's from the hCaptcha script, which sets third-party cookies. It's a trade I'm happy to make to keep spam out of the owner's inbox.
+<Lighthouse url={frontmatter.url} />
+
+Best practices loses points to the hCaptcha script, which sets third-party cookies. It's a trade I'm happy to make to keep spam out of the owner's inbox.
