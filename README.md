@@ -84,15 +84,12 @@ src/
   pages/              Homepage, 404, and /projects/[slug]
   styles/             Global CSS and @font-face files
   assets/             Project cover images and performance screenshots
-scripts/
-  fetch-fonts.mjs     Downloads the Clash fonts at build time
-public/               Favicons, web manifest, social image, Source Serif 4
+public/               Favicons, web manifest, social image, fonts
 ```
 
 To add a project, drop a new `.mdx` file in `src/content/projects/` with the front matter the schema asks for (`title`, `year`, `description`, `url`, `cover`, `tags`). Set `rank` to control its order on the homepage, or `hidden: true` to keep it off the site.
 
 ## Fonts
 
-- **Clash Display** and **Clash Grotesk** come from [Fontshare](https://www.fontshare.com/) under the ITF Free Font License. It allows self-hosting but not redistributing the files, so they are **not in this repo**. `npm run dev` and `npm run build` download the official Variable files into `public/fonts/` when they're missing, so you need network access to Fontshare on the first run.
-- If Fontshare is unavailable, the script falls back to a private R2 bucket when `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` are set (`R2_FONTS_BUCKET` defaults to `fonts`).
+- **Funnel Display** (headlines) and **Funnel Sans** (body) are under the SIL Open Font License and are included in `public/fonts/` as Latin-subset variable WOFF2 files.
 - **Source Serif 4** is under the SIL Open Font License and is included in `public/fonts/`.

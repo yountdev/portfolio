@@ -60,10 +60,6 @@ jobs:
       - name: Biome
         run: npx biome ci .
 
-      # The Clash fonts are downloaded from Fontshare by the prebuild step
-      - name: Fetch fonts
-        run: node scripts/fetch-fonts.mjs
-
       - name: Astro check
         run: npm run check
 
