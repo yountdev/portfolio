@@ -1,6 +1,11 @@
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { CATEGORIES, readHistory, readScores } from "./lighthouse-lib.mjs";
+import {
+  CATEGORIES,
+  pageKey,
+  readHistory,
+  readScores,
+} from "./lighthouse-lib.mjs";
 
 const OUT = "badges";
 const MAX_HISTORY = 200;
@@ -8,7 +13,14 @@ const MAX_HISTORY = 200;
 const color = (n) => (n >= 90 ? "brightgreen" : n >= 50 ? "orange" : "red");
 
 const scores = readScores();
-const pages = Object.values(scores);
+// Badges cover this site only, not the client sites
+const site = pageKey(process.env.SITE ?? "https://yount.dev/").replace(
+  /\/$/,
+  "",
+);
+const pages = Object.entries(scores)
+  .filter(([key]) => key.startsWith(`${site}/`))
+  .map(([, s]) => s);
 
 mkdirSync(OUT, { recursive: true });
 for (const [key, label] of Object.entries(CATEGORIES)) {

@@ -15,11 +15,17 @@ export const median = (xs) => {
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
 
+// "https://lotlegends.us" -> "lotlegends.us/"
+export const pageKey = (url) => {
+  const u = new URL(url);
+  return `${u.host}${u.pathname}`;
+};
+
 export function readScores(dir = REPORTS) {
   const byUrl = new Map();
   for (const f of readdirSync(dir).filter((f) => /^lhr-.*\.json$/.test(f))) {
     const lhr = JSON.parse(readFileSync(join(dir, f), "utf8"));
-    const url = new URL(lhr.finalDisplayedUrl ?? lhr.finalUrl).pathname;
+    const url = pageKey(lhr.requestedUrl ?? lhr.finalDisplayedUrl);
     if (!byUrl.has(url)) byUrl.set(url, []);
     byUrl.get(url).push(lhr);
   }

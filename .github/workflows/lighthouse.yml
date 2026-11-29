@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 9 * * 1"
+    - cron: "17 9 1 * *"
   workflow_dispatch:
 
 permissions:
@@ -58,6 +58,8 @@ jobs:
               continue
             fi
             urls+=(--url="$SITE/projects/$(basename "$f" .mdx)/")
+            client=$(awk '/^---[[:space:]]*$/ { if (++n == 2) exit } n == 1 && sub(/^url:[[:space:]]*/, "") { gsub(/"/, ""); print }' "$f")
+            [ -n "$client" ] && urls+=(--url="$client")
           done
           npx lhci collect \
             "${urls[@]}" \
