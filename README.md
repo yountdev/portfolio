@@ -36,7 +36,7 @@ Scores for [yount.dev](https://yount.dev), measured by a GitHub Action after eve
 
 ## Tech stack
 
-|             |                                                                                                   |
+| Layer       | Used                                                                                              |
 | ----------- | ------------------------------------------------------------------------------------------------- |
 | Framework   | [Astro](https://astro.build) 7, static output                                                     |
 | Styling     | [Tailwind CSS](https://tailwindcss.com) 4 with the Typography plugin                              |
