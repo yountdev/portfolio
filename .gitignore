@@ -23,3 +23,7 @@ pnpm-debug.log*
 # licensed fonts, fetched from R2 at build time
 public/fonts/Clash Display/
 public/fonts/Clash Grotesk/
+
+# lighthouse output
+.lighthouseci/
+badges/
