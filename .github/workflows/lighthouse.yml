@@ -1,0 +1,68 @@
+name: Lighthouse
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  checks: read
+  statuses: read
+
+concurrency:
+  group: lighthouse
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://yount.dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Wait for the Cloudflare Pages deploy
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+        run: scripts/wait-for-deploy.sh
+
+      - name: Run Lighthouse against the live site
+        run: |
+          npx lhci collect \
+            --url="$SITE/" \
+            --url="$SITE/projects/lotlegends/" \
+            --numberOfRuns=3 \
+            --settings.chromeFlags="--no-sandbox --headless=new"
+
+      - name: Write scores (job summary and badge JSON)
+        run: node scripts/lighthouse-badges.mjs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci
+          retention-days: 30
+
+      - name: Publish badge JSON to the lighthouse branch
+        run: |
+          mv badges "$RUNNER_TEMP/badges"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan lighthouse
+          git rm -rf --quiet . || true
+          cp "$RUNNER_TEMP"/badges/*.json .
+          git add -- *.json
+          git commit -m "chore: update Lighthouse scores for ${GITHUB_SHA::7}"
+          git push --force origin lighthouse
