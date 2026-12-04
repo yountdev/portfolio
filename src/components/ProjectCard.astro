@@ -1,48 +1,47 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
-import { pad } from "../lib/projects";
+import { twoDigits } from "../lib/projects";
 
 interface Props {
   project: CollectionEntry<"projects">;
   index: number;
-  variant: "feature" | "large";
+  featured: boolean;
 }
 
-const { project, index, variant } = Astro.props;
-const { title, description, year, cover, nick, tags } = project.data;
+// Covers in the first rows are above the fold on most screens
+const EAGER_COVERS = 3;
 
-const sizes = {
-  feature: {
-    width: 1200,
-    title: "text-4xl md:text-6xl lg:text-4xl xl:text-6xl",
-  },
-  large: { width: 800, title: "text-3xl md:text-4xl" },
-}[variant];
+const { project, index, featured } = Astro.props;
+const { title, description, year, cover, tags } = project.data;
+
+const size = featured
+  ? { width: 1200, title: "text-4xl md:text-6xl lg:text-4xl xl:text-6xl" }
+  : { width: 800, title: "text-3xl md:text-4xl" };
 ---
 
 <a
-  href={`/projects/${nick}`}
+  href={`/projects/${project.id}`}
   class:list={[
     "group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-accent",
-    variant === "feature" && "lg:grid lg:grid-cols-12 lg:gap-10 lg:items-end",
+    featured && "lg:grid lg:grid-cols-12 lg:gap-10 lg:items-end",
   ]}
 >
   <div
-    transition:name={`cover-${nick}`}
+    transition:name={`cover-${project.id}`}
     class:list={[
       "relative overflow-hidden rounded-xl bg-neutral-900 ring-1 ring-neutral-800",
-      variant === "feature" && "lg:col-span-8",
+      featured && "lg:col-span-8",
     ]}
   >
     <Image
       src={cover}
-      alt={title + " website screenshot"}
-      width={sizes.width}
-      loading={index < 3 ? "eager" : "lazy"}
+      alt={`${title} website screenshot`}
+      width={size.width}
+      loading={index < EAGER_COVERS ? "eager" : "lazy"}
       class:list={[
         "w-full aspect-[16/10] object-cover object-top transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]",
-        variant === "feature" && "xl:aspect-[2/1]",
+        featured && "xl:aspect-[2/1]",
       ]}
     />
   </div>
@@ -50,20 +49,20 @@ const sizes = {
   <div
     class:list={[
       "min-w-0",
-      variant === "feature"
+      featured
         ? "mt-6 lg:mt-0 lg:col-span-4 lg:self-stretch lg:flex lg:flex-col lg:justify-between"
         : "mt-5",
     ]}
   >
     <div class="flex justify-between gap-4 font-mono text-sm text-neutral-300">
-      <span>{pad(index + 1)}</span>
+      <span>{twoDigits(index + 1)}</span>
       <span>{year}</span>
     </div>
     <div>
       <h3
         class:list={[
           "font-header font-bold text-white group-hover:text-accent transition-colors leading-[0.95] tracking-[-0.01em] mt-2",
-          sizes.title,
+          size.title,
         ]}
       >
         {title}
@@ -82,7 +81,7 @@ const sizes = {
       <p
         class:list={[
           "text-neutral-100 leading-relaxed mt-4 max-w-prose",
-          variant === "feature"
+          featured
             ? "text-lg md:text-xl 2xl:text-2xl"
             : "text-base md:text-lg 2xl:text-xl",
         ]}

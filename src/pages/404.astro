@@ -1,21 +1,13 @@
 ---
-import Main from "../layouts/main.astro";
+import Main from "../layouts/Main.astro";
 ---
 
-<Main
-  title="Page not found | Matt Yount"
-  description="This page doesn't exist."
->
+<Main title="Page not found" description="This page doesn't exist.">
   <section
-    class="flex flex-col flex-1 justify-center w-full max-w-[1800px] mx-auto py-20 md:py-28"
+    class="flex flex-col flex-1 justify-center page-width py-20 md:py-28"
   >
-    <span
-      class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-400 mb-6"
-      >Error 404</span
-    >
-    <h1
-      class="font-header font-bold text-white leading-[0.82] tracking-[-0.03em] text-[clamp(4.5rem,17vw,16rem)]"
-    >
+    <span class="eyebrow mb-6">Error 404</span>
+    <h1 class="hero-heading">
       Not found
     </h1>
     <p class="mt-8 max-w-xl text-lg text-neutral-400">

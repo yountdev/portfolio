@@ -81,6 +81,7 @@ src/
   content.config.ts   Zod schema for project front matter
   components/         ProjectCard and shared pieces
   layouts/            Page shell
+  lib/                Project ordering, and Lighthouse helpers shared with scripts/
   pages/              Homepage, 404, and /projects/[slug]
   styles/             Global CSS and @font-face files
   assets/             Project cover images and performance screenshots
@@ -92,4 +93,3 @@ To add a project, drop a new `.mdx` file in `src/content/projects/` with the fro
 ## Fonts
 
 - **Funnel Display** (headlines) and **Funnel Sans** (body) are under the SIL Open Font License and are included in `public/fonts/` as Latin-subset variable WOFF2 files.
-- **Source Serif 4** is under the SIL Open Font License and is included in `public/fonts/`.

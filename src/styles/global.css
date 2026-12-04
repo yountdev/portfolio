@@ -1,6 +1,18 @@
 @import "tailwindcss";
 @config "../../tailwind.config.cjs";
 
+@utility page-width {
+  @apply w-full max-w-[1800px] mx-auto;
+}
+
+@utility hero-heading {
+  @apply font-header font-bold text-white leading-[0.82] tracking-[-0.03em] text-[clamp(4.5rem,17vw,16rem)];
+}
+
+@utility eyebrow {
+  @apply font-mono text-xs uppercase tracking-[0.2em] text-neutral-400;
+}
+
 :root {
   --accent: #d4ff3f;
   --ink: #0a0a0a;
@@ -45,7 +57,6 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Headline lines rise in on load */
 @keyframes rise {
   from {
     opacity: 0;
@@ -62,7 +73,6 @@ body::after {
   animation-delay: var(--d, 0ms);
 }
 
-/* Ticker band */
 @keyframes marquee {
   to {
     transform: translateX(-50%);
@@ -81,7 +91,6 @@ body::after {
   position: relative;
 }
 
-/* Case study headings get an accent dot */
 .case-study h2 {
   display: flex;
   align-items: flex-start;

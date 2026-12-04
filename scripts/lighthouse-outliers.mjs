@@ -1,9 +1,5 @@
-import {
-  baseline,
-  CATEGORIES,
-  readHistory,
-  readScores,
-} from "./lighthouse-lib.mjs";
+import { CATEGORIES } from "../src/lib/lighthouse.js";
+import { baseline, readHistory, readScores } from "./lighthouse-lib.mjs";
 
 // Prints the URL of each page with a score more than TOLERANCE points off its baseline
 const TOLERANCE = Number(process.env.TOLERANCE ?? 5);

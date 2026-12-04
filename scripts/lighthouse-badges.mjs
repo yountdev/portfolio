@@ -1,16 +1,12 @@
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import {
-  CATEGORIES,
-  pageKey,
-  readHistory,
-  readScores,
-} from "./lighthouse-lib.mjs";
+import { band, CATEGORIES, pageKey } from "../src/lib/lighthouse.js";
+import { readHistory, readScores } from "./lighthouse-lib.mjs";
 
 const OUT = "badges";
 const MAX_HISTORY = 200;
 
-const color = (n) => (n >= 90 ? "brightgreen" : n >= 50 ? "orange" : "red");
+const BADGE_COLORS = { pass: "brightgreen", average: "orange", fail: "red" };
 
 const scores = readScores();
 // Badges cover this site only, not the client sites
@@ -29,7 +25,7 @@ for (const [key, label] of Object.entries(CATEGORIES)) {
   );
   writeFileSync(
     join(OUT, `${key}.json`),
-    `${JSON.stringify({ schemaVersion: 1, label, message: String(avg), color: color(avg) })}\n`,
+    `${JSON.stringify({ schemaVersion: 1, label, message: String(avg), color: BADGE_COLORS[band(avg)] })}\n`,
   );
 }
 

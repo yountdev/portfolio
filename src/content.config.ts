@@ -13,7 +13,6 @@ const projectCollection = defineCollection({
       rank: z.number().optional(),
       // Short labels shown on the homepage cards
       tags: z.array(z.string()).default([]),
-      nick: z.string(),
       url: z.url(),
       cover: image(),
       hidden: z.boolean().optional(),

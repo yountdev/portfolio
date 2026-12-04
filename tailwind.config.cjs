@@ -1,5 +1,4 @@
 module.exports = {
-  content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
   theme: {
     extend: {
       colors: {
@@ -8,7 +7,6 @@ module.exports = {
       },
       fontFamily: {
         sans: ['"Funnel Sans"', "system-ui", "sans-serif"],
-        text: ['"Source Serif 4"', "Georgia", "serif"],
         header: ['"Funnel Display"', "system-ui", "sans-serif"],
       },
       typography: {

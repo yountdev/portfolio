@@ -1,14 +1,10 @@
 ---
 import ProjectCard from "../components/ProjectCard.astro";
-import Main from "../layouts/main.astro";
-import { getVisibleProjects, pad } from "../lib/projects";
+import Main from "../layouts/Main.astro";
+import { getVisibleProjects, twoDigits } from "../lib/projects";
 
 const projects = await getVisibleProjects();
 const years = projects.map((p) => p.data.year);
-
-// The top project gets the full width, the rest share a two-column grid
-const variantFor = (i: number): "feature" | "large" =>
-  i === 0 ? "feature" : "large";
 
 // Pulled from the case studies, so every item is something I've shipped
 const stack = [
@@ -25,19 +21,15 @@ const stack = [
 ---
 
 <Main>
-  <section
-    class="flex flex-col w-full max-w-[1800px] mx-auto pt-6 md:pt-8 pb-20 md:pb-28"
-  >
+  <section class="flex flex-col page-width pt-6 md:pt-8 pb-20 md:pb-28">
     <div
-      class="flex justify-between gap-4 border-b border-neutral-800 pb-4 mb-10 md:mb-14 font-mono text-xs uppercase tracking-[0.2em] text-neutral-400"
+      class="flex justify-between gap-4 border-b border-neutral-800 pb-4 mb-10 md:mb-14 eyebrow"
     >
       <span>Matt Yount</span>
       <span class="text-right sm:text-center">Web design &amp; IT support</span>
       <span class="hidden sm:inline">{Math.min(...years)}&ndash;CURRENT</span>
     </div>
-    <h1
-      class="font-header font-bold text-white leading-[0.82] tracking-[-0.03em] text-[clamp(4.5rem,17vw,16rem)]"
-    >
+    <h1 class="hero-heading">
       <span class="reveal block">Hi, I'm</span>
       <span class="reveal block" style="--d: 90ms"
         ><!-- Funnel spaces "a" like a round letter; at this size the M-a and
@@ -80,10 +72,7 @@ const stack = [
     </div>
   </div>
 
-  <section
-    id="Projects"
-    class="w-full max-w-[1800px] mx-auto pt-28 md:pt-36 scroll-mt-6"
-  >
+  <section id="Projects" class="page-width pt-28 md:pt-36 scroll-mt-6">
     <div
       class="flex items-end justify-between gap-4 border-b border-neutral-800 pb-4 mb-10"
     >
@@ -93,7 +82,7 @@ const stack = [
         Selected Work
       </h2>
       <span class="font-mono text-base text-accent"
-        >({pad(projects.length)})</span
+        >({twoDigits(projects.length)})</span
       >
     </div>
     <p
@@ -104,11 +93,15 @@ const stack = [
     </p>
     <ol class="grid sm:grid-cols-2 gap-x-6 gap-y-14 md:gap-x-10 md:gap-y-20">
       {
-        projects.map((proj, i) => (
-          <li class:list={[i === 0 && "sm:col-span-2"]}>
-            <ProjectCard project={proj} index={i} variant={variantFor(i)} />
-          </li>
-        ))
+        projects.map((project, i) => {
+          // The top project gets the full width, the rest share a two-column grid
+          const featured = i === 0;
+          return (
+            <li class:list={[featured && "sm:col-span-2"]}>
+              <ProjectCard {project} index={i} {featured} />
+            </li>
+          );
+        })
       }
     </ol>
   </section>

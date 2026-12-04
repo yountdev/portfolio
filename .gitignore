@@ -12,17 +12,12 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-
 # environment variables
 .env
 .env.production
 
 # macOS-specific files
 .DS_Store
-
-# licensed fonts, fetched from R2 at build time
-public/fonts/Clash Display/
-public/fonts/Clash Grotesk/
 
 # lighthouse output
 .lighthouseci/

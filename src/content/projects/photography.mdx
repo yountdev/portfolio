@@ -1,7 +1,6 @@
 ---
 year: 2023
 title: "Alyson Nicole Photography"
-nick: "photography"
 description: "A fast, image-heavy portfolio with a mosaic gallery, price list, and email contact form."
 rank: 2
 url: "https://alysonnicole.photography"
@@ -9,9 +8,7 @@ tags: ["Design", "Branding", "Performance"]
 cover: "../../assets/photography.png"
 ---
 
-import { Image } from "astro:assets";
-import Lighthouse from "../../components/Lighthouse.astro";
-import photography_gtmetrix from "../../assets/photography-gtmetrix.jpg";
+import photographyGtmetrix from "../../assets/photography-gtmetrix.jpg";
 
 I made this website for a photographer to showcase photos and list prices. It features a logo I designed, a responsive mosaic of photos, and an HTML form that sends responses by email.
 
@@ -22,7 +19,7 @@ I made this website for a photographer to showcase photos and list prices. It fe
 **Lowering page load times.** The site is image-heavy, so keeping it fast took more care than usual. The images are compressed to about 1MB in total.
 
 <Image
-  src={photography_gtmetrix}
+  src={photographyGtmetrix}
   alt="GTmetrix screenshot"
   class="rounded-lg my-5!"
 />

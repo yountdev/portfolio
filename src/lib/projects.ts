@@ -11,4 +11,4 @@ export async function getVisibleProjects() {
     );
 }
 
-export const pad = (n: number) => String(n).padStart(2, "0");
+export const twoDigits = (n: number) => String(n).padStart(2, "0");

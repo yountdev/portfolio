@@ -1,24 +1,13 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { CATEGORIES, pageKey } from "../src/lib/lighthouse.js";
 
 export const REPORTS = ".lighthouseci";
-export const CATEGORIES = {
-  performance: "Performance",
-  accessibility: "Accessibility",
-  "best-practices": "Best Practices",
-  seo: "SEO",
-};
 
 export const median = (xs) => {
   const s = [...xs].sort((a, b) => a - b);
   const m = s.length >> 1;
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
-};
-
-// "https://lotlegends.us" -> "lotlegends.us/"
-export const pageKey = (url) => {
-  const u = new URL(url);
-  return `${u.host}${u.pathname}`;
 };
 
 export function readScores(dir = REPORTS) {
