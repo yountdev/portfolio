@@ -1,0 +1,1763 @@
+---
+import Main from "../layouts/Main.astro";
+import { getVisibleProjects } from "../lib/projects";
+import { siteKey } from "../lib/status.js";
+import { loadStatusHistory } from "../lib/status-history";
+import {
+  BAND_LABELS,
+  type BaseSiteMeta,
+  computeStatusView,
+  formatDateTime,
+  formatRelativeTime,
+} from "../lib/status-view";
+
+const siteOrigin = Astro.site?.origin ?? "https://yount.dev";
+const projects = await getVisibleProjects();
+
+const siteSpecs: Array<BaseSiteMeta & { url: string }> = [
+  {
+    label: "yount.dev (homepage)",
+    shortLabel: "yount.dev",
+    sublabel: "yount.dev/",
+    href: "/",
+    url: `${siteOrigin}/`,
+    key: siteKey(`${siteOrigin}/`),
+  },
+  ...projects.map((p) => {
+    const u = new URL(p.data.url);
+    return {
+      label: p.data.title,
+      shortLabel: p.data.title,
+      sublabel: u.host,
+      href: `/projects/${p.id}`,
+      url: p.data.url,
+      key: siteKey(p.data.url),
+    };
+  }),
+];
+
+const baseSites: BaseSiteMeta[] = siteSpecs.map(
+  ({ url: _url, ...meta }) => meta,
+);
+
+const { runs: history, source: historySource } = await loadStatusHistory(
+  siteSpecs.map((s) => s.url),
+);
+
+const view = computeStatusView(baseSites, history);
+
+const pipelineNodes = [
+  {
+    title: "2× daily / deploy",
+    sub: "cron + wait-for-deploy.sh",
+    accent: false,
+  },
+  {
+    title: "HTTPS + TLS probe",
+    sub: "status, TTFB & cert expiry",
+    accent: false,
+  },
+  {
+    title: "Retry on failure",
+    sub: "re-check after 1.5s",
+    accent: false,
+  },
+  {
+    title: "history.json",
+    sub: "orphan status branch",
+    accent: true,
+  },
+];
+
+const steps = [
+  {
+    num: "01",
+    title: "Auto-discover every live site",
+    body: "The script scans src/content/projects/ front matter alongside yount.dev on every run, skipping hidden entries. Shipping a new client project adds it to uptime and certificate monitoring automatically with zero workflow edits.",
+  },
+  {
+    num: "02",
+    title: "Confirm blips and inspect TLS directly",
+    body: "Each URL gets an HTTPS GET check with a 10-second timeout; any error is retried once after 1.5 seconds before recording downtime. A direct node:tls handshake reads the negotiated TLS version, issuer, and days left on the leaf certificate.",
+  },
+  {
+    num: "03",
+    title: "Stay current without extra rebuilds",
+    body: "The workflow appends each run to history.json (capped at 180 checks, or about 90 days) on an orphan status branch. Astro renders a static snapshot at build time so the page works without JavaScript, and the browser fetches newer checks directly from history.json when available.",
+  },
+];
+---
+
+<Main
+  title="Monitoring uptime & TLS"
+  description="How yount.dev and its shipped client sites are monitored twice daily for availability, response latency, and TLS certificate expiry."
+>
+  <article
+    class="page-width flex flex-col pt-8 md:pt-10 pb-24 md:pb-32"
+    data-status-root
+    data-history-source={historySource}
+    data-latest-date={view.latestRun?.date ?? ""}
+    data-sites={JSON.stringify(baseSites)}
+  >
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <a
+        href="/#notes"
+        data-back-link
+        class="back-link meta hover:text-accent inline-flex items-center min-h-[44px] py-2 -my-2"
+      >
+        &larr; Under the hood
+      </a>
+      <span class="meta">02 / GitHub Actions + TLS Probes</span>
+    </div>
+
+    <h1
+      class="reveal font-header font-semibold text-fg leading-[0.95] tracking-[-0.03em] text-[clamp(2.75rem,7.5vw,6.5rem)] mt-10 md:mt-14 max-w-4xl"
+    >
+      Monitoring uptime &amp; TLS
+    </h1>
+
+    <p
+      class="reveal text-xl md:text-2xl leading-relaxed text-fg-muted max-w-3xl mt-6"
+      style="--d: 80ms"
+    >
+      Static sites don't need much maintenance, though hosting, DNS, and TLS
+      renewals can still slip over time. Twice a day, a GitHub Action checks
+      this site and every shipped project for availability, response time, and
+      certificate expiry, without relying on a paid monitoring service.
+    </p>
+
+    <section class="mt-14 md:mt-16" aria-labelledby="status-heading">
+      <div class="flex flex-wrap items-baseline justify-between gap-4 mb-6">
+        <h2
+          id="status-heading"
+          class="font-header font-medium text-2xl md:text-3xl tracking-[-0.02em] text-fg"
+        >
+          Current status
+        </h2>
+        <div
+          class="meta flex flex-wrap items-center gap-x-4 gap-y-1"
+          data-status-meta
+        >
+          {
+            view.totalRuns > 0 && (
+              <span data-runs-label>
+                {view.totalRuns} recorded{" "}
+                {view.totalRuns === 1 ? "check" : "checks"}
+              </span>
+            )
+          }
+          {
+            view.latestRun && (
+              <span data-last-checked>
+                Last checked{" "}
+                <time
+                  datetime={view.latestRun.date}
+                  title={`${formatDateTime(view.latestRun.date)} UTC`}
+                  data-relative-time
+                >
+                  {formatRelativeTime(view.latestRun.date)}
+                </time>
+              </span>
+            )
+          }
+        </div>
+      </div>
+
+      <div class="status-panel">
+        <dl class="summary-strip" aria-label="Monitoring summary">
+          <div class="summary-cell">
+            <dt class="summary-label">Sites online</dt>
+            <dd class="summary-value-row">
+              <span
+                class={`band-mark ${view.allOnline ? "pass" : "fail"}`}
+                data-summary-online-mark
+                aria-hidden="true"
+              ></span>
+              <span class="summary-value" data-summary-online>
+                {view.onlineCount}/{view.totalSites}
+              </span>
+              <span class="sr-only" data-summary-online-sr>
+                ({view.allOnline ? "All healthy" : "Outage detected"})
+              </span>
+            </dd>
+          </div>
+          <div class="summary-cell">
+            <dt class="summary-label">Overall uptime</dt>
+            <dd class="summary-value" data-summary-uptime>
+              {view.overallUptimePct !== null ? `${view.overallUptimePct}%` : "--"}
+            </dd>
+          </div>
+          <div class="summary-cell">
+            <dt class="summary-label">Median latency</dt>
+            <dd class="summary-value" data-summary-latency>
+              {view.medianLatency !== null ? `${view.medianLatency} ms` : "--"}
+            </dd>
+          </div>
+          <div class="summary-cell">
+            <dt class="summary-label">Shortest TLS cert</dt>
+            <dd class="summary-value-row">
+              <span
+                class={`band-mark ${view.certSummaryBand}`}
+                data-summary-cert-mark
+                aria-hidden="true"
+              ></span>
+              <span class="summary-value" data-summary-cert>
+                {view.certSummaryText}
+              </span>
+              <span class="sr-only" data-summary-cert-sr>
+                ({BAND_LABELS[view.certSummaryBand]})
+              </span>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="status-scroll-wrap" data-status-scroll-wrap>
+          <div class="scroll-hint meta" aria-hidden="true">
+            Scroll table →
+          </div>
+          <div class="status-scroll" data-status-scroll>
+            <table class="status-table">
+              <thead>
+                <tr>
+                  <th scope="col">Site</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Uptime</th>
+                  <th scope="col" class="num-col">Latency</th>
+                  <th scope="col" class="num-col">TLS &amp; cert</th>
+                </tr>
+              </thead>
+              <tbody data-status-tbody>
+                {
+                  view.tracked.map((row) => (
+                    <tr>
+                      <td>
+                        <a href={row.href} class="site-link">
+                          <span class="site-name">{row.label}</span>
+                          <span class="site-host">{row.sublabel}</span>
+                        </a>
+                      </td>
+                      <td>
+                        {row.latest && row.latestBand ? (
+                          <span class={`status-chip ${row.latestBand}`}>
+                            <span
+                              class={`band-mark ${row.latestBand}`}
+                              aria-hidden="true"
+                            ></span>
+                            <span>{row.statusLabel}</span>
+                            <span class="sr-only">
+                              {" "}
+                              ({BAND_LABELS[row.latestBand]})
+                            </span>
+                          </span>
+                        ) : (
+                          <span class="meta text-fg-subtle">--</span>
+                        )}
+                      </td>
+                      <td>
+                        <div class="uptime-cell">
+                          <span class="tick-bar" aria-hidden="true">
+                            {row.ticks.map((tick) => (
+                              <span
+                                class={`tick ${tick.band}`}
+                                title={tick.title}
+                              />
+                            ))}
+                          </span>
+                          <span
+                            class={`uptime-pct ${row.uptimeBandName ?? ""}`}
+                          >
+                            {row.uptimePct !== null ? `${row.uptimePct}%` : "--"}
+                          </span>
+                          <span class="sr-only">
+                            {row.uptimePct !== null
+                              ? `${row.uptimePct}% uptime across ${row.checkCount} ${row.checkCount === 1 ? "check" : "checks"}`
+                              : "No uptime checks yet"}
+                          </span>
+                        </div>
+                      </td>
+                      <td class="num-col">
+                        <div class="latency-cell">
+                          {row.latencySparkline && (
+                            <svg
+                              class="sparkline"
+                              width="56"
+                              height="18"
+                              viewBox="0 0 56 18"
+                              fill="none"
+                              aria-hidden="true"
+                            >
+                              <polyline
+                                points={row.latencySparkline.points}
+                                stroke="var(--fg-subtle)"
+                                stroke-width="1.4"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                              />
+                              <circle
+                                cx={row.latencySparkline.lastX.toFixed(1)}
+                                cy={row.latencySparkline.lastY.toFixed(1)}
+                                r="2"
+                                fill="var(--accent)"
+                              />
+                            </svg>
+                          )}
+                          <span class="latency-value">
+                            {typeof row.latest?.latencyMs === "number"
+                              ? `${row.latest.latencyMs} ms`
+                              : "--"}
+                          </span>
+                        </div>
+                      </td>
+                      <td class="num-col">
+                        {row.latest && row.certBandName ? (
+                          <div class="tls-cell">
+                            <div class="tls-top">
+                              <span class="tls-version">
+                                {row.latest.tlsVersion ?? "TLS"}
+                              </span>
+                              <span class={`cert-chip ${row.certBandName}`}>
+                                <span>{row.certLabel}</span>
+                                <span class="sr-only">
+                                  {" "}
+                                  ({BAND_LABELS[row.certBandName]})
+                                </span>
+                              </span>
+                            </div>
+                            {row.latest.certIssuer && (
+                              <span class="tls-issuer">
+                                {row.latest.certIssuer}
+                              </span>
+                            )}
+                          </div>
+                        ) : (
+                          <span class="meta text-fg-subtle">--</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <ul
+          class="status-cards"
+          data-status-cards
+          aria-label="Current status by site"
+        >
+          {
+            view.tracked.map((row) => (
+              <li class="status-card">
+                <div class="card-head">
+                  <a href={row.href} class="site-link card-site-link">
+                    <span class="site-name">{row.label}</span>
+                    <span class="site-host">{row.sublabel}</span>
+                  </a>
+                  {row.latest && row.latestBand ? (
+                    <span class={`status-chip ${row.latestBand}`}>
+                      <span
+                        class={`band-mark ${row.latestBand}`}
+                        aria-hidden="true"
+                      ></span>
+                      <span>{row.statusLabel}</span>
+                      <span class="sr-only">
+                        {" "}
+                        ({BAND_LABELS[row.latestBand]})
+                      </span>
+                    </span>
+                  ) : (
+                    <span class="meta text-fg-subtle">--</span>
+                  )}
+                </div>
+
+                <dl class="card-metrics">
+                  <div class="card-metric">
+                    <dt>Uptime</dt>
+                    <dd class={`uptime-pct ${row.uptimeBandName ?? ""}`}>
+                      {row.uptimePct !== null ? `${row.uptimePct}%` : "--"}
+                    </dd>
+                  </div>
+                  <div class="card-metric">
+                    <dt>Latency</dt>
+                    <dd class="latency-value">
+                      {typeof row.latest?.latencyMs === "number"
+                        ? `${row.latest.latencyMs} ms`
+                        : "--"}
+                    </dd>
+                  </div>
+                  <div class="card-metric">
+                    <dt>TLS</dt>
+                    <dd class="tls-version">
+                      {row.latest?.tlsVersion ?? "--"}
+                    </dd>
+                  </div>
+                  <div class="card-metric">
+                    <dt>Cert left</dt>
+                    <dd>
+                      {row.latest && row.certBandName ? (
+                        <span class={`cert-chip ${row.certBandName}`}>
+                          <span>{row.certLabel}</span>
+                          <span class="sr-only">
+                            {" "}
+                            ({BAND_LABELS[row.certBandName]})
+                          </span>
+                        </span>
+                      ) : (
+                        <span class="meta">--</span>
+                      )}
+                    </dd>
+                  </div>
+                </dl>
+
+                <div class="card-ticks-row">
+                  <span class="tick-bar" aria-hidden="true">
+                    {row.ticks.map((tick) => (
+                      <span class={`tick ${tick.band}`} title={tick.title} />
+                    ))}
+                  </span>
+                  {row.latest?.certIssuer && (
+                    <span class="meta">{row.latest.certIssuer}</span>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="status-footer meta">
+          <ul class="flex flex-wrap gap-5" aria-label="Status states">
+            <li class="legend pass">200 OK &amp; cert &ge; 14d</li>
+            <li class="legend average">Cert &lt; 14d</li>
+            <li class="legend fail">Down or invalid cert</li>
+          </ul>
+          <span>2× daily / GitHub Actions</span>
+        </div>
+      </div>
+
+      {
+        view.runHistoryLog.length > 0 && (
+          <details class="history-log">
+            <summary class="history-summary">
+              <span class="history-summary-title">
+                <span class="history-chevron" aria-hidden="true">
+                  ▸
+                </span>
+                <span data-history-count>
+                  Check history ({view.totalRuns}{" "}
+                  {view.totalRuns === 1 ? "check" : "checks"})
+                </span>
+              </span>
+              <span class="meta history-summary-hint">
+                Most recent first (UTC)
+              </span>
+            </summary>
+
+            <div class="history-body">
+              <ol class="history-list" data-history-list>
+                {view.runHistoryLog.map((run) => (
+                  <li class="history-row">
+                    <div class="history-row-head">
+                      <div class="history-date-group">
+                        <time class="history-date" datetime={run.date}>
+                          {run.formattedDate} UTC
+                        </time>
+                        {run.event && (
+                          <span class="history-event">{run.event}</span>
+                        )}
+                      </div>
+                      <span
+                        class={`history-avg ${run.allUp ? "pass" : "fail"}`}
+                      >
+                        <span
+                          class={`band-mark ${run.allUp ? "pass" : "fail"}`}
+                          aria-hidden="true"
+                        ></span>
+                        <span>
+                          {run.up}/{run.total} online
+                        </span>
+                      </span>
+                    </div>
+                    {run.entries.length > 0 && (
+                      <ul class="history-sites">
+                        {run.entries.map((entry) => (
+                          <li class={`history-site-pill ${entry.bandName}`}>
+                            <span class="history-site-name">{entry.label}</span>
+                            <span class="history-site-score">
+                              <span
+                                class={`band-mark ${entry.bandName}`}
+                                aria-hidden="true"
+                              ></span>
+                              <span>
+                                {entry.ok
+                                  ? `${entry.latencyMs ?? "--"} ms`
+                                  : "down"}
+                              </span>
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </details>
+        )
+      }
+    </section>
+
+    <section class="mt-20 md:mt-24" aria-labelledby="pipeline-heading">
+      <div class="flex flex-wrap items-baseline justify-between gap-4 mb-8">
+        <h2
+          id="pipeline-heading"
+          class="font-header font-medium text-2xl md:text-3xl tracking-[-0.02em] text-fg"
+        >
+          How the monitor runs
+        </h2>
+        <span class="meta">Zero third-party services</span>
+      </div>
+
+      <div class="schematic-wide">
+        <ol class="pipeline-nodes" aria-label="Automated monitoring stages">
+          {
+            pipelineNodes.map((node, index) => (
+              <li class="pipeline-step">
+                <div
+                  class:list={[
+                    "pipeline-box",
+                    node.accent && "pipeline-box-accent",
+                  ]}
+                >
+                  <span class="pipeline-title">{node.title}</span>
+                  <span class="pipeline-sub">{node.sub}</span>
+                </div>
+                {index < pipelineNodes.length - 1 && (
+                  <span
+                    class:list={[
+                      "pipeline-arrow",
+                      index === pipelineNodes.length - 2 &&
+                        "pipeline-arrow-accent",
+                    ]}
+                    aria-hidden="true"
+                  >
+                    <span class="arrow-h">→</span>
+                    <span class="arrow-v">↓</span>
+                  </span>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+        <p class="pipeline-caption">
+          Pre-rendered at Astro build time for zero-JS support and refreshed in
+          the browser directly from history.json
+        </p>
+      </div>
+
+      <ol class="steps-grid">
+        {
+          steps.map(({ num, title, body }) => (
+            <li class="step-card">
+              <span class="meta text-accent">{num}</span>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="mt-8 meta source-links">
+        <span class="source-prefix">Source:</span>
+        <a
+          class="source-link"
+          href="https://github.com/yountdev/portfolio/blob/main/.github/workflows/status.yml"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="source-link-label">
+            status.yml <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+        <a
+          class="source-link"
+          href="https://github.com/yountdev/portfolio/blob/main/scripts/status-check.mjs"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="source-link-label">
+            status-check.mjs <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+        <a
+          class="source-link"
+          href="https://raw.githubusercontent.com/yountdev/portfolio/status/history.json"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="source-link-label">
+            history.json <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+      </div>
+    </section>
+  </article>
+</Main>
+
+<script>
+  import {
+    BAND_LABELS,
+    type BaseSiteMeta,
+    computeStatusView,
+    formatDateTime,
+    formatRelativeTime,
+    type LatencySparkline,
+    STATUS_HISTORY_URL,
+    type StatusBand,
+    type StatusRun,
+    type StatusViewModel,
+  } from "../lib/status-view";
+
+  let cleanup: (() => void) | undefined;
+
+  function el<K extends keyof HTMLElementTagNameMap>(
+    tag: K,
+    className?: string,
+    text?: string,
+  ): HTMLElementTagNameMap[K] {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function createSparklineSvg(spark: LatencySparkline): SVGSVGElement {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", "sparkline");
+    svg.setAttribute("width", "56");
+    svg.setAttribute("height", "18");
+    svg.setAttribute("viewBox", "0 0 56 18");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("aria-hidden", "true");
+
+    const poly = document.createElementNS(ns, "polyline");
+    poly.setAttribute("points", spark.points);
+    poly.setAttribute("stroke", "var(--fg-subtle)");
+    poly.setAttribute("stroke-width", "1.4");
+    poly.setAttribute("stroke-linecap", "round");
+    poly.setAttribute("stroke-linejoin", "round");
+
+    const dot = document.createElementNS(ns, "circle");
+    dot.setAttribute("cx", spark.lastX.toFixed(1));
+    dot.setAttribute("cy", spark.lastY.toFixed(1));
+    dot.setAttribute("r", "2");
+    dot.setAttribute("fill", "var(--accent)");
+
+    svg.append(poly, dot);
+    return svg;
+  }
+
+  function createStatusChip(bandName: StatusBand, label: string): HTMLElement {
+    const chip = el("span", `status-chip ${bandName}`);
+    const mark = el("span", `band-mark ${bandName}`);
+    mark.setAttribute("aria-hidden", "true");
+    const text = el("span", undefined, label);
+    const sr = el("span", "sr-only", ` (${BAND_LABELS[bandName]})`);
+    chip.append(mark, text, sr);
+    return chip;
+  }
+
+  function createCertChip(bandName: StatusBand, label: string): HTMLElement {
+    const chip = el("span", `cert-chip ${bandName}`);
+    const text = el("span", undefined, label);
+    const sr = el("span", "sr-only", ` (${BAND_LABELS[bandName]})`);
+    chip.append(text, sr);
+    return chip;
+  }
+
+  function createTickBar(
+    ticks: Array<{ band: StatusBand | "empty"; title: string }>,
+  ): HTMLElement {
+    const bar = el("span", "tick-bar");
+    bar.setAttribute("aria-hidden", "true");
+    for (const tick of ticks) {
+      const t = el("span", `tick ${tick.band}`);
+      t.title = tick.title;
+      bar.append(t);
+    }
+    return bar;
+  }
+
+  function renderView(root: HTMLElement, view: StatusViewModel) {
+    const runsLabel = root.querySelector<HTMLElement>("[data-runs-label]");
+    if (runsLabel) {
+      runsLabel.textContent = `${view.totalRuns} recorded ${view.totalRuns === 1 ? "check" : "checks"}`;
+    }
+    const lastChecked = root.querySelector<HTMLElement>("[data-last-checked]");
+    if (lastChecked && view.latestRun) {
+      const timeEl = el(
+        "time",
+        undefined,
+        formatRelativeTime(view.latestRun.date),
+      );
+      timeEl.setAttribute("datetime", view.latestRun.date);
+      timeEl.setAttribute(
+        "title",
+        `${formatDateTime(view.latestRun.date)} UTC`,
+      );
+      timeEl.dataset.relativeTime = "";
+      lastChecked.replaceChildren("Last checked ", timeEl);
+    }
+
+    const onlineMark = root.querySelector<HTMLElement>(
+      "[data-summary-online-mark]",
+    );
+    if (onlineMark) {
+      onlineMark.className = `band-mark ${view.allOnline ? "pass" : "fail"}`;
+    }
+    const onlineEl = root.querySelector<HTMLElement>("[data-summary-online]");
+    if (onlineEl) {
+      onlineEl.textContent = `${view.onlineCount}/${view.totalSites}`;
+    }
+    const onlineSr = root.querySelector<HTMLElement>(
+      "[data-summary-online-sr]",
+    );
+    if (onlineSr) {
+      onlineSr.textContent = `(${view.allOnline ? "All healthy" : "Outage detected"})`;
+    }
+
+    const uptimeEl = root.querySelector<HTMLElement>("[data-summary-uptime]");
+    if (uptimeEl) {
+      uptimeEl.textContent =
+        view.overallUptimePct !== null ? `${view.overallUptimePct}%` : "--";
+    }
+    const latencyEl = root.querySelector<HTMLElement>("[data-summary-latency]");
+    if (latencyEl) {
+      latencyEl.textContent =
+        view.medianLatency !== null ? `${view.medianLatency} ms` : "--";
+    }
+
+    const certMark = root.querySelector<HTMLElement>(
+      "[data-summary-cert-mark]",
+    );
+    if (certMark) {
+      certMark.className = `band-mark ${view.certSummaryBand}`;
+    }
+    const certEl = root.querySelector<HTMLElement>("[data-summary-cert]");
+    if (certEl) certEl.textContent = view.certSummaryText;
+    const certSr = root.querySelector<HTMLElement>("[data-summary-cert-sr]");
+    if (certSr) certSr.textContent = `(${BAND_LABELS[view.certSummaryBand]})`;
+
+    const tbody = root.querySelector<HTMLElement>("[data-status-tbody]");
+    if (tbody) {
+      tbody.replaceChildren();
+      for (const row of view.tracked) {
+        const tr = el("tr");
+
+        const siteTd = el("td");
+        const link = el("a", "site-link");
+        link.href = row.href;
+        link.append(
+          el("span", "site-name", row.label),
+          el("span", "site-host", row.sublabel),
+        );
+        siteTd.append(link);
+
+        const statusTd = el("td");
+        if (row.latest && row.latestBand) {
+          statusTd.append(createStatusChip(row.latestBand, row.statusLabel));
+        } else {
+          statusTd.append(el("span", "meta text-fg-subtle", "--"));
+        }
+
+        const uptimeTd = el("td");
+        const uptimeCell = el("div", "uptime-cell");
+        uptimeCell.append(
+          createTickBar(row.ticks),
+          el(
+            "span",
+            `uptime-pct ${row.uptimeBandName ?? ""}`.trim(),
+            row.uptimePct !== null ? `${row.uptimePct}%` : "--",
+          ),
+          el(
+            "span",
+            "sr-only",
+            row.uptimePct !== null
+              ? `${row.uptimePct}% uptime across ${row.checkCount} ${row.checkCount === 1 ? "check" : "checks"}`
+              : "No uptime checks yet",
+          ),
+        );
+        uptimeTd.append(uptimeCell);
+
+        const latencyTd = el("td", "num-col");
+        const latencyCell = el("div", "latency-cell");
+        if (row.latencySparkline) {
+          latencyCell.append(createSparklineSvg(row.latencySparkline));
+        }
+        latencyCell.append(
+          el(
+            "span",
+            "latency-value",
+            typeof row.latest?.latencyMs === "number"
+              ? `${row.latest.latencyMs} ms`
+              : "--",
+          ),
+        );
+        latencyTd.append(latencyCell);
+
+        const tlsTd = el("td", "num-col");
+        if (row.latest && row.certBandName) {
+          const tlsCell = el("div", "tls-cell");
+          const tlsTop = el("div", "tls-top");
+          tlsTop.append(
+            el("span", "tls-version", row.latest.tlsVersion ?? "TLS"),
+            createCertChip(row.certBandName, row.certLabel),
+          );
+          tlsCell.append(tlsTop);
+          if (row.latest.certIssuer) {
+            tlsCell.append(el("span", "tls-issuer", row.latest.certIssuer));
+          }
+          tlsTd.append(tlsCell);
+        } else {
+          tlsTd.append(el("span", "meta text-fg-subtle", "--"));
+        }
+
+        tr.append(siteTd, statusTd, uptimeTd, latencyTd, tlsTd);
+        tbody.append(tr);
+      }
+    }
+
+    const cards = root.querySelector<HTMLElement>("[data-status-cards]");
+    if (cards) {
+      cards.replaceChildren();
+      for (const row of view.tracked) {
+        const li = el("li", "status-card");
+        const head = el("div", "card-head");
+        const link = el("a", "site-link card-site-link");
+        link.href = row.href;
+        link.append(
+          el("span", "site-name", row.label),
+          el("span", "site-host", row.sublabel),
+        );
+        head.append(
+          link,
+          row.latest && row.latestBand
+            ? createStatusChip(row.latestBand, row.statusLabel)
+            : el("span", "meta text-fg-subtle", "--"),
+        );
+
+        const metrics = el("dl", "card-metrics");
+
+        const mUptime = el("div", "card-metric");
+        mUptime.append(
+          el("dt", undefined, "Uptime"),
+          el(
+            "dd",
+            `uptime-pct ${row.uptimeBandName ?? ""}`.trim(),
+            row.uptimePct !== null ? `${row.uptimePct}%` : "--",
+          ),
+        );
+
+        const mLatency = el("div", "card-metric");
+        mLatency.append(
+          el("dt", undefined, "Latency"),
+          el(
+            "dd",
+            "latency-value",
+            typeof row.latest?.latencyMs === "number"
+              ? `${row.latest.latencyMs} ms`
+              : "--",
+          ),
+        );
+
+        const mTls = el("div", "card-metric");
+        mTls.append(
+          el("dt", undefined, "TLS"),
+          el("dd", "tls-version", row.latest?.tlsVersion ?? "--"),
+        );
+
+        const mCert = el("div", "card-metric");
+        const certDd = el("dd");
+        certDd.append(
+          row.latest && row.certBandName
+            ? createCertChip(row.certBandName, row.certLabel)
+            : el("span", "meta", "--"),
+        );
+        mCert.append(el("dt", undefined, "Cert left"), certDd);
+
+        metrics.append(mUptime, mLatency, mTls, mCert);
+
+        const ticksRow = el("div", "card-ticks-row");
+        ticksRow.append(createTickBar(row.ticks));
+        if (row.latest?.certIssuer) {
+          ticksRow.append(el("span", "meta", row.latest.certIssuer));
+        }
+
+        li.append(head, metrics, ticksRow);
+        cards.append(li);
+      }
+    }
+
+    const historyCount = root.querySelector<HTMLElement>(
+      "[data-history-count]",
+    );
+    if (historyCount) {
+      historyCount.textContent = `Check history (${view.totalRuns} ${view.totalRuns === 1 ? "check" : "checks"})`;
+    }
+
+    const historyList = root.querySelector<HTMLElement>("[data-history-list]");
+    if (historyList) {
+      historyList.replaceChildren();
+      for (const run of view.runHistoryLog) {
+        const li = el("li", "history-row");
+        const head = el("div", "history-row-head");
+
+        const dateGroup = el("div", "history-date-group");
+        const timeEl = el("time", "history-date", `${run.formattedDate} UTC`);
+        timeEl.setAttribute("datetime", run.date);
+        dateGroup.append(timeEl);
+        if (run.event) {
+          dateGroup.append(el("span", "history-event", run.event));
+        }
+
+        const avg = el("span", `history-avg ${run.allUp ? "pass" : "fail"}`);
+        const avgMark = el(
+          "span",
+          `band-mark ${run.allUp ? "pass" : "fail"}`,
+        );
+        avgMark.setAttribute("aria-hidden", "true");
+        avg.append(avgMark, el("span", undefined, `${run.up}/${run.total} online`));
+
+        head.append(dateGroup, avg);
+        li.append(head);
+
+        if (run.entries.length > 0) {
+          const sitesUl = el("ul", "history-sites");
+          for (const entry of run.entries) {
+            const pill = el("li", `history-site-pill ${entry.bandName}`);
+            const score = el("span", "history-site-score");
+            const mark = el("span", `band-mark ${entry.bandName}`);
+            mark.setAttribute("aria-hidden", "true");
+            score.append(
+              mark,
+              el(
+                "span",
+                undefined,
+                entry.ok ? `${entry.latencyMs ?? "--"} ms` : "down",
+              ),
+            );
+            pill.append(el("span", "history-site-name", entry.label), score);
+            sitesUl.append(pill);
+          }
+          li.append(sitesUl);
+        }
+
+        historyList.append(li);
+      }
+    }
+  }
+
+  function initStatusPage() {
+    cleanup?.();
+    cleanup = undefined;
+
+    const root = document.querySelector<HTMLElement>("[data-status-root]");
+    if (!root) return;
+
+    const controller = new AbortController();
+    let scrollCleanup: (() => void) | undefined;
+
+    const wrap = root.querySelector<HTMLElement>("[data-status-scroll-wrap]");
+    const scroller = root.querySelector<HTMLElement>("[data-status-scroll]");
+    if (wrap && scroller) {
+      const update = () => {
+        const overflows = scroller.scrollWidth > scroller.clientWidth + 1;
+        const atEnd =
+          scroller.scrollLeft + scroller.clientWidth >=
+          scroller.scrollWidth - 2;
+        if (overflows) {
+          wrap.dataset.overflow = "true";
+        } else {
+          delete wrap.dataset.overflow;
+        }
+        if (atEnd) {
+          wrap.dataset.scrolledEnd = "true";
+        } else {
+          delete wrap.dataset.scrolledEnd;
+        }
+      };
+
+      const observer = new ResizeObserver(update);
+      observer.observe(scroller);
+      scroller.addEventListener("scroll", update, { passive: true });
+      update();
+
+      scrollCleanup = () => {
+        observer.disconnect();
+        scroller.removeEventListener("scroll", update);
+      };
+    }
+
+    // Refresh build-time relative timestamp against the visitor's current clock
+    const relTime = root.querySelector<HTMLTimeElement>("[data-relative-time]");
+    const relIso = relTime?.getAttribute("datetime");
+    if (relTime && relIso) {
+      relTime.textContent = formatRelativeTime(relIso);
+    }
+
+    // Hydrate from the orphan status branch if newer checks exist than the build snapshot
+    const sitesRaw = root.dataset.sites;
+    if (sitesRaw) {
+      void (async () => {
+        try {
+          const baseSites = JSON.parse(sitesRaw) as BaseSiteMeta[];
+          const res = await fetch(STATUS_HISTORY_URL, {
+            cache: "no-store",
+            signal: controller.signal,
+          });
+          if (!res.ok) return;
+          const runs = (await res.json()) as StatusRun[];
+          if (
+            controller.signal.aborted ||
+            !Array.isArray(runs) ||
+            runs.length === 0
+          ) {
+            return;
+          }
+
+          const latestRemoteDate = runs.at(-1)?.date ?? "";
+          const buildDate = root.dataset.latestDate ?? "";
+          const wasBuildFallback = root.dataset.historySource === "build";
+          if (
+            wasBuildFallback ||
+            (latestRemoteDate && latestRemoteDate > buildDate)
+          ) {
+            renderView(root, computeStatusView(baseSites, runs));
+          }
+        } catch {
+          // Silently keep build-time snapshot when offline or before first Action run
+        }
+      })();
+    }
+
+    cleanup = () => {
+      controller.abort();
+      scrollCleanup?.();
+    };
+  }
+
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+  document.addEventListener("astro:page-load", initStatusPage);
+</script>
+
+<style>
+  .status-panel,
+  .history-log {
+    --pass: #0cce6b;
+    --average: #ffa400;
+    --fail: #ff4e42;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .summary-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px;
+    background: color-mix(in srgb, var(--ink) 35%, var(--surface));
+  }
+  .summary-label {
+    font:
+      12px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    color: var(--fg-subtle);
+  }
+  .summary-value-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .summary-value {
+    font:
+      500 clamp(1.375rem, 2vw, 1.875rem) / 1.1 "Funnel Display",
+      sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.025em;
+    color: var(--fg);
+  }
+
+  .status-scroll-wrap {
+    position: relative;
+  }
+  .status-scroll-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 40px;
+    pointer-events: none;
+    background: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in srgb, var(--surface) 92%, var(--ink))
+    );
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+  .status-scroll-wrap[data-overflow="true"]:not([data-scrolled-end="true"])::after {
+    opacity: 1;
+  }
+  .scroll-hint {
+    display: none;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--ink) 35%, transparent);
+    font-size: 12px;
+    color: var(--fg-subtle);
+  }
+  .status-scroll-wrap[data-overflow="true"]:not([data-scrolled-end="true"])
+    .scroll-hint {
+    display: flex;
+  }
+
+  .status-scroll {
+    overflow-x: auto;
+  }
+  .status-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 780px;
+  }
+  .status-table th:first-child,
+  .status-table :global(td:first-child) {
+    min-width: 14rem;
+  }
+  .status-table th {
+    padding: 15px 20px;
+    text-align: left;
+    font:
+      12px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    color: var(--fg-subtle);
+    border-bottom: 1px solid var(--line);
+    font-weight: 400;
+  }
+  .status-table :global(td) {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  .status-table :global(tbody tr:last-child td) {
+    border-bottom: none;
+  }
+  .status-table :global(tbody tr) {
+    transition: background-color 150ms ease;
+  }
+  .status-table :global(tbody tr:hover) {
+    background: color-mix(in srgb, var(--ink) 55%, transparent);
+  }
+  .status-table :global(.num-col) {
+    text-align: right !important;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .status-panel :global(.site-link) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 44px;
+    gap: 2px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  .status-panel :global(.site-name) {
+    font:
+      500 1rem/1.3 "Funnel Display",
+      sans-serif;
+    color: var(--fg);
+    transition: color 150ms ease;
+  }
+  .status-panel :global(.site-link:hover .site-name) {
+    color: var(--accent);
+  }
+  .status-panel :global(.site-host) {
+    font:
+      12px/1.3 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    color: var(--fg-subtle);
+  }
+
+  .status-panel :global(.band-mark),
+  .history-log :global(.band-mark) {
+    display: inline-block;
+    flex: none;
+    width: 7px;
+    height: 7px;
+    background: var(--tone);
+  }
+  .status-panel :global(.band-mark.pass),
+  .history-log :global(.band-mark.pass) {
+    border-radius: 50%;
+  }
+  .status-panel :global(.band-mark.fail),
+  .history-log :global(.band-mark.fail) {
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  .status-panel :global(.pass),
+  .history-log :global(.pass) {
+    --tone: var(--pass);
+  }
+  .status-panel :global(.average),
+  .history-log :global(.average) {
+    --tone: var(--average);
+  }
+  .status-panel :global(.fail),
+  .history-log :global(.fail) {
+    --tone: var(--fail);
+  }
+
+  .status-panel :global(.status-chip),
+  .status-panel :global(.cert-chip) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    font:
+      500 13px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--tone);
+    background: color-mix(in srgb, var(--tone) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
+    white-space: nowrap;
+  }
+  .status-panel :global(.cert-chip) {
+    padding: 2px 7px;
+    font-size: 12px;
+  }
+
+  .status-panel :global(.uptime-cell) {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .status-panel :global(.tick-bar) {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 18px;
+  }
+  .status-panel :global(.tick) {
+    width: 3px;
+    height: 14px;
+    border-radius: 1px;
+    background: var(--tone);
+  }
+  .status-panel :global(.tick.empty) {
+    background: var(--line);
+    opacity: 0.45;
+  }
+  .status-panel :global(.uptime-pct) {
+    font:
+      500 13px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--tone, var(--fg));
+  }
+
+  .status-panel :global(.latency-cell) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  .status-panel :global(.sparkline) {
+    display: block;
+    flex: none;
+  }
+  .status-panel :global(.latency-value) {
+    font:
+      13px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg);
+  }
+
+  .status-panel :global(.tls-cell) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+  }
+  .status-panel :global(.tls-top) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .status-panel :global(.tls-version) {
+    font:
+      13px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    color: var(--fg);
+  }
+  .status-panel :global(.tls-issuer) {
+    font:
+      11px/1.25 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    color: var(--fg-subtle);
+  }
+
+  .status-cards {
+    display: none;
+  }
+
+  .status-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 16px 20px;
+    border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: var(--tone);
+  }
+  .legend.pass::before {
+    border-radius: 50%;
+  }
+  .legend.fail::before {
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  /* Check history collapsible log (matches /performance) */
+  .history-log {
+    margin-top: 16px;
+  }
+  .history-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    min-height: 48px;
+    padding: 12px 20px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--fg);
+    font:
+      500 0.9375rem/1.3 "Funnel Display",
+      sans-serif;
+    transition: background-color 150ms ease;
+  }
+  .history-summary::-webkit-details-marker {
+    display: none;
+  }
+  .history-summary:hover {
+    background: color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+  .history-summary-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .history-chevron {
+    display: inline-block;
+    color: var(--accent);
+    font:
+      12px/1 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    transition: transform 150ms ease;
+  }
+  .history-log[open] .history-chevron {
+    transform: rotate(90deg);
+  }
+  .history-summary-hint {
+    font-size: 12px;
+  }
+  .history-body {
+    border-top: 1px solid var(--line);
+    max-height: 28rem;
+    overflow-y: auto;
+  }
+  .history-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .history-list :global(.history-row) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .history-list :global(.history-row:last-child) {
+    border-bottom: none;
+  }
+  .history-list :global(.history-row-head) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  .history-list :global(.history-date-group) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .history-list :global(.history-date) {
+    font:
+      500 13px/1.3 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg);
+  }
+  .history-list :global(.history-event) {
+    padding: 2px 7px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--ink) 50%, transparent);
+    font:
+      12px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    color: var(--fg-subtle);
+  }
+  .history-list :global(.history-avg) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font:
+      500 13px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--tone);
+  }
+  .history-list :global(.history-sites) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .history-list :global(.history-site-pill) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--ink) 55%, transparent);
+    font:
+      12px/1.25 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .history-list :global(.history-site-name) {
+    color: var(--fg-muted);
+  }
+  .history-list :global(.history-site-score) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--tone);
+    font-weight: 500;
+  }
+
+  /* Pipeline diagram & steps (matches /performance) */
+  .schematic-wide {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+  .pipeline-nodes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .pipeline-step {
+    position: relative;
+    display: flex;
+  }
+  .pipeline-box {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--ink) 45%, transparent);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .pipeline-box-accent {
+    border-color: var(--accent);
+    background: var(--ink);
+  }
+  .pipeline-title {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    font-weight: 500;
+    color: var(--fg);
+  }
+  .pipeline-box-accent .pipeline-title {
+    color: var(--accent);
+  }
+  .pipeline-sub {
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: var(--fg-subtle);
+  }
+  .pipeline-arrow {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 14px);
+    transform: translate(-50%, -50%);
+    color: var(--line-strong);
+    font:
+      14px/1 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    pointer-events: none;
+  }
+  .pipeline-arrow-accent {
+    color: var(--accent);
+  }
+  .arrow-v {
+    display: none;
+  }
+  .pipeline-caption {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font:
+      0.75rem/1.5 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    color: var(--fg-subtle);
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .step-card h3 {
+    margin-top: 12px;
+    font:
+      500 1.25rem/1.25 "Funnel Display",
+      sans-serif;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+  }
+  .step-card p {
+    margin-top: 10px;
+    color: var(--fg-muted);
+    font-size: 0.96875rem;
+    line-height: 1.6;
+  }
+
+  .source-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 20px;
+  }
+  .source-prefix {
+    padding-block: 10px;
+  }
+  .source-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--fg);
+  }
+  .source-link-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding-block: 4px;
+    border-bottom: 1px solid var(--line-strong);
+    transition:
+      color 180ms ease,
+      border-color 180ms ease;
+  }
+  .source-link:hover .source-link-label {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 900px) {
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+    .summary-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 879px) {
+    .pipeline-nodes {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .pipeline-arrow {
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .arrow-h {
+      display: none;
+    }
+    .arrow-v {
+      display: inline;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .summary-cell {
+      padding: 14px 16px;
+    }
+    .status-scroll-wrap {
+      display: none;
+    }
+    .status-cards {
+      display: flex;
+      flex-direction: column;
+    }
+    .status-cards :global(.status-card) {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .status-cards :global(.status-card:last-child) {
+      border-bottom: none;
+    }
+    .status-cards :global(.card-head) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .status-cards :global(.card-site-link) {
+      min-height: 44px;
+      justify-content: center;
+    }
+    .status-cards :global(.card-metrics) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .status-cards :global(.card-metric) {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--ink) 45%, transparent);
+    }
+    .status-cards :global(.card-metric dt) {
+      font:
+        12px/1.2 ui-monospace,
+        SFMono-Regular,
+        Menlo,
+        monospace;
+      color: var(--fg-subtle);
+    }
+    .status-cards :global(.card-ticks-row) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .status-footer {
+      padding: 14px 16px;
+    }
+    .history-summary {
+      padding: 12px 16px;
+    }
+    .history-list :global(.history-row) {
+      padding: 14px 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .status-scroll-wrap::after,
+    .history-chevron {
+      transition: none;
+    }
+  }
+</style>

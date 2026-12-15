@@ -1,0 +1,62 @@
+name: Status
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 4,16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  checks: read
+  statuses: read
+
+concurrency:
+  group: status
+  cancel-in-progress: true
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://yount.dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Wait for the Cloudflare Pages deploy
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+        run: scripts/wait-for-deploy.sh
+
+      - name: Load check history from the status branch
+        run: |
+          echo "HISTORY=$RUNNER_TEMP/history.json" >> "$GITHUB_ENV"
+          if git fetch --depth=1 --quiet origin status &&
+             git show FETCH_HEAD:history.json > "$RUNNER_TEMP/history.json" 2>/dev/null; then
+            echo "Loaded $(jq length "$RUNNER_TEMP/history.json") earlier checks"
+          else
+            echo "No status history yet"
+            echo "[]" > "$RUNNER_TEMP/history.json"
+          fi
+
+      - name: Probe site availability and TLS certificates
+        run: node scripts/status-check.mjs
+
+      - name: Publish status badge and history to the status branch
+        run: |
+          mv status-out "$RUNNER_TEMP/status-out"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan status
+          git rm -rf --quiet . || true
+          cp "$RUNNER_TEMP"/status-out/*.json .
+          git add -- *.json
+          git commit -m "chore: update uptime & TLS checks"
+          git push --force origin status

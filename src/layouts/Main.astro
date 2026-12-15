@@ -107,6 +107,9 @@ const { title, description } = Astro.props;
         if (path.startsWith("/performance")) {
           return { label: "Performance", href: "/performance" };
         }
+        if (path.startsWith("/status")) {
+          return { label: "Status", href: "/status" };
+        }
         if (path.startsWith("/projects/")) {
           const heading = document.querySelector("h1")?.textContent?.trim();
           return { label: heading || "Case study", href: path };

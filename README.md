@@ -78,8 +78,8 @@ src/
   content.config.ts   Zod schema for project front matter
   components/         Header, Footer, Head, Terrain, ProjectCard, and Lighthouse
   layouts/            Page shell
-  lib/                Project ordering, WebGL2/Canvas 2D terrain renderer (terrain.ts), and Lighthouse helpers shared with scripts/
-  pages/              Homepage, /performance, 404, and /projects/[slug]
+  lib/                Project ordering, WebGL2/Canvas 2D terrain renderer (terrain.ts), and Lighthouse/status helpers shared with scripts/
+  pages/              Homepage, /performance, /status, 404, and /projects/[slug]
   styles/             Global CSS and @font-face files
   assets/             Project cover images and performance screenshots
 public/               Favicons, web manifest, social image, fonts

@@ -240,10 +240,7 @@ const toolGroups = [
               <h4>First place</h4>
               <span class="meta ctf-year">2023</span>
             </div>
-            <div class="ctf-row-meta">
-              <p>OTC CTF, Orange Technical College</p>
-              <span class="ctf-tag">Web &amp; hashes</span>
-            </div>
+            <p class="ctf-venue">OTC CTF, Orange Technical College</p>
             <p class="ctf-prior">Previously 4th (2020) and 3rd (2021)</p>
           </li>
           <li>
@@ -251,20 +248,14 @@ const toolGroups = [
               <h4>Tied for highest score</h4>
               <span class="meta ctf-year">2022</span>
             </div>
-            <div class="ctf-row-meta">
-              <p>WCSCON, University of South Florida</p>
-              <span class="ctf-tag">OSINT</span>
-            </div>
+            <p class="ctf-venue">WCSCON, University of South Florida</p>
           </li>
           <li>
             <div class="ctf-row-head">
               <h4>Three first-place finishes</h4>
               <span class="meta ctf-year">2019, 2021, 2022</span>
             </div>
-            <div class="ctf-row-meta">
-              <p>Pasco-Hernando State College Hackathon</p>
-              <span class="ctf-tag">IoT &amp; SCADA</span>
-            </div>
+            <p class="ctf-venue">Pasco-Hernando State College Hackathon</p>
           </li>
         </ul>
       </aside>
@@ -328,40 +319,46 @@ const toolGroups = [
 
       <article class="note-card">
         <div class="note-top">
-          <span class="meta">02 / WebGL2 + Canvas 2D</span>
+          <span class="meta">02 / GitHub Actions + TLS Probes</span>
         </div>
         <div class="schematic" aria-hidden="true">
           <div class="flow-steps">
             <div class="flow-node">
-              <span class="flow-title">111-row grid</span>
-              <span class="flow-sub">5 project peaks</span>
+              <span class="flow-title">2× daily / deploy</span>
+              <span class="flow-sub">cron + post-deploy</span>
             </div>
             <span class="flow-arrow"></span>
             <div class="flow-node">
-              <span class="flow-title">Depth buffer pass</span>
-              <span class="flow-sub">hidden-line occlusion</span>
+              <span class="flow-title">HTTPS + TLS probe</span>
+              <span class="flow-sub">retry on error, cert check</span>
             </div>
             <span class="flow-arrow is-accent"></span>
             <div class="flow-node is-output">
-              <span class="flow-title">WebGL2 pass</span>
-              <span class="flow-sub">instanced contours</span>
+              <span class="flow-title">history.json</span>
+              <span class="flow-sub">uptime &amp; cert expiry</span>
             </div>
           </div>
-          <div class="flow-strip is-fallback">
-            <span class="flow-fallback-tag">Fallback</span>
-            <span class="flow-meta">Canvas 2D row-by-row pass</span>
+          <div class="flow-strip">
+            <div class="flow-ticks">
+              {
+                Array.from({ length: 18 }).map(() => (
+                  <span class="flow-tick"></span>
+                ))
+              }
+            </div>
+            <span class="flow-meta">{projects.length + 1} live sites</span>
           </div>
         </div>
-        <h3>Drawing the project map</h3>
+        <h3>Monitoring uptime &amp; TLS</h3>
         <p>
-          Each of the five ranked projects shapes a peak on the grid. A WebGL2
-          pass writes the terrain surface to the depth buffer for hidden-line
-          occlusion, then draws instanced contour lines over it. When WebGL2
-          isn't available, it falls back to a row-by-row Canvas 2D pass.
+          A GitHub Action checks this site and every shipped client project
+          twice a day for uptime, response time, and TLS certificate expiry,
+          retrying once on errors. Results go into a shared history file that
+          keeps the status page current on its own.
         </p>
         <div class="note-footer">
-          <a class="link min-h-[44px]" href="#map">
-            Try the map <span aria-hidden="true">↑</span>
+          <a class="link min-h-[44px]" href="/status">
+            See live status <span aria-hidden="true">→</span>
           </a>
         </div>
       </article>
@@ -676,15 +673,8 @@ const toolGroups = [
     color: var(--fg-subtle);
     flex: none;
   }
-  .ctf-row-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 12px;
+  .ctf-venue {
     margin-top: 6px;
-  }
-  .ctf-row-meta p {
     color: var(--fg-muted);
     font-size: 0.9375rem;
     line-height: 1.45;
@@ -694,19 +684,6 @@ const toolGroups = [
     color: var(--fg-subtle);
     font-size: 0.8125rem;
     line-height: 1.4;
-  }
-  .ctf-tag {
-    flex: none;
-    padding: 2px 8px;
-    background: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    color: var(--fg-subtle);
-    font:
-      12px/1.3 ui-monospace,
-      SFMono-Regular,
-      Menlo,
-      monospace;
   }
 
   /* Under the hood: 2-up engineering cards */
@@ -796,11 +773,17 @@ const toolGroups = [
     padding-top: 12px;
     border-top: 1px solid var(--line);
   }
-  .flow-strip.is-fallback {
-    justify-content: flex-start;
-    padding: 8px 12px;
-    border: 1px dashed var(--line);
-    border-radius: 4px;
+  .flow-ticks {
+    display: grid;
+    grid-template-columns: repeat(18, minmax(0, 1fr));
+    gap: 4px;
+    flex: 1 1 180px;
+  }
+  .flow-tick {
+    display: block;
+    height: 6px;
+    border-radius: 1.5px;
+    background: var(--accent);
   }
   .flow-bars {
     display: grid;
@@ -820,11 +803,6 @@ const toolGroups = [
     height: 100%;
     background: var(--accent);
     border-radius: 2px;
-  }
-  .flow-fallback-tag {
-    color: var(--fg);
-    font-size: 12px;
-    font-weight: 500;
   }
   .flow-meta {
     color: var(--fg-subtle);
