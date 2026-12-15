@@ -37,6 +37,8 @@
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
     overflow-x: clip;
+    /* Touch feedback comes from :active styles instead of the grey flash */
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* Jump straight to a hash target during client-side navigation instead of
@@ -61,7 +63,12 @@
     transition: color 180ms ease;
   }
 
-  a:hover {
+  @media (hover: hover) {
+    a:hover {
+      color: var(--accent);
+    }
+  }
+  a:active {
     color: var(--accent);
   }
 
@@ -130,8 +137,10 @@ body::after {
     color: var(--ink);
   }
 
-  .skip-link:hover {
-    color: var(--ink);
+  @media (hover: hover) {
+    .skip-link:hover {
+      color: var(--ink);
+    }
   }
 
   .section-heading {
@@ -164,7 +173,13 @@ body::after {
       border-color 180ms ease;
   }
 
-  .link:hover {
+  @media (hover: hover) {
+    .link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+  }
+  .link:active {
     color: var(--accent);
     border-color: var(--accent);
   }
@@ -183,7 +198,13 @@ body::after {
       color 180ms ease;
   }
 
-  .action:hover {
+  @media (hover: hover) {
+    .action:hover {
+      background: var(--fg);
+      color: var(--ink);
+    }
+  }
+  .action:active {
     background: var(--fg);
     color: var(--ink);
   }
@@ -239,6 +260,29 @@ body::after {
 .case-study img {
   border: 1px solid var(--line);
   border-radius: 8px;
+}
+
+/* Mobile-only links back to the case study contents box */
+.toc-return {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .case-study .toc-return {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 1rem;
+    text-decoration: none;
+  }
+
+  .case-study .toc-return:active {
+    color: var(--accent);
+  }
+
+  #contents {
+    scroll-margin-top: 1.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
