@@ -1,7 +1,7 @@
 ---
 year: 2025
 title: "Lot Legends"
-description: "A single-page site for a land maintenance business, built to turn visitors into quote requests."
+description: "Single-page site for a local lawn and land maintenance business, built around a spam-checked quote form and easy-to-edit service lists."
 rank: 1
 url: "https://lotlegends.us"
 tags: ["Design", "Astro", "Lead generation"]
@@ -9,6 +9,14 @@ cover: "../../assets/lotlegends.png"
 ---
 
 This is a single-page website I made for Lot Legends, LLC, a locally owned land maintenance business in Hernando County, Florida. The whole page is built around one goal: getting someone from "I need my yard done" to a request for a quote as quickly as possible.
+
+<Stats
+  items={[
+    { value: "JSON", label: "Owner-editable services & reviews", accent: true },
+    { value: "hCaptcha", label: "Server-verified spam protection" },
+    { value: "Static", label: "Astro + Tailwind on Vercel" },
+  ]}
+/>
 
 ## What's on the site?
 
@@ -36,4 +44,4 @@ The site is built with Astro and Tailwind CSS, with the carousel handled by Spli
 
 <Lighthouse url={frontmatter.url} />
 
-Best practices loses points to the hCaptcha script, which sets third-party cookies. It's a trade I'm happy to make to keep spam out of the owner's inbox.
+The contact form uses hCaptcha to keep automated spam out of the owner's inbox without a custom backend.

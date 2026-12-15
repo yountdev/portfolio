@@ -1,22 +1,30 @@
 ---
 year: 2022
 title: "Hernando Votes Newsletter"
-description: "A bilingual newsletter site that turns live election data into charts and stats."
+description: "Bilingual newsletter site replacing a county PDF with calculated voter stats, interactive charts, and static chart fallbacks."
 rank: 3
 url: "https://hcsoe-newsletter-project.vercel.app"
 tags: ["Astro", "Chart.js", "Bilingual"]
 cover: "../../assets/hernandovotes.png"
 ---
 
-import hernandovotesGtmetrix from "../../assets/hernandovotes-gtmetrix.jpg";
+I made this single-page website during an internship with the Hernando County Supervisor of Elections, where it was published on a `.gov` domain. They had been publishing a PDF newsletter regularly and distributing it digitally. Since it wasn't being printed anyway, I figured it would work better as a website. It was my first big project with Astro, and I learned a lot from it.
 
-I made this single-page website for the Hernando County Supervisor of Elections. They had been publishing a pdf newsletter regularly, and distributing it digitally. Since it wasn't being printed anyway, I figured it would work better as a website. It was my first big project with Astro, and I learned a lot from it.
+<Stats
+  items={[
+    { value: ".gov", label: "Published on a county domain", accent: true },
+    { value: "~900", label: "Lines of election JSON" },
+    { value: "EN / ES", label: "English & Spanish editions" },
+  ]}
+/>
 
 ## What was challenging?
 
-**Data manipulation.** I was digging through the main [hernandovotes.gov](https://hernandovotes.gov/) website and found that there are dynamically updated election stats throughout the site. By searching through the source files and network requests, I found that all this data comes from one source, which is public (albeit hidden in the source code).
+### Data manipulation
 
-I hadn't worked with an API on this scale before, and there was a lot of data to sort through, so it was a big step at the time. All of the stats in the newsletter are pulled from the json, most have to be calculated from the mass of data in the file.
+I was digging through the main [hernandovotes.gov](https://hernandovotes.gov/) website and found dynamically updated election stats throughout the site. By searching through the source files and network requests, I found that all of the data came from one public source (albeit buried in the source code).
+
+I hadn't worked with an API on this scale before, and there was a lot of data to sort through, so it was a big step at the time. Every stat in the newsletter is pulled from that JSON file, and most have to be calculated from the raw totals.
 
 ```json
 {
@@ -43,30 +51,43 @@ I hadn't worked with an API on this scale before, and there was a lot of data to
 }
 ```
 
-This is a simplified version of the JSON I worked with. The original was almost 900 lines long. The output data is placed in cards or charts, which are built using components.
+This is a simplified version of the JSON I worked with. The original was almost 900 lines long. The output data is placed in cards or charts built as reusable components.
 
-**Charts.** I also wanted to show the data visually, so I used [Chart.js](https://www.chartjs.org/), which creates interactive HTML5 charts. I also added a noscript backup, in case the browser had Javascript disabled, so the charts could be loaded via image. I hadn't worked with charts before, so there was a lot to learn.
+### Charts
 
-**Translation.** One of the major features was [internationalization](https://en.wikipedia.org/wiki/Internationalization_and_localization) (aka. i18n), which allowed the visitor to read the newsletter in Spanish. Each section was translated individually as components, which made the codebase more complex. Since translation was the last step, it had to be redone for every new issue. If I built something similar again, I'd spend more time making it clean and easy to update.
+I wanted to show the election data visually, so I used [Chart.js](https://www.chartjs.org/) to render interactive HTML5 charts. I also added a `<noscript>` fallback so browsers with JavaScript disabled still load the charts as static images.
 
-**Fonts.** Custom fonts raised a licensing question I hadn't faced before. I already had a personal license for the headline font (MADE Outer Sans), but a government project needs a different one. I emailed the publisher, and they gave me permission to use it for free. It was an easy fix, but a good reminder to check licenses early.
+### Translation
 
-**Image compression.** At the time, I didn't think Astro's image integration was ready for production, so I used [Gumlet](https://www.gumlet.com/) for image optimization. Looking back, this wasn't a great solution. Gumlet optimizes each image on request, so every image takes an extra second or so to load.
+One of the major features was [internationalization](https://en.wikipedia.org/wiki/Internationalization_and_localization) (i18n), allowing visitors to read the newsletter in English or Spanish. Each section was translated individually as components, which made the codebase more complex. Since translation was the last step, it had to be redone for every new issue. If I built something similar again, I'd structure the copy from the start so updates stay clean.
 
-To work around the delay, I lazy-loaded every image outside the first screen. That shortened the page load, but it also meant images didn't start loading until they came into view.
+### Fonts
 
-This approach also causes visible glitches on page load. I made the logo as an SVG, but Gumlet converts it to WebP, which leaves a blank spot in the header for a moment and shifts the layout. The background is also blank until it finishes processing. Fixing both would noticeably improve the experience.
+Custom fonts raised a licensing question I hadn't faced before. I already had a personal license for the headline font (MADE Outer Sans), but a government project needs a different one. I emailed the publisher, and they gave me permission to use it for free. It was an easy fix, and a good reminder to check licenses early.
 
-The GTmetrix numbers are still decent:
+### Image compression
 
-<Image
-  src={hernandovotesGtmetrix}
-  alt="GTmetrix screenshot"
-  class="rounded-lg my-5!"
-/>
+At the time, I didn't think Astro's image integration was ready for production, so I used [Gumlet](https://www.gumlet.com/) for image optimization. Looking back, that wasn't a great solution: Gumlet optimizes each image on request, so every image takes an extra second to load.
+
+To work around the delay, I lazy-loaded every image outside the first screen. That shortened initial load time, but caused visible glitches when images popped in. I made the logo as an SVG, yet Gumlet converted it to WebP, leaving a blank spot in the header and shifting the layout until it finished processing.
+
+## How was it built?
+
+The site is built with Astro and Chart.js, pulling voter totals from the county's election JSON feed into English and Spanish component layouts with `<noscript>` chart image fallbacks. It ran on a `.gov` domain during my internship; the link above points to an archived copy on Vercel.
 
 ## How fast is it?
 
-<Lighthouse url={frontmatter.url} />
+An October 2023 desktop GTmetrix benchmark held up well on load time despite the on-demand image proxy, though the Gumlet logo swap still showed up in CLS:
 
-Visit an archive of the project: [hcsoe-newsletter-project.vercel.app](https://hcsoe-newsletter-project.vercel.app)
+<Stats
+  label="October 2023 desktop GTmetrix benchmark"
+  items={[
+    { value: "Grade A", label: "93% Performance / 98% Structure", accent: true },
+    { value: "432 ms", label: "Desktop LCP / 27 ms TBT" },
+    { value: "1.5 s", label: "Fully loaded / 0.23 CLS" },
+  ]}
+/>
+
+Here's where the archived site stands in live mobile Lighthouse tests:
+
+<Lighthouse url={frontmatter.url} />

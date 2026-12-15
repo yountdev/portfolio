@@ -4,6 +4,12 @@ module.exports = {
       colors: {
         accent: "var(--accent)",
         ink: "var(--ink)",
+        surface: "var(--surface)",
+        line: "var(--line)",
+        "line-strong": "var(--line-strong)",
+        fg: "var(--fg)",
+        "fg-muted": "var(--fg-muted)",
+        "fg-subtle": "var(--fg-subtle)",
       },
       fontFamily: {
         sans: ['"Funnel Sans"', "system-ui", "sans-serif"],

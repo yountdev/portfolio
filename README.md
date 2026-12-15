@@ -1,10 +1,7 @@
 <div align="center">
 
 <a href="https://yount.dev">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.png">
-    <img src="docs/hero-light.png" alt="Hi, I'm Matt." width="300">
-  </picture>
+  <img src="public/og-image.jpg" alt="Matt Yount and an interactive map of five web projects" width="720">
 </a>
 
 # yount.dev
@@ -23,7 +20,7 @@ Personal portfolio and case studies for **Matt Yount**: web design, front-end bu
 
 ## About
 
-A fast, fully static site: one homepage and a case study page for each project I've shipped. It ships almost no JavaScript, uses CSS for its motion, and optimizes images at build time.
+A fast, fully static site: one homepage and a case study page for each project I've shipped. An interactive terrain maps the five highest-ranked projects using WebGL2 with a row-by-row Canvas 2D fallback. The project list, case studies, and contact details work without JavaScript.
 
 ## Lighthouse
 
@@ -51,13 +48,13 @@ The same Action tests each project's live site, and each case study shows those 
 
 Each case study lives in `src/content/projects/` and covers what the site needed to do, what was hard, how it was built, and how fast it is.
 
-| Project                                                                  | Year | What it is                                                                                         |
-| ------------------------------------------------------------------------ | ---- | -------------------------------------------------------------------------------------------------- |
-| [Lot Legends](https://lotlegends.us)                                     | 2025 | A single-page site for a land maintenance business, built to turn visitors into quote requests     |
-| [Alyson Nicole Photography](https://alysonnicole.photography)            | 2023 | A fast, image-heavy portfolio with a mosaic gallery, price list, and email contact form            |
-| [Hernando Votes Newsletter](https://hcsoe-newsletter-project.vercel.app) | 2022 | A bilingual newsletter site that turns live election data into charts and stats                    |
-| [King of Hearts Studios](https://king-of-hearts.vercel.app)              | 2024 | A one-page home for a student-run podcast, with every platform and the latest episode in one place |
-| [Pools By Trinity](https://pools-by-trinity.vercel.app)                  | 2019 | My first paid project: a website for a local pool company                                          |
+| Project                                                                  | Year | What it is                                                                                                                                        |
+| ------------------------------------------------------------------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Lot Legends](https://lotlegends.us)                                     | 2025 | Single-page site for a local lawn and land maintenance business, built around a spam-checked quote form and easy-to-edit service lists            |
+| [Alyson Nicole Photography](https://alysonnicole.photography)            | 2023 | Logo and photo portfolio for a local photographer, with a responsive mosaic gallery and build-time image compression that loads in under a second |
+| [Hernando Votes Newsletter](https://hcsoe-newsletter-project.vercel.app) | 2022 | Bilingual newsletter site replacing a county PDF with calculated voter stats, interactive charts, and a no-JavaScript fallback                    |
+| [King of Hearts Studios](https://king-of-hearts.vercel.app)              | 2024 | One-page home for a college podcast with an auto-updating YouTube playlist, zero custom JavaScript, and a fast mobile load                        |
+| [Pools By Trinity](https://pools-by-trinity.vercel.app)                  | 2019 | Multi-page site for a family-owned pool builder, my first paid client project, along with notes on what I'd change today                          |
 
 ## Getting started
 
@@ -79,10 +76,10 @@ npm run check     # astro check (types)
 src/
   content/projects/   MDX case studies (one file per project)
   content.config.ts   Zod schema for project front matter
-  components/         ProjectCard and shared pieces
+  components/         Header, Footer, Head, Terrain, ProjectCard, and Lighthouse
   layouts/            Page shell
-  lib/                Project ordering, and Lighthouse helpers shared with scripts/
-  pages/              Homepage, 404, and /projects/[slug]
+  lib/                Project ordering, WebGL2/Canvas 2D terrain renderer (terrain.ts), and Lighthouse helpers shared with scripts/
+  pages/              Homepage, /performance, 404, and /projects/[slug]
   styles/             Global CSS and @font-face files
   assets/             Project cover images and performance screenshots
 public/               Favicons, web manifest, social image, fonts

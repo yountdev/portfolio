@@ -1,0 +1,558 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { twoDigits } from "../lib/projects";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+}
+const { projects } = Astro.props;
+const mappedProjects = projects.slice(0, 5);
+const initialProject = mappedProjects[0];
+---
+
+<project-map>
+  <div class="scene">
+    <canvas aria-hidden="true"></canvas>
+    <nav class="pins" data-pins aria-label="Project map">
+      {mappedProjects.map(({ id, data }, i) => {
+        const num = twoDigits(i + 1);
+        return (
+          <a
+            href={`/projects/${id}`}
+            aria-label={`${num}: ${data.title} (${data.year})`}
+            data-index={i}
+            data-number={num}
+            data-title={data.title}
+            data-summary={data.description}
+            data-year={String(data.year)}
+            data-active={i === 0 ? "true" : undefined}
+            data-v-align={i === 0 ? "side" : undefined}
+          >
+            <span class="pin-badge">{num}</span>
+            <strong class="pin-tip" aria-hidden="true">
+              {data.title}
+            </strong>
+            <i class="pin-stem" aria-hidden="true"></i>
+          </a>
+        );
+      })}
+    </nav>
+    <noscript>
+      <style is:inline>
+        project-map .panel {
+          display: none !important;
+        }
+      </style>
+      <div class="noscript-card">
+        <p class="noscript-heading">Featured projects</p>
+        <ol class="noscript-list">
+          {mappedProjects.map(({ id, data }, i) => (
+            <li>
+              <a href={`/projects/${id}`}>
+                <span class="noscript-num">{twoDigits(i + 1)}</span>
+                <span class="noscript-title">{data.title}</span>
+                <span class="noscript-year">{data.year}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </noscript>
+  </div>
+
+  <div class="panel">
+    {initialProject && (
+      <a
+        class="readout-link"
+        data-readout-link
+        href={`/projects/${initialProject.id}`}
+      >
+        <span class="readout-num" data-readout-num>
+          {twoDigits(1)}
+        </span>
+        <span class="readout-title" data-readout-title>
+          {initialProject.data.title}
+        </span>
+        <span class="readout-year" data-readout-year>
+          {initialProject.data.year}
+        </span>
+        <span class="readout-arrow" aria-hidden="true">→</span>
+      </a>
+    )}
+    <span class="sr-only" aria-live="polite" aria-atomic="true" data-readout-summary>
+      {initialProject
+        ? `${twoDigits(1)}: ${initialProject.data.title} (${initialProject.data.year})`
+        : ""}
+    </span>
+
+    <fieldset class="modes">
+      <legend class="sr-only">Map rendering mode</legend>
+      <div class="modes-track">
+        <label>
+          <input type="radio" name="render" value="Mesh" checked class="sr-only" />
+          <svg class="mode-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M1.5 3.5h9M1.5 6h9M1.5 8.5h9M4 1.5v9M8 1.5v9" stroke="currentColor" stroke-width="1.1" />
+          </svg>
+          <span>Mesh</span>
+        </label>
+        <label>
+          <input type="radio" name="render" value="Points" class="sr-only" />
+          <svg class="mode-icon" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+            <rect x="2" y="2" width="1.75" height="1.75" />
+            <rect x="5.125" y="2" width="1.75" height="1.75" />
+            <rect x="8.25" y="2" width="1.75" height="1.75" />
+            <rect x="2" y="5.125" width="1.75" height="1.75" />
+            <rect x="5.125" y="5.125" width="1.75" height="1.75" />
+            <rect x="8.25" y="5.125" width="1.75" height="1.75" />
+            <rect x="2" y="8.25" width="1.75" height="1.75" />
+            <rect x="5.125" y="8.25" width="1.75" height="1.75" />
+            <rect x="8.25" y="8.25" width="1.75" height="1.75" />
+          </svg>
+          <span>Points</span>
+        </label>
+        <label>
+          <input type="radio" name="render" value="Lines" class="sr-only" />
+          <svg class="mode-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M1.5 3.5c1.5 0 2-1.2 4.5-1.2s3 1.2 4.5 1.2M1.5 6.5c1.5 0 2-1.2 4.5-1.2s3 1.2 4.5 1.2M1.5 9.5c1.5 0 2-1.2 4.5-1.2s3 1.2 4.5 1.2" stroke="currentColor" stroke-width="1.1" />
+          </svg>
+          <span>Lines</span>
+        </label>
+      </div>
+    </fieldset>
+  </div>
+</project-map>
+<script>
+  import "../lib/terrain";
+</script>
+<style>
+  project-map {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  .scene {
+    position: relative;
+    aspect-ratio: 720 / 560;
+    touch-action: pan-y;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+    opacity: 0;
+    transition: opacity 280ms ease;
+  }
+  .pins {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 280ms ease,
+      visibility 0ms linear 280ms;
+  }
+  project-map[data-ready] canvas {
+    opacity: 1;
+  }
+  project-map[data-ready] .pins {
+    visibility: visible;
+    opacity: 1;
+    transition:
+      opacity 280ms ease,
+      visibility 0ms linear 0ms;
+  }
+  :global(html[data-astro-transition]) canvas,
+  :global(html[data-astro-transition]) .pins,
+  :global(html[data-astro-transition]) project-map[data-ready] .pins {
+    transition: none;
+  }
+  .pins a {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-50%, -100%);
+    padding: 8px 8px 0;
+    display: grid;
+    justify-items: center;
+    color: var(--fg);
+    font:
+      13px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    touch-action: manipulation;
+  }
+  project-map[data-ready] .pins a {
+    pointer-events: auto;
+  }
+  .pin-stem {
+    position: relative;
+    pointer-events: none;
+    height: 32px;
+    width: 1px;
+    background: currentColor;
+  }
+  .pin-stem::after {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: -3px;
+    width: 7px;
+    height: 7px;
+    background: currentColor;
+    outline: 2px solid var(--ink);
+  }
+  .pin-badge {
+    padding: 3px 6px;
+    background: var(--ink);
+    border: 1px solid var(--line-strong);
+    color: var(--fg);
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease;
+  }
+  .pins a[data-active="true"] {
+    color: var(--accent);
+    z-index: 2;
+  }
+  .pins a[data-active="true"] .pin-badge {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .pins a:is(:hover, :focus-visible) {
+    color: var(--accent);
+    z-index: 3;
+  }
+  .pins a:is(:hover, :focus-visible) .pin-badge {
+    border-color: var(--accent);
+  }
+  .pin-tip {
+    position: absolute;
+    bottom: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--fg);
+    border: 1px solid var(--accent);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    width: max-content;
+    max-width: 164px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 4px 8px;
+    font:
+      500 12px/1.25 "Funnel Sans",
+      sans-serif;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 140ms ease,
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+  .pins a[data-h-align="left"] .pin-tip {
+    left: 8px;
+    transform: none;
+  }
+  .pins a[data-h-align="right"] .pin-tip {
+    left: auto;
+    right: 8px;
+    transform: none;
+  }
+  .pins a[data-v-align="side"] .pin-tip {
+    bottom: auto;
+    top: 8px;
+    left: calc(100% - 2px);
+    transform: none;
+  }
+  .pins a[data-v-align="side"][data-h-align="right"] .pin-tip {
+    left: auto;
+    right: calc(100% - 2px);
+  }
+  .pins a[data-active="true"] .pin-tip {
+    visibility: visible;
+    opacity: 1;
+  }
+  .pins a:focus-visible .pin-tip {
+    visibility: visible;
+    opacity: 1;
+    background: var(--accent);
+    color: var(--ink);
+  }
+  @media (hover: hover) {
+    .pins a:hover .pin-tip {
+      visibility: visible;
+      opacity: 1;
+      background: var(--accent);
+      color: var(--ink);
+    }
+  }
+
+  .noscript-card {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(16px, 4vw, 32px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .noscript-heading {
+    margin-bottom: 12px;
+    color: var(--fg-subtle);
+    font:
+      12px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+  }
+  .noscript-list {
+    display: grid;
+  }
+  .noscript-list a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    color: var(--fg);
+    font:
+      500 15px/1.3 "Funnel Sans",
+      sans-serif;
+  }
+  .noscript-list a:hover {
+    color: var(--accent);
+  }
+  .noscript-num {
+    color: var(--accent);
+    font:
+      12px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .noscript-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .noscript-year {
+    color: var(--fg-subtle);
+    font:
+      12px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .panel {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    padding: 8px 8px 8px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .readout-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+    padding: 4px 0;
+    color: var(--fg);
+  }
+  .readout-num {
+    flex: none;
+    padding: 2px 6px;
+    background: var(--ink);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font:
+      600 12px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .readout-title {
+    min-width: 0;
+    color: var(--fg);
+    font:
+      500 14px/1.3 "Funnel Sans",
+      sans-serif;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 150ms ease;
+  }
+  .readout-year {
+    flex: none;
+    color: var(--fg-subtle);
+    font:
+      12px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .readout-arrow {
+    flex: none;
+    color: var(--accent);
+    font:
+      500 13px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    transition: transform 150ms ease;
+  }
+  .readout-link:hover .readout-title {
+    color: var(--accent);
+  }
+  .readout-link:hover .readout-arrow {
+    transform: translateX(2px);
+  }
+
+  .modes {
+    flex: none;
+    display: flex;
+    align-items: center;
+    color: var(--fg-subtle);
+    font:
+      12px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+  }
+  .modes-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    background: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .modes label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 6px 9px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: var(--fg-muted);
+    transition:
+      color 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+  .mode-icon {
+    width: 12px;
+    height: 12px;
+    flex: none;
+    opacity: 0.75;
+    transition: opacity 150ms ease;
+  }
+  .modes label:hover {
+    color: var(--fg);
+  }
+  .modes label:hover .mode-icon,
+  .modes label:has(:checked) .mode-icon {
+    opacity: 1;
+  }
+  .modes label:has(:checked) {
+    background: var(--surface);
+    border-color: var(--line-strong);
+    color: var(--accent);
+  }
+  .modes label:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 768px), (pointer: coarse) {
+    .readout-link {
+      min-height: 44px;
+      padding: 6px 0;
+    }
+    .modes label {
+      min-height: 44px;
+      padding: 10px 10px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .panel {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      padding: 8px 12px 10px;
+    }
+    .readout-arrow {
+      margin-left: auto;
+    }
+    .modes {
+      width: 100%;
+    }
+    .modes-track {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 100%;
+    }
+    .modes label {
+      padding: 10px 6px;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .pin-stem {
+      height: 20px;
+    }
+    .pins a {
+      font-size: 12px;
+      padding: 10px 10px 0;
+    }
+    .pin-tip {
+      max-width: 118px;
+      padding: 3px 7px;
+      font-size: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    canvas,
+    .pins,
+    project-map[data-ready] .pins,
+    .pin-badge,
+    .pin-tip,
+    .readout-title,
+    .readout-arrow,
+    .modes label {
+      transition: none;
+    }
+    .readout-link:hover .readout-arrow {
+      transform: none;
+    }
+  }
+</style>

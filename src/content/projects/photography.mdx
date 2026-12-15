@@ -1,37 +1,58 @@
 ---
 year: 2023
 title: "Alyson Nicole Photography"
-description: "A fast, image-heavy portfolio with a mosaic gallery, price list, and email contact form."
+description: "Logo and photo portfolio for a local photographer, with a responsive mosaic gallery and build-time image compression that loads in under a second."
 rank: 2
 url: "https://alysonnicole.photography"
 tags: ["Design", "Branding", "Performance"]
 cover: "../../assets/photography.png"
 ---
 
-import photographyGtmetrix from "../../assets/photography-gtmetrix.jpg";
+I made this website for a photographer to showcase her work and list session pricing. Alongside building the site, I designed the logo and kept recurring costs at zero so it wouldn't turn into another monthly bill.
 
-I made this website for a photographer to showcase photos and list prices. It features a logo I designed, a responsive mosaic of photos, and an HTML form that sends responses by email.
+<Stats
+  items={[
+    { value: "$0/mo", label: "Hosting & image compression", accent: true },
+    { value: "~1 MB", label: "Total compressed gallery weight" },
+    { value: "738 ms", label: "Full desktop load in GTmetrix" },
+  ]}
+/>
+
+## What's on the site?
+
+**Logo and branding.** I designed a custom logo to give the portfolio a consistent identity across the header and social previews.
+
+**Responsive photo mosaic.** The gallery adapts to different screen sizes without cropping out subjects or burying the photos under heavy chrome.
+
+**Pricing and email inquiries.** Session rates are listed clearly, paired with a custom-styled HTML contact form that delivers inquiries straight to email.
 
 ## What was challenging?
 
-**Keeping recurring costs down.** One goal was to minimize ongoing costs, especially for image compression and hosting. I used Astro Assets to compress photos at build time, and I host the site on Vercel, which is free for a static site. As a result, it costs $0/mo.
+**Keeping recurring costs down.** One goal was to minimize ongoing costs, especially for image compression and hosting. Astro Assets handles image compression at build time, and Vercel hosts the static output for free.
 
-**Lowering page load times.** The site is image-heavy, so keeping it fast took more care than usual. The images are compressed to about 1MB in total.
+**Lowering page load times.** A photography portfolio is naturally image-heavy, so keeping it fast took more care than usual. All of the photos compress down to roughly 1 MB in total.
 
-<Image
-  src={photographyGtmetrix}
-  alt="GTmetrix screenshot"
-  class="rounded-lg my-5!"
-/>
+**Switching image pipelines.** I had used Gumlet for image compression on earlier work, which optimizes images on the fly through an API. I wasn't happy with the delay and wanted fewer external dependencies. Midway through the project, Astro replaced its image plugin with Astro Assets, so I adapted the build to compress everything ahead of time.
 
-The viewport loads in about half a second, and the full page in 746ms. The structure score takes a hit because GTmetrix recommends enabling Keep-Alive, which Vercel doesn't allow.
+**Stopping form spam.** I wanted a custom-styled form that simply sent responses by email, with no backend to maintain. I tested Formspree and FormSubmit with a honeypot, which wasn't enough: within a day, the inbox filled with automated spam. Switching to Formcarry with hCaptcha stopped the bots while staying free at this scale.
 
-**Image compression.** I had used Gumlet for image compression in the past, which optimizes each image in real time through an API. I wasn't happy with the loading speeds, and I wanted to rely on fewer external services. Midway through the project, Astro replaced its image plugin with a new one, Astro Assets, so I had to adapt my code and learn a different way of compressing images.
+## How was it built?
 
-**The contact form.** I wanted a custom-styled form that simply sent responses by email. I tested several options, including FormSpree and FormSubmit. I added a honeypot, but it wasn't enough: within a day, the inbox filled with robot messages in foreign languages. I ended up with FormCarry and added hCaptcha to block bots. Neither service costs anything at this scale.
+The site is a static Astro build hosted on Vercel, using Astro Assets to resize and re-encode every photo during deployment. Form submissions route through Formcarry with hCaptcha verification, keeping both hosting and form handling at $0/mo.
 
 ## How fast is it?
 
-<Lighthouse url={frontmatter.url} />
+At launch in October 2023, an unthrottled desktop GTmetrix run loaded the viewport in 294 ms and finished the full page in 738 ms (Structure scored 88% because GTmetrix recommends enabling Keep-Alive, which Vercel doesn't expose):
 
-See it in action: [alysonnicole.photography](https://alysonnicole.photography/)
+<Stats
+  label="October 2023 desktop GTmetrix benchmark"
+  items={[
+    { value: "Grade A", label: "100% Performance / 88% Structure", accent: true },
+    { value: "294 ms", label: "Desktop LCP / 1 ms TBT" },
+    { value: "738 ms", label: "Fully loaded / 0.03 CLS" },
+  ]}
+/>
+
+Live mobile Lighthouse runs use much heavier CPU and network throttling than desktop GTmetrix:
+
+<Lighthouse url={frontmatter.url} />

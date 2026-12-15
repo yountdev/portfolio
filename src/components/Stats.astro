@@ -1,0 +1,74 @@
+---
+export interface StatItem {
+  value: string;
+  label: string;
+  accent?: boolean;
+}
+
+interface Props {
+  items: StatItem[];
+  label?: string;
+}
+
+const { items, label = "Project highlights" } = Astro.props;
+---
+
+<dl
+  class="stats-bar not-prose my-8"
+  data-count={items.length}
+  aria-label={label}
+>
+  {
+    items.map(({ value, label: itemLabel, accent }) => (
+      <div>
+        <dt class="meta">{itemLabel}</dt>
+        <dd class:list={[accent && "is-accent"]}>{value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .stats-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .stats-bar > div {
+    background: var(--surface);
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 20px;
+    min-width: 0;
+  }
+  @media (min-width: 600px) {
+    .stats-bar {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .stats-bar[data-count="1"] {
+      grid-template-columns: 1fr;
+    }
+    .stats-bar[data-count="2"],
+    .stats-bar[data-count="4"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .stats-bar dd {
+    font:
+      500 clamp(1.375rem, 2.2vw, 2rem)/1.1 "Funnel Display",
+      sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    overflow-wrap: break-word;
+  }
+  .stats-bar dd.is-accent {
+    color: var(--accent);
+  }
+</style>

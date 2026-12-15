@@ -11,7 +11,7 @@ const projectCollection = defineCollection({
       description: z.string(),
       // Lower ranks are shown first and larger on the homepage
       rank: z.number().optional(),
-      // Short labels shown on the homepage cards
+      // Short labels shown on project cards and case studies
       tags: z.array(z.string()).default([]),
       url: z.url(),
       cover: image(),

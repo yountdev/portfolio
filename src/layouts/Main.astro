@@ -1,6 +1,7 @@
 ---
 import Footer from "../components/Footer.astro";
 import Head from "../components/Head.astro";
+import Header from "../components/Header.astro";
 import "../styles/global.css";
 import "../styles/funnel.css";
 
@@ -18,9 +19,12 @@ const { title, description } = Astro.props;
 <html lang="en">
   <Head {title} {description} />
   <body
-    class="flex flex-col bg-ink text-neutral-200 px-5 md:px-12 overflow-x-clip"
+    id="top"
+    class="flex flex-col min-h-screen bg-ink text-fg px-5 md:px-12 overflow-x-clip"
   >
-    <main class="flex flex-col min-h-screen">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <Header />
+    <main id="main-content" class="flex flex-col flex-1">
       <slot />
     </main>
     <Footer />
@@ -31,5 +35,189 @@ const { title, description } = Astro.props;
         referrerpolicy="no-referrer-when-downgrade"
       /></noscript
     >
+    <script>
+      interface BackOrigin {
+        label: string;
+        href: string;
+        fromIndex: number;
+      }
+
+      const TRAIL_KEY = "yount:back-trail";
+      const loadTrail = (): Record<string, BackOrigin> => {
+        try {
+          const raw = sessionStorage.getItem(TRAIL_KEY);
+          return raw ? (JSON.parse(raw) as Record<string, BackOrigin>) : {};
+        } catch {
+          return {};
+        }
+      };
+      const saveTrail = (trail: Record<string, BackOrigin>) => {
+        try {
+          sessionStorage.setItem(TRAIL_KEY, JSON.stringify(trail));
+        } catch {
+          // ignore storage quota / private mode restrictions
+        }
+      };
+
+      const trail: Record<string, BackOrigin> = loadTrail();
+      let pendingOrigin: BackOrigin | null = null;
+      let lastClickedLink: Element | null = null;
+
+      document.addEventListener(
+        "click",
+        (event) => {
+          lastClickedLink =
+            event.target instanceof Element ? event.target.closest("a") : null;
+        },
+        { capture: true },
+      );
+
+      const describeCurrentPage = (): { label: string; href: string } | null => {
+        const path = location.pathname;
+        if (path === "/") {
+          const active = document.activeElement;
+          const sourceEl =
+            lastClickedLink ?? (active instanceof Element ? active : null);
+          if (sourceEl?.closest("#notes")) {
+            return { label: "Under the hood", href: "/#notes" };
+          }
+          if (sourceEl?.closest("#about")) {
+            return { label: "About", href: "/#about" };
+          }
+          if (sourceEl?.closest("#work")) {
+            return { label: "Selected work", href: "/#work" };
+          }
+          if (sourceEl?.closest("#map")) {
+            return { label: "Project map", href: "/#map" };
+          }
+          const mid = window.innerHeight * 0.5;
+          const sections: Array<[string, string, string]> = [
+            ["notes", "Under the hood", "/#notes"],
+            ["about", "About", "/#about"],
+            ["work", "Selected work", "/#work"],
+          ];
+          for (const [id, label, href] of sections) {
+            const el = document.getElementById(id);
+            if (el && el.getBoundingClientRect().top <= mid) {
+              return { label, href };
+            }
+          }
+          return { label: "Project map", href: "/#map" };
+        }
+        if (path.startsWith("/performance")) {
+          return { label: "Performance", href: "/performance" };
+        }
+        if (path.startsWith("/projects/")) {
+          const heading = document.querySelector("h1")?.textContent?.trim();
+          return { label: heading || "Case study", href: path };
+        }
+        return null;
+      };
+
+      const isOffscreenHomeTarget = (to: URL, navType: string) =>
+        to.pathname === "/" &&
+        navType !== "traverse" &&
+        to.hash !== "#work";
+
+      document.addEventListener("astro:before-preparation", (event) => {
+        if (
+          event.navigationType !== "traverse" &&
+          event.from.pathname !== event.to.pathname
+        ) {
+          const origin = describeCurrentPage();
+          const fromIndex =
+            typeof history.state?.index === "number" ? history.state.index : 0;
+          pendingOrigin = origin ? { ...origin, fromIndex } : null;
+        } else {
+          pendingOrigin = null;
+        }
+        lastClickedLink = null;
+
+        const suppressAll = isOffscreenHomeTarget(
+          event.to,
+          event.navigationType,
+        );
+        for (const el of document.querySelectorAll<HTMLElement>(
+          "[data-cover-transition]",
+        )) {
+          const rect = el.getBoundingClientRect();
+          const inViewport =
+            rect.bottom > 0 && rect.top < window.innerHeight;
+          if (suppressAll || !inViewport) {
+            el.style.viewTransitionName = "none";
+          } else {
+            el.style.removeProperty("view-transition-name");
+          }
+        }
+      });
+
+      document.addEventListener("astro:before-swap", (event) => {
+        if (isOffscreenHomeTarget(event.to, event.navigationType)) {
+          for (const el of event.newDocument.querySelectorAll<HTMLElement>(
+            "[data-cover-transition]",
+          )) {
+            el.style.viewTransitionName = "none";
+          }
+        }
+      });
+
+      document.addEventListener("astro:page-load", () => {
+        for (const el of document.querySelectorAll<HTMLElement>(
+          "[data-cover-transition]",
+        )) {
+          el.style.removeProperty("view-transition-name");
+        }
+
+        const currentIndex =
+          typeof history.state?.index === "number" ? history.state.index : null;
+        if (
+          pendingOrigin &&
+          currentIndex !== null &&
+          currentIndex !== pendingOrigin.fromIndex
+        ) {
+          trail[String(currentIndex)] = pendingOrigin;
+          saveTrail(trail);
+        }
+        pendingOrigin = null;
+
+        const backLink =
+          document.querySelector<HTMLAnchorElement>("[data-back-link]");
+        if (!backLink || currentIndex === null) return;
+
+        const origin = trail[String(currentIndex)];
+        if (!origin) return;
+
+        backLink.textContent = `\u2190 ${origin.label}`;
+        backLink.setAttribute("href", origin.href);
+
+        const loadedHash = location.hash;
+        const loadedLen = history.length;
+        backLink.onclick = (event) => {
+          if (
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+          ) {
+            return;
+          }
+          const idx =
+            typeof history.state?.index === "number"
+              ? history.state.index
+              : null;
+          if (
+            idx !== null &&
+            origin.fromIndex === idx - 1 &&
+            location.hash === loadedHash &&
+            history.length === loadedLen
+          ) {
+            event.preventDefault();
+            history.back();
+          }
+        };
+      });
+    </script>
   </body>
 </html>

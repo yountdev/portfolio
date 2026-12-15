@@ -1,16 +1,22 @@
 ---
 year: 2019
 title: "Pools By Trinity"
-description: "My first paid project: a website for a local pool company."
+description: "Multi-page site for a family-owned pool builder, my first paid client project, along with notes on what I'd change today."
 rank: 5
 url: "https://pools-by-trinity.vercel.app"
 tags: ["Design", "Bootstrap", "First client"]
 cover: "../../assets/poolsbytrinity.png"
 ---
 
-import poolsbytrinityGtmetrix from "../../assets/poolsbytrinity-gtmetrix.jpg";
-
 This was the first paid project I did, for Trinity Pools, a family-owned pool company in Spring Hill, Florida that has been building and servicing pools since 1991. They needed a simple, good-looking site that told people what they do and made it easy to get in touch.
+
+<Stats
+  items={[
+    { value: "1st client", label: "First paid production website", accent: true },
+    { value: "4 services", label: "Dedicated pages + lightbox gallery" },
+    { value: "Bootstrap 5", label: "Plain HTML & CSS, no build step" },
+  ]}
+/>
 
 ## What's on the site?
 
@@ -34,19 +40,33 @@ The site is plain HTML and CSS built with Bootstrap Studio and Bootstrap 5, with
 
 ## How fast is it?
 
-<Lighthouse url={frontmatter.url} />
+An October 2023 desktop GTmetrix benchmark of the archived site scored a Grade A with zero layout shift:
 
-I also ran the archived copy through GTmetrix:
-
-<Image
-  src={poolsbytrinityGtmetrix}
-  alt="GTmetrix screenshot"
-  class="rounded-lg my-5!"
+<Stats
+  label="October 2023 desktop GTmetrix benchmark"
+  items={[
+    { value: "Grade A", label: "100% Performance / 98% Structure", accent: true },
+    { value: "302 ms", label: "Desktop LCP / 0 ms TBT" },
+    { value: "736 ms", label: "Fully loaded / 0 CLS" },
+  ]}
 />
+
+Here's where the archived site stands in live mobile Lighthouse tests:
+
+<Lighthouse url={frontmatter.url} />
 
 ## What would I change next time?
 
 Looking back at the archive after building Lot Legends, the site scores well on speed but misses a lot of the fundamentals I now build in from the start.
+
+<Stats
+  label="Retrospective audit"
+  items={[
+    { value: "~3 MB", label: "Uncompressed gallery photos", accent: true },
+    { value: "7 pages", label: "Repeated HTML nav & footer" },
+    { value: "16 images", label: "Missing alt text in 2019" },
+  ]}
+/>
 
 **Compress images at build time.** The gallery loads twelve full-size photos, up to 660KB each and roughly 3MB in total. They're used both as thumbnails and in the lightbox, with no lazy loading. The hero image is 563KB and the social preview image is 359KB. On my newer sites, Astro Assets resizes every image to what each screen needs and re-encodes it, so this would be a fraction of the size.
 

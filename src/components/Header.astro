@@ -1,0 +1,44 @@
+---
+const pathname = Astro.url.pathname;
+const isWorkActive = pathname.startsWith("/projects");
+const isNotesActive = pathname.startsWith("/performance");
+---
+
+<header class="page-width flex items-center justify-between border-b border-line h-20 md:h-24 text-fg">
+  <a
+    class="inline-flex items-center min-h-[44px] font-header font-semibold text-lg sm:text-2xl sm:tracking-tight whitespace-nowrap"
+    href="/"
+    aria-label="Matt Yount home"
+  >
+    yount.dev
+  </a>
+  <nav
+    aria-label="Main"
+    class="flex items-center whitespace-nowrap text-sm gap-3 min-[380px]:text-base sm:gap-6 md:gap-10 md:text-lg"
+  >
+    <a
+      href="/#work"
+      class:list={[
+        "inline-flex items-center min-h-[44px]",
+        isWorkActive && "text-accent",
+      ]}
+      aria-current={isWorkActive ? "page" : undefined}
+      data-active={isWorkActive ? "true" : undefined}
+    >
+      Work
+    </a>
+    <a href="/#about" class="inline-flex items-center min-h-[44px]">About</a>
+    <a
+      href="/#notes"
+      class:list={[
+        "inline-flex items-center min-h-[44px]",
+        isNotesActive && "text-accent",
+      ]}
+      aria-current={isNotesActive ? "page" : undefined}
+      data-active={isNotesActive ? "true" : undefined}
+    >
+      Notes
+    </a>
+    <a href="#contact" class="inline-flex items-center min-h-[44px]">Contact</a>
+  </nav>
+</header>

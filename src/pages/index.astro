@@ -1,108 +1,980 @@
 ---
 import ProjectCard from "../components/ProjectCard.astro";
+import Terrain from "../components/Terrain.astro";
 import Main from "../layouts/Main.astro";
-import { getVisibleProjects, twoDigits } from "../lib/projects";
+import { getVisibleProjects } from "../lib/projects";
 
 const projects = await getVisibleProjects();
-const years = projects.map((p) => p.data.year);
 
-// Pulled from the case studies, so every item is something I've shipped
-const stack = [
-  "Astro",
-  "Tailwind CSS",
-  "Javascript",
-  "Version Control",
-  "Performance",
-  "Accessibility",
-  "Chart.js",
-  "Internationalization",
-  "Image optimization",
+const highlights = [
+  { value: "2019", label: "First paid client site" },
+  { value: ".gov", label: "Civic site shipped, 2022" },
+  { value: "4×", label: "First-place CTF finishes" },
+  { value: "Net+", label: "CompTIA certified, 2025" },
+];
+
+const toolGroups = [
+  {
+    index: "01",
+    title: "Networking",
+    items: [
+      "Fortinet",
+      "WireGuard & Tailscale",
+      "Wireshark & nmap",
+      "DNS & DNSSEC",
+      "UniFi",
+    ],
+  },
+  {
+    index: "02",
+    title: "Email & deliverability",
+    items: ["MX & SMTP routing", "DMARC", "DKIM", "SPF", "Per-site aliasing"],
+  },
+  {
+    index: "03",
+    title: "Linux & self-hosting",
+    items: [
+      "TrueNAS SCALE",
+      "Docker Compose",
+      "Nginx & Caddy",
+      "Linux CLI",
+      "rsync & rclone",
+    ],
+  },
+  {
+    index: "04",
+    title: "IT & security",
+    items: [
+      "Active Directory",
+      "Windows Server",
+      "SSL/TLS & OSINT",
+      "Passkeys & YubiKeys",
+      "Ticketing & knowledge bases",
+    ],
+  },
+  {
+    index: "05",
+    title: "Web & workflow",
+    items: ["TypeScript", "GitHub Actions", "Astro", "SQLite", "Tailwind CSS"],
+  },
 ];
 ---
 
-<Main>
-  <section class="flex flex-col page-width pt-6 md:pt-8 pb-20 md:pb-28">
-    <div
-      class="flex justify-between gap-4 border-b border-neutral-800 pb-4 mb-10 md:mb-14 eyebrow"
-    >
-      <span>Matt Yount</span>
-      <span class="text-right sm:text-center">Web design &amp; IT support</span>
-      <span class="hidden sm:inline">{Math.min(...years)}&ndash;CURRENT</span>
-    </div>
-    <h1 class="hero-heading">
-      <span class="reveal block">Hi, I'm</span>
-      <span class="reveal block" style="--d: 90ms"
-        ><!-- Funnel spaces "a" like a round letter; at this size the M-a and
-        a-t gaps read loose, so the "a" is kerned in by hand -->M<span
-          class="-ml-[0.03em] -mr-[0.04em]">a</span
-        >tt<span class="text-accent">.</span></span
-      >
-    </h1>
-    <div class="grid md:grid-cols-12 mt-10 md:mt-14">
-      <p
-        class="reveal md:col-start-6 md:col-span-7 text-2xl md:text-4xl 2xl:text-5xl leading-snug"
-        style="--d: 180ms"
-      >
-        I do IT support by day, and I've <span class="text-accent"
-          >designed and built websites</span
-        > for clients along the way.
+<Main title="IT support & web development">
+  <section class="intro page-width" id="map">
+    <div>
+      <h1 class="reveal" style="--d: 0ms">
+        M<span class="kern-a">a</span>t<span class="last-t">t</span>{" "}
+        <span class="surname">Yount</span>
+      </h1>
+      <p class="role reveal" style="--d: 70ms">
+        IT support &amp; web development
       </p>
+      <p class="summary reveal" style="--d: 130ms">
+        Full-time IT technician building fast, low-maintenance websites for
+        local businesses.
+      </p>
+      <div
+        class="flex flex-wrap items-center gap-7 mt-8 reveal"
+        style="--d: 190ms"
+      >
+        <a class="action" href="#work">
+          Explore work <span aria-hidden="true">↓</span>
+        </a>
+        <a
+          class="link min-h-[44px]"
+          href="https://github.com/yountdev"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
+    <Terrain {projects} />
   </section>
 
-  <div
-    class="-mx-5 md:-mx-12 -rotate-2 bg-accent text-black py-3 md:py-4 overflow-hidden"
-  >
-    <p class="sr-only">Tools and skills: {stack.join(", ")}</p>
-    <div class="marquee-track" aria-hidden="true">
-      {
-        [0, 1].map(() => (
-          <ul class="flex shrink-0">
-            {stack.map((item) => (
-              <li class="font-header font-bold uppercase text-xl md:text-3xl whitespace-nowrap px-3 md:px-8 flex items-center gap-6 md:gap-16">
-                {item}
-                <span class="text-base" aria-hidden="true">
-                  &#10038;
-                </span>
-              </li>
-            ))}
-          </ul>
-        ))
-      }
+  <section id="work" class="page-width section scroll-mt-6">
+    <div class="flex flex-wrap justify-between items-baseline gap-4 mb-10">
+      <h2 class="section-heading">Selected work</h2>
+      <span class="meta">
+        {Math.min(...projects.map((p) => p.data.year))} –{" "}
+        {Math.max(...projects.map((p) => p.data.year))}
+      </span>
     </div>
-  </div>
-
-  <section id="Projects" class="page-width pt-28 md:pt-36 scroll-mt-6">
-    <div
-      class="flex items-end justify-between gap-4 border-b border-neutral-800 pb-4 mb-10"
-    >
-      <h2
-        class="font-header font-bold text-white text-5xl md:text-7xl leading-none tracking-[-0.02em]"
-      >
-        Selected Work
-      </h2>
-      <span class="font-mono text-base text-accent"
-        >({twoDigits(projects.length)})</span
-      >
-    </div>
-    <p
-      class="text-lg md:text-xl 2xl:text-2xl text-neutral-100 max-w-prose mb-10 md:mb-14"
-    >
-      Sites I've designed and built for local businesses, organizations, and
-      creatives.
-    </p>
-    <ol class="grid sm:grid-cols-2 gap-x-6 gap-y-14 md:gap-x-10 md:gap-y-20">
-      {
-        projects.map((project, i) => {
-          // The top project gets the full width, the rest share a two-column grid
-          const featured = i === 0;
-          return (
-            <li class:list={[featured && "sm:col-span-2"]}>
-              <ProjectCard {project} index={i} {featured} />
-            </li>
-          );
-        })
-      }
+    <ol class="grid md:grid-cols-2 gap-6">
+      {projects.map((project, index) => (
+        <li class:list={[index === 0 && "md:col-span-2"]}>
+          <ProjectCard {project} {index} featured={index === 0} />
+        </li>
+      ))}
     </ol>
   </section>
+
+  <section id="about" class="page-width section scroll-mt-6">
+    <div class="about-intro">
+      <div>
+        <h2 class="section-heading">About</h2>
+        <p class="meta mt-4">Based in Florida</p>
+      </div>
+      <div class="about-copy">
+        <p class="lead">
+          I like building things that stay fast and don't break, whether that's
+          a local business website or the network behind it.
+        </p>
+        <div class="about-paragraphs">
+          <p>
+            On the web side, I stick to static sites that load fast, cost
+            nothing to host, and don't need constant maintenance. On the IT
+            side, I focus on practical security and reliability: keeping systems
+            updated, encrypted, and accessible when people need them.
+          </p>
+          <p>
+            Most of what I know comes from running my own gear. I build small
+            open-source tools, self-host storage and services, and manage my own
+            custom-domain email.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <dl class="highlights" aria-label="Career highlights">
+      {highlights.map(({ value, label }) => (
+        <div>
+          <dt class="meta">{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <div class="spec-sheet">
+      <div class="spec-header">
+        <div>
+          <h3>Tools &amp; systems</h3>
+          <p class="spec-subtitle">
+            Day-to-day IT, networking, and web stack
+          </p>
+        </div>
+        <span class="meta">5 domains</span>
+      </div>
+      <div class="spec-grid">
+        {toolGroups.map(({ index, title, items }) => (
+          <div class="spec-col">
+            <div class="spec-col-head">
+              <span class="spec-index">{index}</span>
+              <h4>{title}</h4>
+            </div>
+            <ul>
+              {items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="credentials-split">
+      <div>
+        <div class="subhead-row">
+          <h3>Experience &amp; credentials</h3>
+          <span class="meta">2019 – present</span>
+        </div>
+        <ol class="timeline">
+          <li data-current="true">
+            <div class="timeline-head">
+              <h4>CompTIA Network+</h4>
+              <span class="meta">2025</span>
+            </div>
+            <p>Networking and infrastructure certification</p>
+          </li>
+          <li data-current="true">
+            <div class="timeline-head">
+              <h4>Help desk technician</h4>
+              <span class="meta">2024 – present</span>
+            </div>
+            <p>
+              Keeping workstations, VoIP, printers, and network drops running
+              day to day, while maintaining the internal knowledge base.
+            </p>
+          </li>
+          <li data-current="true">
+            <div class="timeline-head">
+              <h4>Independent web &amp; IT work</h4>
+              <span class="meta">2019 – present</span>
+            </div>
+            <p>
+              Client websites for local businesses, encrypted system upgrades,
+              and remote network access.
+            </p>
+          </li>
+          <li>
+            <div class="timeline-head">
+              <h4>Intern, web development</h4>
+              <span class="meta">2022</span>
+            </div>
+            <p>
+              Hernando County Supervisor of Elections. Published a{" "}
+              <a class="link" href="/projects/hernandovotes"
+                >bilingual newsletter site</a
+              >{" "}
+              on a .gov subdomain.
+            </p>
+          </li>
+        </ol>
+      </div>
+
+      <aside class="ctf-panel">
+        <div class="subhead-row">
+          <h3>Cybersecurity competitions</h3>
+        </div>
+        <p class="ctf-intro">
+          Before moving into full-time IT support, I captained the NCT eSharks
+          (Nature Coast Technical High School) in Capture the Flag competitions,
+          breaking into web apps and IoT/SCADA devices alongside cryptography
+          and OSINT challenges.
+        </p>
+        <ul class="ctf-list">
+          <li>
+            <div class="ctf-row-head">
+              <h4>First place</h4>
+              <span class="meta ctf-year">2023</span>
+            </div>
+            <div class="ctf-row-meta">
+              <p>OTC CTF, Orange Technical College</p>
+              <span class="ctf-tag">Web &amp; hashes</span>
+            </div>
+            <p class="ctf-prior">Previously 4th (2020) and 3rd (2021)</p>
+          </li>
+          <li>
+            <div class="ctf-row-head">
+              <h4>Tied for highest score</h4>
+              <span class="meta ctf-year">2022</span>
+            </div>
+            <div class="ctf-row-meta">
+              <p>WCSCON, University of South Florida</p>
+              <span class="ctf-tag">OSINT</span>
+            </div>
+          </li>
+          <li>
+            <div class="ctf-row-head">
+              <h4>Three first-place finishes</h4>
+              <span class="meta ctf-year">2019, 2021, 2022</span>
+            </div>
+            <div class="ctf-row-meta">
+              <p>Pasco-Hernando State College Hackathon</p>
+              <span class="ctf-tag">IoT &amp; SCADA</span>
+            </div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="notes" class="page-width section scroll-mt-6">
+    <div class="flex flex-wrap justify-between items-end gap-4 mb-10">
+      <div>
+        <p class="eyebrow mb-3">Notes</p>
+        <h2 class="section-heading">Under the hood</h2>
+      </div>
+      <span class="meta">How this site works</span>
+    </div>
+
+    <div class="notes-grid">
+      <article class="note-card">
+        <div class="note-top">
+          <span class="meta">01 / GitHub Actions + LHCI</span>
+        </div>
+        <div class="schematic" aria-hidden="true">
+          <div class="flow-steps">
+            <div class="flow-node">
+              <span class="flow-title">Deploy / 1st</span>
+              <span class="flow-sub">of each month</span>
+            </div>
+            <span class="flow-arrow"></span>
+            <div class="flow-node">
+              <span class="flow-title">Mobile Lighthouse</span>
+              <span class="flow-sub">median of 3 on outlier</span>
+            </div>
+            <span class="flow-arrow is-accent"></span>
+            <div class="flow-node is-output">
+              <span class="flow-title">history.json</span>
+              <span class="flow-sub">live case study gauges</span>
+            </div>
+          </div>
+          <div class="flow-strip">
+            <div class="flow-bars">
+              <span class="flow-bar"><span style="width: 96%"></span></span>
+              <span class="flow-bar"><span style="width: 100%"></span></span>
+              <span class="flow-bar"><span style="width: 98%"></span></span>
+              <span class="flow-bar"><span style="width: 100%"></span></span>
+            </div>
+            <span class="flow-meta">4 categories</span>
+          </div>
+        </div>
+        <h3>Tracking performance over time</h3>
+        <p>
+          A GitHub Action runs mobile Lighthouse audits after every deploy and
+          on the first of each month, re-testing outliers with a median of
+          three runs. Case studies read from that shared history file, so the
+          live scores stay up to date on their own.
+        </p>
+        <div class="note-footer">
+          <a class="link min-h-[44px]" href="/performance">
+            See live scores <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="note-card">
+        <div class="note-top">
+          <span class="meta">02 / WebGL2 + Canvas 2D</span>
+        </div>
+        <div class="schematic" aria-hidden="true">
+          <div class="flow-steps">
+            <div class="flow-node">
+              <span class="flow-title">111-row grid</span>
+              <span class="flow-sub">5 project peaks</span>
+            </div>
+            <span class="flow-arrow"></span>
+            <div class="flow-node">
+              <span class="flow-title">Depth buffer pass</span>
+              <span class="flow-sub">hidden-line occlusion</span>
+            </div>
+            <span class="flow-arrow is-accent"></span>
+            <div class="flow-node is-output">
+              <span class="flow-title">WebGL2 pass</span>
+              <span class="flow-sub">instanced contours</span>
+            </div>
+          </div>
+          <div class="flow-strip is-fallback">
+            <span class="flow-fallback-tag">Fallback</span>
+            <span class="flow-meta">Canvas 2D row-by-row pass</span>
+          </div>
+        </div>
+        <h3>Drawing the project map</h3>
+        <p>
+          Each of the five ranked projects shapes a peak on the grid. A WebGL2
+          pass writes the terrain surface to the depth buffer for hidden-line
+          occlusion, then draws instanced contour lines over it. When WebGL2
+          isn't available, it falls back to a row-by-row Canvas 2D pass.
+        </p>
+        <div class="note-footer">
+          <a class="link min-h-[44px]" href="#map">
+            Try the map <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
 </Main>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    align-items: center;
+    gap: 32px;
+    padding-block: clamp(56px, 6vw, 112px);
+  }
+  h1 {
+    font:
+      600 clamp(4.75rem, 10.5vw + 0.75rem, 12.5rem)/0.82 "Funnel Display",
+      sans-serif;
+    letter-spacing: -0.032em;
+    margin-left: -0.04em;
+    color: var(--fg);
+  }
+  .kern-a {
+    margin-inline: -0.025em -0.03em;
+  }
+  .surname {
+    display: block;
+  }
+  .last-t {
+    margin-left: 0.012em;
+  }
+  .surname::after {
+    content: "";
+    display: inline-block;
+    width: 0.13em;
+    height: 0.13em;
+    margin-left: 0.055em;
+    background: var(--accent);
+  }
+  .role {
+    font:
+      500 clamp(1.1875rem, 2vw, 2.25rem)/1.2 "Funnel Display",
+      sans-serif;
+    color: var(--fg);
+    margin-top: 36px;
+  }
+  .summary {
+    max-width: 38ch;
+    margin-top: 12px;
+    color: var(--fg-muted);
+    font-size: clamp(1.0625rem, 1.4vw, 1.375rem);
+    line-height: 1.5;
+  }
+  .section {
+    border-top: 1px solid var(--line);
+    padding-block: 40px clamp(56px, 7vw, 112px);
+  }
+
+  /* About Band 1: Compact asymmetric intro */
+  .about-intro {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    gap: 32px 48px;
+    align-items: start;
+  }
+  .about-copy {
+    max-width: 780px;
+  }
+  .lead {
+    font:
+      500 clamp(1.5rem, 2.2vw, 2.25rem)/1.22 "Funnel Display",
+      sans-serif;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+  }
+  .about-paragraphs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 32px;
+    margin-top: 24px;
+  }
+  .about-paragraphs p {
+    color: var(--fg-muted);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* About Band 2: Highlights instrument strip */
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 48px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .highlights > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 24px 24px 24px 0;
+  }
+  .highlights > div + div {
+    border-left: 1px solid var(--line);
+    padding-left: 24px;
+  }
+  .highlights dd {
+    font:
+      500 clamp(2rem, 3vw, 3rem)/1 "Funnel Display",
+      sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+  }
+
+  /* About Band 3: 5-column Tools & systems spec sheet */
+  .spec-sheet {
+    margin-top: 48px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .spec-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .spec-header .meta {
+    padding-top: 4px;
+  }
+  .spec-subtitle {
+    margin-top: 4px;
+    color: var(--fg-muted);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .spec-header h3,
+  .subhead-row h3 {
+    font:
+      500 clamp(1.375rem, 1.8vw, 1.75rem)/1.2 "Funnel Display",
+      sans-serif;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+  }
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+  }
+  .spec-col {
+    padding: 24px;
+    background: var(--surface);
+    transition: background-color 180ms ease;
+  }
+  .spec-col:hover {
+    background: color-mix(in srgb, var(--ink) 55%, var(--surface));
+  }
+  .spec-col-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .spec-index {
+    font:
+      12px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-subtle);
+    transition: color 180ms ease;
+  }
+  .spec-col:hover .spec-index {
+    color: var(--accent);
+  }
+  .spec-col h4 {
+    font:
+      500 0.9375rem/1.3 "Funnel Display",
+      sans-serif;
+    color: var(--fg);
+  }
+  .spec-col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .spec-col li {
+    color: var(--fg-muted);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  /* About Band 4: Side-by-side timeline + competitions panel */
+  .credentials-split {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 48px;
+    align-items: start;
+    margin-top: 64px;
+  }
+  .subhead-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .timeline {
+    position: relative;
+    margin-top: 28px;
+    padding-left: 24px;
+    border-left: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .timeline li {
+    position: relative;
+  }
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 8px;
+    width: 7px;
+    height: 7px;
+    transform: translateX(0.5px);
+    background: var(--line-strong);
+    outline: 3px solid var(--ink);
+  }
+  .timeline .link {
+    display: inline;
+    padding-block: 2px;
+  }
+  .timeline li[data-current="true"]::before {
+    background: var(--accent);
+  }
+  .timeline-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+  }
+  .timeline h4 {
+    font:
+      500 clamp(1.1875rem, 1.5vw, 1.5rem)/1.25 "Funnel Display",
+      sans-serif;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+  }
+  .timeline li[data-current="true"] .meta {
+    color: var(--accent);
+  }
+  .timeline p {
+    margin-top: 6px;
+    color: var(--fg-muted);
+    font-size: 1rem;
+    line-height: 1.55;
+    max-width: 58ch;
+  }
+
+  .ctf-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 28px;
+  }
+  .ctf-intro {
+    margin-top: 20px;
+    color: var(--fg-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .ctf-list {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .ctf-list li {
+    padding-block: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .ctf-list li:last-child {
+    padding-bottom: 0;
+  }
+  .ctf-row-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+  }
+  .ctf-list h4 {
+    font:
+      600 clamp(1.25rem, 1.6vw, 1.5rem)/1.2 "Funnel Display",
+      sans-serif;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+  }
+  .ctf-year {
+    color: var(--fg-subtle);
+    flex: none;
+  }
+  .ctf-row-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-top: 6px;
+  }
+  .ctf-row-meta p {
+    color: var(--fg-muted);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .ctf-prior {
+    margin-top: 4px;
+    color: var(--fg-subtle);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  .ctf-tag {
+    flex: none;
+    padding: 2px 8px;
+    background: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--fg-subtle);
+    font:
+      12px/1.3 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+  }
+
+  /* Under the hood: 2-up engineering cards */
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .note-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 28px;
+  }
+  .note-top {
+    margin-bottom: 20px;
+  }
+  .schematic {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 24px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .flow-steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    align-items: center;
+  }
+  .flow-node {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    min-width: 0;
+  }
+  .flow-node.is-output {
+    background: var(--ink);
+    border-color: var(--accent);
+  }
+  .flow-title {
+    color: var(--fg);
+    font-weight: 500;
+    font-size: 12px;
+  }
+  .flow-node.is-output .flow-title {
+    color: var(--accent);
+  }
+  .flow-sub {
+    color: var(--fg-subtle);
+    font-size: 12px;
+  }
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--line-strong);
+    font-size: 12px;
+    line-height: 1;
+  }
+  .flow-arrow::before {
+    content: "↓";
+  }
+  .flow-arrow.is-accent {
+    color: var(--accent);
+  }
+  .flow-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .flow-strip.is-fallback {
+    justify-content: flex-start;
+    padding: 8px 12px;
+    border: 1px dashed var(--line);
+    border-radius: 4px;
+  }
+  .flow-bars {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    flex: 1 1 180px;
+  }
+  .flow-bar {
+    display: block;
+    height: 5px;
+    border-radius: 2px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .flow-bar > span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .flow-fallback-tag {
+    color: var(--fg);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .flow-meta {
+    color: var(--fg-subtle);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  @container (min-width: 460px) {
+    .flow-steps {
+      grid-template-columns:
+        minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 8px;
+      align-items: stretch;
+    }
+    .flow-arrow::before {
+      content: "→";
+    }
+  }
+  .note-card h3 {
+    font:
+      500 clamp(1.375rem, 1.8vw, 1.875rem)/1.2 "Funnel Display",
+      sans-serif;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+  }
+  .note-card p {
+    margin-top: 12px;
+    color: var(--fg-muted);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .note-footer {
+    margin-top: auto;
+    padding-top: 24px;
+  }
+
+  @media (max-width: 1120px) {
+    .spec-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .spec-col:last-child {
+      grid-column: 1 / -1;
+    }
+    .spec-col:last-child ul {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px 24px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .ctf-row-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .credentials-split,
+    .notes-grid {
+      grid-template-columns: 1fr;
+    }
+    .highlights {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .highlights > div:nth-child(odd) {
+      border-left: none;
+      padding-left: 0;
+    }
+    .highlights > div:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+  }
+
+  @media (max-width: 850px) {
+    .intro,
+    .about-intro {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .intro {
+      padding-block: 40px 28px;
+    }
+    .role {
+      margin-top: 24px;
+    }
+    .summary {
+      max-width: 48ch;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .about-paragraphs {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .highlights {
+      margin-top: 32px;
+    }
+    .highlights > div {
+      padding: 16px 16px 16px 0;
+    }
+    .highlights > div + div {
+      padding-left: 16px;
+    }
+    .highlights > div:nth-child(odd) {
+      padding-left: 0;
+    }
+    .spec-sheet {
+      margin-top: 32px;
+    }
+    .spec-col:last-child ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .credentials-split {
+      margin-top: 40px;
+      gap: 36px;
+    }
+    .timeline {
+      margin-top: 20px;
+      gap: 22px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .timeline-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .spec-grid {
+      grid-template-columns: 1fr;
+    }
+    .spec-col {
+      padding: 18px 20px;
+    }
+    .spec-col:last-child {
+      grid-column: auto;
+    }
+    .spec-col:last-child ul {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .note-card,
+    .ctf-panel {
+      padding: 20px;
+    }
+  }
+</style>

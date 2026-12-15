@@ -8,86 +8,225 @@ interface Props {
   index: number;
   featured: boolean;
 }
-
-// Covers in the first rows are above the fold on most screens
-const EAGER_COVERS = 3;
-
 const { project, index, featured } = Astro.props;
-const { title, description, year, cover, tags } = project.data;
-
-const size = featured
-  ? { width: 1200, title: "text-4xl md:text-6xl lg:text-4xl xl:text-6xl" }
-  : { width: 800, title: "text-3xl md:text-4xl" };
+const { title, description, year, cover, tags, url } = project.data;
+const host = new URL(url).host;
+const hostParts = host.split(".");
+const num = twoDigits(index + 1);
 ---
 
 <a
   href={`/projects/${project.id}`}
   class:list={[
-    "group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-accent",
-    featured && "lg:grid lg:grid-cols-12 lg:gap-10 lg:items-end",
+    "project-card group",
+    featured ? "is-featured" : "is-standard",
   ]}
 >
-  <div
-    transition:name={`cover-${project.id}`}
-    class:list={[
-      "relative overflow-hidden rounded-xl bg-neutral-900 ring-1 ring-neutral-800",
-      featured && "lg:col-span-8",
-    ]}
-  >
-    <Image
-      src={cover}
-      alt={`${title} website screenshot`}
-      width={size.width}
-      loading={index < EAGER_COVERS ? "eager" : "lazy"}
-      class:list={[
-        "w-full aspect-[16/10] object-cover object-top transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]",
-        featured && "xl:aspect-[2/1]",
-      ]}
-    />
+  <div class="card-media">
+    <div class="media-bar">
+      <div class="media-left">
+        <span class:list={["card-index", featured && "is-primary"]}>{num}</span>
+        <span class="media-host"
+          >{hostParts.map((part, i) => (i > 0 ? <>.<wbr />{part}</> : part))}</span
+        >
+      </div>
+      <span class="meta media-year">{year}</span>
+    </div>
+    <div
+      class="media-frame"
+      data-cover-transition
+      transition:name={`cover-${project.id}`}
+    >
+      <Image
+        src={cover}
+        alt={`${title} website screenshot`}
+        width={featured ? 1200 : 900}
+        loading={featured ? "eager" : "lazy"}
+        fetchpriority={featured ? "high" : undefined}
+        class="w-full aspect-[16/10] object-cover object-top"
+      />
+    </div>
   </div>
 
-  <div
-    class:list={[
-      "min-w-0",
-      featured
-        ? "mt-6 lg:mt-0 lg:col-span-4 lg:self-stretch lg:flex lg:flex-col lg:justify-between"
-        : "mt-5",
-    ]}
-  >
-    <div class="flex justify-between gap-4 font-mono text-sm text-neutral-300">
-      <span>{twoDigits(index + 1)}</span>
-      <span>{year}</span>
-    </div>
-    <div>
-      <h3
-        class:list={[
-          "font-header font-bold text-white group-hover:text-accent transition-colors leading-[0.95] tracking-[-0.01em] mt-2",
-          size.title,
-        ]}
-      >
+  <div class="card-body">
+    {featured && <div class="meta text-accent">Featured project</div>}
+    <div class="card-content">
+      <h3 class:list={["card-title", featured && "is-featured-title"]}>
         {title}
-        <span
-          class="inline-block text-neutral-500 text-[0.6em] align-top ml-2 transition group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1"
-          aria-hidden="true">&#8599;</span
-        >
       </h3>
-      {
-        tags.length > 0 && (
-          <p class="font-mono text-xs uppercase tracking-[0.15em] text-neutral-400 mt-3">
-            {tags.join(" / ")}
-          </p>
-        )
-      }
-      <p
-        class:list={[
-          "text-neutral-100 leading-relaxed mt-4 max-w-prose",
-          featured
-            ? "text-lg md:text-xl 2xl:text-2xl"
-            : "text-base md:text-lg 2xl:text-xl",
-        ]}
-      >
-        {description}
-      </p>
+      <p class="card-desc">{description}</p>
+    </div>
+
+    <div class="card-footer">
+      <span class="card-tags meta text-xs text-fg-subtle">
+        {tags.join(" / ")}
+      </span>
+      <span class="card-cta">
+        Case study{" "}
+        <span
+          aria-hidden="true"
+          class="inline-block motion-safe:transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+        >
+          &rarr;
+        </span>
+      </span>
     </div>
   </div>
 </a>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 180ms ease;
+  }
+  .project-card:hover {
+    border-color: var(--line-strong);
+  }
+
+  .card-media {
+    display: flex;
+    flex-direction: column;
+    background: var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+  .media-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .media-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .card-index {
+    flex: none;
+    padding: 2px 6px;
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    background: var(--ink);
+    color: var(--accent);
+    font:
+      600 12px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .card-index.is-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .media-host {
+    font:
+      12px/1.35 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    color: var(--fg-subtle);
+    overflow-wrap: break-word;
+  }
+  .media-year {
+    flex: none;
+  }
+  .media-frame {
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 24px;
+  }
+  .card-content {
+    flex: 1;
+  }
+  .card-title {
+    font:
+      500 clamp(1.5rem, 2.2vw, 2rem)/1.12 "Funnel Display",
+      sans-serif;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    transition: color 180ms ease;
+  }
+  .card-title.is-featured-title {
+    font-size: clamp(2rem, 3.2vw, 3.25rem);
+    line-height: 1.02;
+  }
+  .project-card:hover .card-title {
+    color: var(--accent);
+  }
+  .card-desc {
+    margin-top: 12px;
+    color: var(--fg-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 52ch;
+  }
+  .is-featured .card-desc {
+    font-size: 1.0625rem;
+  }
+
+  .card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .card-tags {
+    line-height: 1.5;
+  }
+  .card-cta {
+    flex: none;
+    font:
+      500 13px/1.2 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    color: var(--fg);
+    transition: color 180ms ease;
+  }
+  .project-card:hover .card-cta {
+    color: var(--accent);
+  }
+
+  @media (min-width: 1024px) {
+    .project-card.is-featured {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+    }
+    .is-featured .card-media {
+      border-bottom: none;
+      border-right: 1px solid var(--line);
+    }
+    .is-featured .media-frame {
+      flex: 1;
+    }
+    .is-featured .card-body {
+      padding: 32px;
+      justify-content: space-between;
+    }
+    .is-featured .card-content {
+      flex: 0;
+      margin-block: auto;
+      padding-block: 24px;
+    }
+  }
+</style>

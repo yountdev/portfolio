@@ -1,13 +1,192 @@
-<footer class="page-width mt-40 border-t border-neutral-800 pt-10 pb-8">
-  <p
-    class="font-header font-bold text-white leading-[0.85] tracking-[-0.02em] text-[clamp(3rem,12vw,10rem)]"
-  >
-    Thanks for<br />looking<span class="text-accent">.</span>
+---
+const host = Astro.site?.hostname ?? "yount.dev";
+const local = "hello";
+
+const toCssHex = (text: string) =>
+  [...text].map((ch) => `\\${ch.codePointAt(0)?.toString(16)} `).join("");
+
+const localEncoded = Buffer.from(local).toString("base64");
+const hostEncoded = Buffer.from(host).toString("base64");
+// Keep the email out of HTML and the live DOM at all times; CSS renders it
+// visibly from hex escapes on first paint, even with JavaScript disabled.
+const emailCss = `.email-trigger::before{content:"${toCssHex(local)}";}.email-trigger::after{content:"${toCssHex(`@${host}`)}";}`;
+const year = new Date().getFullYear();
+---
+
+<footer
+  id="contact"
+  class="scroll-mt-6 page-width border-t border-line pt-12 pb-10"
+>
+  <h2 class="section-heading">Contact</h2>
+  <p class="text-fg-muted text-lg md:text-xl max-w-xl mt-4 leading-relaxed">
+    Need a site for your business, or want to talk about a project? Send an
+    email.
   </p>
-  <div class="flex justify-between gap-4 mt-10 eyebrow">
-    <span>&copy; {new Date().getFullYear()} Matt Yount</span>
-    <a href="#" class="hover:text-accent transition-colors py-3 -my-3"
-      >Back to top &uarr;</a
+  <div class="flex flex-wrap items-center gap-x-8 gap-y-4 mt-8 text-xl">
+    <contact-email
+      class="inline-flex flex-wrap items-center gap-3"
+      data-u={localEncoded}
+      data-d={hostEncoded}
+    >
+      <button
+        type="button"
+        data-email-trigger
+        class="link email-trigger cursor-pointer min-h-[44px]"
+        aria-label="Send email to hello at yount dot dev"
+      ></button>
+      <noscript>
+        <style is:inline>[data-email-trigger]{display:none!important}</style>
+        <p class="font-mono text-sm text-fg">hello [at] yount.dev</p>
+      </noscript>
+      <button
+        type="button"
+        hidden
+        data-email-copy
+        class="cursor-pointer inline-flex items-center justify-center min-h-[44px] rounded-md border border-line bg-surface px-4 font-mono text-xs text-fg-subtle transition-colors hover:border-line-strong hover:text-fg"
+        aria-label="Copy email address (hello at yount dot dev)"
+      >
+        Copy
+      </button>
+      <span class="sr-only" data-email-status aria-live="polite"></span>
+    </contact-email>
+    <a
+      class="link min-h-[44px]"
+      href="https://github.com/yountdev"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      GitHub <span aria-hidden="true">&#8599;</span>
+    </a>
+  </div>
+  <div class="flex items-center justify-between mt-24 meta">
+    <span>&copy; {year} Matt Yount</span>
+    <a
+      href="#top"
+      data-back-to-top
+      class="py-3 -my-3 inline-flex items-center gap-1.5 min-h-[44px]"
+      >Back to top <span aria-hidden="true">&uarr;</span></a
     >
   </div>
 </footer>
+
+<style is:inline set:html={emailCss}></style>
+
+<style>
+  .email-trigger {
+    gap: 0;
+  }
+</style>
+
+<script>
+  class ContactEmail extends HTMLElement {
+    #timer: number | undefined;
+
+    connectedCallback() {
+      const trigger = this.querySelector<HTMLButtonElement>(
+        "[data-email-trigger]",
+      );
+      const copyBtn = this.querySelector<HTMLButtonElement>("[data-email-copy]");
+      const status = this.querySelector<HTMLElement>("[data-email-status]");
+      const u = this.dataset.u;
+      const d = this.dataset.d;
+      if (!trigger || !u || !d) return;
+
+      const decode = () => `${atob(u)}@${atob(d)}`;
+
+      trigger.onclick = (event) => {
+        if (!event.isTrusted) return;
+        window.location.href = `mailto:${decode()}`;
+      };
+
+      if (!copyBtn || !navigator.clipboard?.writeText) return;
+      const resetCopyBtn = () => {
+        copyBtn.textContent = "Copy";
+        copyBtn.classList.remove(
+          "border-accent/60",
+          "text-accent",
+          "border-line-strong",
+          "text-fg",
+        );
+        copyBtn.classList.add(
+          "border-line",
+          "text-fg-subtle",
+          "hover:border-line-strong",
+          "hover:text-fg",
+        );
+        if (status) status.textContent = "";
+      };
+
+      copyBtn.hidden = false;
+      copyBtn.onclick = async (event) => {
+        if (!event.isTrusted) return;
+        try {
+          await navigator.clipboard.writeText(decode());
+          copyBtn.textContent = "Copied";
+          copyBtn.classList.remove(
+            "border-line",
+            "border-line-strong",
+            "text-fg-subtle",
+            "text-fg",
+            "hover:border-line-strong",
+            "hover:text-fg",
+          );
+          copyBtn.classList.add("border-accent/60", "text-accent");
+          if (status) status.textContent = "Email address copied to clipboard.";
+
+          window.clearTimeout(this.#timer);
+          this.#timer = window.setTimeout(resetCopyBtn, 2000);
+        } catch {
+          copyBtn.textContent = "Copy failed";
+          copyBtn.classList.remove(
+            "border-accent/60",
+            "text-accent",
+            "border-line",
+            "text-fg-subtle",
+          );
+          copyBtn.classList.add("border-line-strong", "text-fg");
+          if (status) {
+            status.textContent =
+              "Could not copy automatically. Use the email button to open your mail app.";
+          }
+
+          window.clearTimeout(this.#timer);
+          this.#timer = window.setTimeout(resetCopyBtn, 2500);
+        }
+      };
+    }
+
+    disconnectedCallback() {
+      window.clearTimeout(this.#timer);
+    }
+  }
+
+  if (!customElements.get("contact-email")) {
+    customElements.define("contact-email", ContactEmail);
+  }
+
+  document.addEventListener(
+    "click",
+    (event) => {
+      const target =
+        event.target instanceof Element
+          ? event.target.closest<HTMLAnchorElement>("[data-back-to-top]")
+          : null;
+      if (!target) return;
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    },
+    { capture: true },
+  );
+</script>

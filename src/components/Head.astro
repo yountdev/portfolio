@@ -10,7 +10,7 @@ const SITE_NAME = "Matt Yount";
 
 const {
   title: pageTitle,
-  description = "I do IT support by day, and I've designed and built websites for clients along the way.",
+  description = "Full-time IT technician building fast, low-maintenance websites for local businesses.",
 } = Astro.props;
 const title = pageTitle ? `${pageTitle} | ${SITE_NAME}` : SITE_NAME;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -26,6 +26,20 @@ const ogImage = new URL("/og-image.jpg", Astro.site);
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#0a0a0a" />
+  <link
+    rel="preload"
+    href="/fonts/Funnel%20Display/FunnelDisplay-Variable.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+  <link
+    rel="preload"
+    href="/fonts/Funnel%20Sans/FunnelSans-Variable.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
@@ -36,8 +50,8 @@ const ogImage = new URL("/og-image.jpg", Astro.site);
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
-  <meta property="og:image:width" content="1280" />
-  <meta property="og:image:height" content="800" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <script async defer src="https://scripts.simpleanalyticscdn.com/latest.js"

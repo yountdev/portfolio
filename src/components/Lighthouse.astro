@@ -1,31 +1,25 @@
 ---
 import { BANDS, band, CATEGORIES, pageKey } from "../lib/lighthouse.js";
+import {
+  type LighthouseRun,
+  loadLighthouseHistory,
+  type Scores,
+} from "../lib/lighthouse-history";
 
 interface Props {
   url: string;
 }
 
-type Scores = Record<string, number>;
-
-interface Run {
-  date: string;
-  scores: Record<string, Scores>;
-}
-
-const HISTORY =
-  "https://raw.githubusercontent.com/yountdev/portfolio/lighthouse/history.json";
 type Band = (typeof BANDS)[number];
+const BAND_LABELS: Record<Band["name"], string> = {
+  pass: "Good",
+  average: "Needs improvement",
+  fail: "Poor",
+};
 const VIEWBOX = 120;
 const CENTER = VIEWBOX / 2;
 const RADIUS = 56;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
-
-// One request per build, shared by every page; a failed fetch hides the scores
-let history: Promise<Run[]> | undefined;
-const loadHistory = (): Promise<Run[]> =>
-  (history ??= fetch(HISTORY)
-    .then((r) => (r.ok ? r.json() : []))
-    .catch(() => []));
 
 // Dev only: two green, one orange and one red score, in random order
 function sampleScores(): Scores {
@@ -47,9 +41,11 @@ function sampleScores(): Scores {
 const { url } = Astro.props;
 const site = new URL(url);
 const key = pageKey(url);
-const real = (await loadHistory()).findLast((run) => run.scores?.[key]);
+const real = (await loadLighthouseHistory()).findLast(
+  (run) => run.scores?.[key],
+);
 const sample = import.meta.env.DEV && !real;
-const latest: Run | undefined = sample
+const latest: LighthouseRun | undefined = sample
   ? { date: new Date().toISOString(), scores: { [key]: sampleScores() } }
   : real;
 
@@ -64,18 +60,19 @@ const tested =
 ---
 
 <section
-  class="lighthouse not-prose my-10 rounded-2xl bg-neutral-900/60 ring-1 ring-neutral-800 px-5 py-8 md:px-8"
+  class="lighthouse not-prose my-10 rounded-lg bg-surface ring-1 ring-line px-5 py-8 md:px-6"
   aria-label={`Lighthouse scores for ${site.host}`}
 >
   {
     latest ? (
       <>
-        <ul class="grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-4">
+        <ul class="grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-3">
           {Object.entries(CATEGORIES).map(([id, label]) => {
             const score = latest.scores[key][id];
+            const scoreBand = band(score);
             return (
               <li
-                class={`gauge ${band(score)} flex flex-col items-center gap-3 text-center`}
+                class={`gauge ${scoreBand} flex flex-col items-center gap-3 text-center`}
               >
                 <div class="relative size-24">
                   <svg
@@ -98,37 +95,40 @@ const tested =
                       style={`stroke-dasharray: ${(score / 100) * CIRCUMFERENCE} ${CIRCUMFERENCE}`}
                     />
                   </svg>
-                  <span class="gauge-score absolute inset-0 grid place-items-center font-mono text-[1.75rem]">
+                  <span class="gauge-score absolute inset-0 grid place-items-center font-mono tabular-nums text-[1.75rem]">
                     <span class="sr-only">{label}: </span>
                     {score}
+                    <span class="sr-only"> ({BAND_LABELS[scoreBand]})</span>
                   </span>
                 </div>
                 <span
-                  class="font-mono text-sm leading-tight text-neutral-200"
+                  class="gauge-label inline-flex items-center justify-center gap-1.5 whitespace-nowrap font-mono text-xs leading-tight text-fg"
                   aria-hidden="true"
                 >
-                  {label}
+                  <span class={`band-mark ${scoreBand}`}></span>
+                  <span>{label}</span>
                 </span>
               </li>
             );
           })}
         </ul>
-        <div class="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-neutral-800 pt-5 font-mono text-sm uppercase tracking-[0.08em] text-neutral-400">
-          <ul class="flex gap-5" aria-label="Score ranges">
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-5 font-mono tabular-nums text-xs sm:text-sm text-fg-subtle">
+          <ul class="flex flex-wrap gap-5" aria-label="Score ranges">
             {BANDS.map((b) => (
               <li class={`legend ${b.name}`}>
                 {b.min}–{b.max}
+                <span class="sr-only"> ({BAND_LABELS[b.name]})</span>
               </li>
             ))}
           </ul>
           <span>
-            Mobile · Tested <time datetime={latest.date}>{tested}</time>
-            {sample && <span class="text-accent"> · Sample data</span>}
+            Mobile / Tested <time datetime={latest.date}>{tested}</time>
+            {sample && <span class="text-accent"> / Sample data</span>}
           </span>
         </div>
       </>
     ) : (
-      <p class="font-mono text-sm text-neutral-400">
+      <p class="font-mono text-sm text-fg-subtle">
         Lighthouse hasn't tested {site.host} yet.
       </p>
     )
@@ -180,6 +180,20 @@ const tested =
     .gauge-arc {
       animation: none;
     }
+  }
+
+  .band-mark {
+    display: inline-block;
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--tone);
+  }
+  .band-mark.pass {
+    border-radius: 50%;
+  }
+  .band-mark.fail {
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
   }
 
   .legend {
