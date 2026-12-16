@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://yount.dev">
-  <img src="public/og-image.jpg" alt="Matt Yount and an interactive map of five web projects" width="720">
+  <img src="public/og-image.png" alt="Matt Yount — IT support & web development, alongside a topographic wireframe terrain" width="720">
 </a>
 
 # yount.dev
