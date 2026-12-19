@@ -51,6 +51,11 @@ const num = twoDigits(index + 1);
   <div class="card-body">
     {featured && <div class="meta text-accent">Featured project</div>}
     <div class="card-content">
+      {!featured && (
+        <span class="card-index row-index" aria-hidden="true">
+          {num}
+        </span>
+      )}
       <h3 class:list={["card-title", featured && "is-featured-title"]}>
         {title}
       </h3>
@@ -90,10 +95,6 @@ const num = twoDigits(index + 1);
       border-color: var(--line-strong);
     }
   }
-  .project-card:active {
-    border-color: var(--line-strong);
-  }
-
   .card-media {
     display: flex;
     flex-direction: column;
@@ -127,6 +128,9 @@ const num = twoDigits(index + 1);
       Menlo,
       monospace;
     font-variant-numeric: tabular-nums;
+  }
+  .row-index {
+    display: none;
   }
   .card-index.is-primary {
     background: var(--accent);
@@ -245,6 +249,15 @@ const num = twoDigits(index + 1);
     }
     .is-standard .card-body {
       padding: 14px 16px;
+    }
+    .is-standard .card-content {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .is-standard .row-index {
+      display: inline-block;
+      transform: translateY(-2px);
     }
     .is-standard .card-title {
       font-size: 1.25rem;

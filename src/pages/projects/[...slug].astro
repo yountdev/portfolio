@@ -282,22 +282,6 @@ const perfScore = latestRun?.scores[key]?.performance;
     );
     if (links.length === 0) return;
 
-    const body = document.querySelector<HTMLElement>(".case-study");
-    if (body && !body.querySelector(".toc-return")) {
-      const makeReturn = () => {
-        const a = document.createElement("a");
-        a.href = "#contents";
-        a.className = "toc-return not-prose meta";
-        a.textContent = "\u2191 Contents";
-        return a;
-      };
-      const headings = body.querySelectorAll("h2");
-      headings.forEach((h, i) => {
-        if (i > 0) h.before(makeReturn());
-      });
-      if (headings.length > 0) body.append(makeReturn());
-    }
-
     const map = new Map<string, HTMLAnchorElement>();
     const targets: HTMLElement[] = [];
     for (const link of links) {

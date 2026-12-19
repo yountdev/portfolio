@@ -161,6 +161,10 @@ body::after {
     color: var(--fg-subtle);
   }
 
+  a.meta:active {
+    color: var(--accent);
+  }
+
   .link {
     display: inline-flex;
     align-items: center;
