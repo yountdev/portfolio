@@ -272,7 +272,7 @@ body::after {
 }
 
 @media (max-width: 960px) {
-  .case-study .toc-return {
+  .case-study h2 ~ .toc-return {
     display: inline-flex;
     align-items: center;
     min-height: 44px;

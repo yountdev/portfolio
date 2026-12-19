@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
+import CaseStudyHeading from "../../components/CaseStudyHeading.astro";
 import Lighthouse from "../../components/Lighthouse.astro";
 import Stats from "../../components/Stats.astro";
 import Main from "../../layouts/Main.astro";
@@ -195,7 +196,16 @@ const perfScore = latestRun?.scores[key]?.performance;
           toc.length > 0 ? "study-body" : "max-w-[65ch] mx-auto",
         ]}
       >
-        <Content components={{ Image, Lighthouse, Stats }} />
+        <Content
+          components={{ Image, Lighthouse, Stats, h2: CaseStudyHeading }}
+        />
+        {
+          toc.length > 0 && (
+            <a href="#contents" class="toc-return not-prose meta">
+              <span aria-hidden="true">&uarr;</span> Contents
+            </a>
+          )
+        }
       </div>
     </div>
 
