@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
+import CaseStudyHeading from "../../components/CaseStudyHeading.astro";
 import Lighthouse from "../../components/Lighthouse.astro";
 import Stats from "../../components/Stats.astro";
 import Main from "../../layouts/Main.astro";
@@ -160,7 +161,7 @@ const perfScore = latestRun?.scores[key]?.performance;
     <div class:list={["study-layout", toc.length > 0 && "has-rail"]}>
       {
         toc.length > 0 && (
-          <aside class="study-rail" aria-label="Case study sections">
+          <aside id="contents" class="study-rail" aria-label="Case study sections">
             <p class="meta mb-4">On this page</p>
             <ol class="toc-list" data-toc>
               {toc.map((h, i) => (
@@ -195,7 +196,16 @@ const perfScore = latestRun?.scores[key]?.performance;
           toc.length > 0 ? "study-body" : "max-w-[65ch] mx-auto",
         ]}
       >
-        <Content components={{ Image, Lighthouse, Stats }} />
+        <Content
+          components={{ Image, Lighthouse, Stats, h2: CaseStudyHeading }}
+        />
+        {
+          toc.length > 0 && (
+            <a href="#contents" class="toc-return not-prose meta">
+              <span aria-hidden="true">&uarr;</span> Contents
+            </a>
+          )
+        }
       </div>
     </div>
 
@@ -417,7 +427,12 @@ const perfScore = latestRun?.scores[key]?.performance;
   .perf-link.fail > span:first-child {
     color: var(--fail);
   }
-  .perf-link:hover {
+  @media (hover: hover) {
+    .perf-link:hover {
+      color: var(--accent);
+    }
+  }
+  .perf-link:active {
     color: var(--accent);
   }
 
@@ -484,7 +499,12 @@ const perfScore = latestRun?.scores[key]?.performance;
       color 150ms ease,
       border-color 150ms ease;
   }
-  .toc-list a:hover {
+  @media (hover: hover) {
+    .toc-list a:hover {
+      color: var(--fg);
+    }
+  }
+  .toc-list a:active {
     color: var(--fg);
   }
   .toc-list a[data-active="true"] {
@@ -536,7 +556,12 @@ const perfScore = latestRun?.scores[key]?.performance;
     border-radius: 8px;
     transition: border-color 180ms ease;
   }
-  .next-card:hover {
+  @media (hover: hover) {
+    .next-card:hover {
+      border-color: var(--line-strong);
+    }
+  }
+  .next-card:active {
     border-color: var(--line-strong);
   }
   .next-thumb {
@@ -554,7 +579,12 @@ const perfScore = latestRun?.scores[key]?.performance;
     color: var(--fg);
     transition: color 180ms ease;
   }
-  .next-card:hover .next-info h3 {
+  @media (hover: hover) {
+    .next-card:hover .next-info h3 {
+      color: var(--accent);
+    }
+  }
+  .next-card:active .next-info h3 {
     color: var(--accent);
   }
   .next-info p {
@@ -609,8 +639,10 @@ const perfScore = latestRun?.scores[key]?.performance;
     .toc-list a[data-active="true"] .toc-num {
       color: var(--fg-subtle);
     }
-    .toc-list a[data-active="true"]:hover {
-      color: var(--fg);
+    @media (hover: hover) {
+      .toc-list a[data-active="true"]:hover {
+        color: var(--fg);
+      }
     }
     .rail-actions {
       flex-direction: row;
