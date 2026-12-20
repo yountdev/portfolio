@@ -15,7 +15,6 @@ const projectCollection = defineCollection({
       tags: z.array(z.string()).default([]),
       url: z.url(),
       cover: image(),
-      thumbnail: image().optional(),
       hidden: z.boolean().optional(),
     }),
 });

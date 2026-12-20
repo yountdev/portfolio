@@ -38,7 +38,7 @@ const num = twoDigits(index + 1);
       transition:name={`cover-${project.id}`}
     >
       <Image
-        src={project.data.thumbnail ?? cover}
+        src={cover}
         alt={`${title} website screenshot`}
         width={featured ? 1200 : 900}
         loading={featured ? "eager" : "lazy"}

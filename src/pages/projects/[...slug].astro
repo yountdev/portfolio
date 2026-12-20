@@ -43,6 +43,13 @@ const [{ Content, headings }, history] = await Promise.all([
   loadLighthouseHistory(),
 ]);
 
+const studyCovers = import.meta.glob<{ default: ImageMetadata }>(
+  "../../assets/*/case-study.png",
+  { eager: true },
+);
+const cover =
+  studyCovers[`../../assets/${entry.id}/case-study.png`]?.default ??
+  entry.data.cover;
 const { tags } = entry.data;
 const siteHost = new URL(entry.data.url).host;
 const lastDot = siteHost.lastIndexOf(".");
@@ -148,7 +155,7 @@ const perfScore = latestRun?.scores[key]?.performance;
       transition:name={`cover-${entry.id}`}
     >
       <Image
-        src={entry.data.cover}
+        src={cover}
         width="1600"
         loading="eager"
         fetchpriority="high"
