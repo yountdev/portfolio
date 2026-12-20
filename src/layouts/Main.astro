@@ -20,7 +20,7 @@ const { title, description } = Astro.props;
   <Head {title} {description} />
   <body
     id="top"
-    class="flex flex-col min-h-screen bg-ink text-fg px-5 md:px-12 overflow-x-clip"
+    class="flex flex-col min-h-dvh bg-ink text-fg px-5 md:px-12 overflow-x-clip"
   >
     <a href="#main-content" class="skip-link">Skip to content</a>
     <Header />
@@ -58,6 +58,9 @@ const { title, description } = Astro.props;
           // ignore storage quota / private mode restrictions
         }
       };
+
+      // iOS Safari only applies :active styles when a touch listener exists
+      document.addEventListener("touchstart", () => {}, { passive: true });
 
       const trail: Record<string, BackOrigin> = loadTrail();
       let pendingOrigin: BackOrigin | null = null;

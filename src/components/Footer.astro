@@ -193,7 +193,13 @@ const year = new Date().getFullYear();
       border-color 180ms ease;
     word-break: break-word;
   }
-  .email-address-btn:hover {
+  @media (hover: hover) {
+    .email-address-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+  }
+  .email-address-btn:active {
     color: var(--accent);
     border-color: var(--accent);
   }
@@ -208,7 +214,13 @@ const year = new Date().getFullYear();
       color 180ms ease,
       transform 180ms ease;
   }
-  .email-address-btn:hover .email-arrow {
+  @media (hover: hover) {
+    .email-address-btn:hover .email-arrow {
+      color: var(--accent);
+      transform: translate(2px, -2px);
+    }
+  }
+  .email-address-btn:active .email-arrow {
     color: var(--accent);
     transform: translate(2px, -2px);
   }
@@ -243,7 +255,13 @@ const year = new Date().getFullYear();
       border-color 180ms ease,
       color 180ms ease;
   }
-  .copy-btn:hover {
+  @media (hover: hover) {
+    .copy-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--fg);
+    }
+  }
+  .copy-btn:active {
     border-color: var(--line-strong);
     color: var(--fg);
   }
@@ -280,7 +298,13 @@ const year = new Date().getFullYear();
     color: var(--fg);
     transition: background-color 160ms ease;
   }
-  .github-row:hover {
+  @media (hover: hover) {
+    .github-row:hover {
+      background: color-mix(in srgb, var(--ink) 65%, transparent);
+      color: var(--fg);
+    }
+  }
+  .github-row:active {
     background: color-mix(in srgb, var(--ink) 65%, transparent);
     color: var(--fg);
   }
@@ -300,7 +324,12 @@ const year = new Date().getFullYear();
     color: var(--fg);
     transition: color 160ms ease;
   }
-  .github-row:hover .github-label {
+  @media (hover: hover) {
+    .github-row:hover .github-label {
+      color: var(--accent);
+    }
+  }
+  .github-row:active .github-label {
     color: var(--accent);
   }
   .github-detail {
@@ -323,7 +352,13 @@ const year = new Date().getFullYear();
       color 160ms ease,
       transform 160ms ease;
   }
-  .github-row:hover .github-arrow {
+  @media (hover: hover) {
+    .github-row:hover .github-arrow {
+      color: var(--accent);
+      transform: translate(2px, -2px);
+    }
+  }
+  .github-row:active .github-arrow {
     color: var(--accent);
     transform: translate(2px, -2px);
   }

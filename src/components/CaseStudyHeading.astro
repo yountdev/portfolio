@@ -1,0 +1,10 @@
+---
+// Case study h2 with a "back to contents" link before it for phones.
+// CSS shows only links that follow an earlier h2, so the first is hidden.
+const props = Astro.props;
+---
+
+<a href="#contents" class="toc-return not-prose meta"
+  ><span aria-hidden="true">&uarr;</span> Contents</a
+>
+<h2 {...props}><slot /></h2>

@@ -111,7 +111,7 @@ const toolGroups = [
         {Math.max(...projects.map((p) => p.data.year))}
       </span>
     </div>
-    <ol class="grid gap-6 md:grid-cols-2 xl:grid-cols-6">
+    <ol class="grid gap-3 sm:gap-6 md:grid-cols-2 xl:grid-cols-6">
       {projects.map((project, index) => (
         <li
           class:list={[
@@ -547,8 +547,10 @@ const toolGroups = [
     background: var(--surface);
     transition: background-color 180ms ease;
   }
-  .spec-col:hover {
-    background: color-mix(in srgb, var(--ink) 55%, var(--surface));
+  @media (hover: hover) {
+    .spec-col:hover {
+      background: color-mix(in srgb, var(--ink) 55%, var(--surface));
+    }
   }
   .spec-col-head {
     display: flex;
@@ -566,8 +568,10 @@ const toolGroups = [
     color: var(--fg-subtle);
     transition: color 180ms ease;
   }
-  .spec-col:hover .spec-index {
-    color: var(--accent);
+  @media (hover: hover) {
+    .spec-col:hover .spec-index {
+      color: var(--accent);
+    }
   }
   .spec-col h4 {
     font:
@@ -969,20 +973,24 @@ const toolGroups = [
     }
   }
 
+  @media (max-width: 639px) {
+    .schematic {
+      display: none;
+    }
+  }
+
   @media (max-width: 480px) {
-    .spec-grid {
-      grid-template-columns: 1fr;
-    }
     .spec-col {
-      padding: 18px 20px;
+      padding: 16px;
     }
-    .spec-col:last-child {
-      grid-column: auto;
+    .spec-col-head {
+      margin-bottom: 12px;
     }
-    .spec-col:last-child ul {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .spec-col ul {
+      gap: 6px;
+    }
+    .spec-col li {
+      font-size: 0.875rem;
     }
     .note-card,
     .ctf-panel {

@@ -40,7 +40,8 @@ const initialProject = mappedProjects[0];
     </nav>
     <noscript>
       <style is:inline>
-        project-map .panel {
+        project-map .panel,
+        project-map .map-hint {
           display: none !important;
         }
       </style>
@@ -123,6 +124,7 @@ const initialProject = mappedProjects[0];
       </div>
     </fieldset>
   </div>
+  <p class="map-hint">Tap a pin to preview it, tap again to open.</p>
 </project-map>
 <script>
   import "../lib/terrain";
@@ -229,11 +231,27 @@ const initialProject = mappedProjects[0];
     color: var(--ink);
     font-weight: 600;
   }
-  .pins a:is(:hover, :focus-visible) {
+  .pins a:focus-visible {
     color: var(--accent);
     z-index: 3;
   }
-  .pins a:is(:hover, :focus-visible) .pin-badge {
+  .pins a:focus-visible .pin-badge {
+    border-color: var(--accent);
+  }
+  @media (hover: hover) {
+    .pins a:hover {
+      color: var(--accent);
+      z-index: 3;
+    }
+    .pins a:hover .pin-badge {
+      border-color: var(--accent);
+    }
+  }
+  .pins a:active {
+    color: var(--accent);
+    z-index: 3;
+  }
+  .pins a:active .pin-badge {
     border-color: var(--accent);
   }
   .pin-tip {
@@ -299,6 +317,12 @@ const initialProject = mappedProjects[0];
       color: var(--ink);
     }
   }
+  .pins a:active .pin-tip {
+    visibility: visible;
+    opacity: 1;
+    background: var(--accent);
+    color: var(--ink);
+  }
 
   .noscript-card {
     position: absolute;
@@ -336,7 +360,12 @@ const initialProject = mappedProjects[0];
       500 15px/1.3 "Funnel Sans",
       sans-serif;
   }
-  .noscript-list a:hover {
+  @media (hover: hover) {
+    .noscript-list a:hover {
+      color: var(--accent);
+    }
+  }
+  .noscript-list a:active {
     color: var(--accent);
   }
   .noscript-num {
@@ -428,10 +457,20 @@ const initialProject = mappedProjects[0];
       monospace;
     transition: transform 150ms ease;
   }
-  .readout-link:hover .readout-title {
+  @media (hover: hover) {
+    .readout-link:hover .readout-title {
+      color: var(--accent);
+    }
+  }
+  .readout-link:active .readout-title {
     color: var(--accent);
   }
-  .readout-link:hover .readout-arrow {
+  @media (hover: hover) {
+    .readout-link:hover .readout-arrow {
+      transform: translateX(2px);
+    }
+  }
+  .readout-link:active .readout-arrow {
     transform: translateX(2px);
   }
 
@@ -477,10 +516,20 @@ const initialProject = mappedProjects[0];
     opacity: 0.75;
     transition: opacity 150ms ease;
   }
-  .modes label:hover {
+  @media (hover: hover) {
+    .modes label:hover {
+      color: var(--fg);
+    }
+    .modes label:hover .mode-icon {
+      opacity: 1;
+    }
+  }
+  .modes label:active {
     color: var(--fg);
   }
-  .modes label:hover .mode-icon,
+  .modes label:active .mode-icon {
+    opacity: 1;
+  }
   .modes label:has(:checked) .mode-icon {
     opacity: 1;
   }
@@ -492,6 +541,22 @@ const initialProject = mappedProjects[0];
   .modes label:has(:focus-visible) {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
+  }
+
+  .map-hint {
+    display: none;
+    margin-top: 8px;
+    color: var(--fg-subtle);
+    font:
+      12px/1.3 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+  }
+  @media (hover: none) and (pointer: coarse) {
+    .map-hint {
+      display: block;
+    }
   }
 
   @media (max-width: 768px), (pointer: coarse) {

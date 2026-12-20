@@ -1177,8 +1177,10 @@ const steps = [
   .status-table :global(tbody tr) {
     transition: background-color 150ms ease;
   }
-  .status-table :global(tbody tr:hover) {
-    background: color-mix(in srgb, var(--ink) 55%, transparent);
+  @media (hover: hover) {
+    .status-table :global(tbody tr:hover) {
+      background: color-mix(in srgb, var(--ink) 55%, transparent);
+    }
   }
   .status-table :global(.num-col) {
     text-align: right !important;
@@ -1202,7 +1204,12 @@ const steps = [
     color: var(--fg);
     transition: color 150ms ease;
   }
-  .status-panel :global(.site-link:hover .site-name) {
+  @media (hover: hover) {
+    .status-panel :global(.site-link:hover .site-name) {
+      color: var(--accent);
+    }
+  }
+  .status-panel :global(.site-link:active .site-name) {
     color: var(--accent);
   }
   .status-panel :global(.site-host) {
@@ -1402,7 +1409,12 @@ const steps = [
   .history-summary::-webkit-details-marker {
     display: none;
   }
-  .history-summary:hover {
+  @media (hover: hover) {
+    .history-summary:hover {
+      background: color-mix(in srgb, var(--ink) 45%, transparent);
+    }
+  }
+  .history-summary:active {
     background: color-mix(in srgb, var(--ink) 45%, transparent);
   }
   .history-summary-title {
@@ -1656,7 +1668,13 @@ const steps = [
       color 180ms ease,
       border-color 180ms ease;
   }
-  .source-link:hover .source-link-label {
+  @media (hover: hover) {
+    .source-link:hover .source-link-label {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+  }
+  .source-link:active .source-link-label {
     color: var(--accent);
     border-color: var(--accent);
   }
