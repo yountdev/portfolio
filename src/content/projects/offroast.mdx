@@ -1,0 +1,66 @@
+---
+year: 2026
+title: "Off Roast"
+description: "I built Off Roast to keep track of my coffee, from roast date to empty bag, and answer a daily question. Which bag should I open next?"
+rank: 0
+url: "https://offroast.app"
+tags: ["Product design", "Astro", "Svelte", "Cloudflare"]
+cover: "../../assets/offroast/queue.png"
+---
+
+import Architecture from "../../components/OffRoastArchitecture.astro";
+import queue from "../../assets/offroast/mobile.png";
+import history from "../../assets/offroast/history.png";
+
+I used to keep track of my coffee in a spreadsheet. It worked well enough at my desk, but updating it on my phone was a pain. Every time I changed a bag's status, I lost a piece of its history. I could tell you a bag was empty. I couldn't tell you when I'd opened it.
+
+I moved everything to Notion. When I tried to make a second chart, I hit the limit on the free plan. I wanted to see what I could learn from all those dates, so I built Off Roast.
+
+[Try the demo](https://offroast.app/demo) or [view the source on GitHub](https://github.com/yountdev/offroast). The screenshots use the demo's fictional collection.
+
+## From the kitchen counter
+
+On my phone, I want to be able to pull a bag out of the freezer and log it right there. The desktop Queue has enough room to compare coffees side by side. On a narrow screen, each row becomes a card, with the suggested bag and its next action above the list.
+
+<div class="not-prose my-8 grid grid-cols-2 gap-3 md:gap-6">
+  <Image src={queue} alt="Mobile Queue suggesting Las Flores Sidra with a Thaw button" class="w-full rounded-lg" />
+  <Image src={history} alt="Bag history showing an October 19 opening and an October 31 freeze" class="w-full rounded-lg" />
+</div>
+
+Take Las Flores Sidra in the demo. It was open for 12 days before it went into the freezer. In my spreadsheet, all I'd have left is “frozen.” Here I can look up both dates, see how long the bag was open and correct either entry if I logged it late.
+
+## Which bag comes next?
+
+The roast date only tells part of the story. If I freeze a bag ten days after roast and thaw it a month later, it's still had ten days to rest. Off Roast subtracts the time spent frozen, even if a bag goes back into the freezer more than once.
+
+By default, **Up next** suggests the most rested bag that isn't currently open. That's the 60-day figure in the screenshot. I can also set rest windows by roast level, give a particular roaster a longer minimum or override the timing for a single bag.
+
+With those windows on, a sealed bag that's already past its peak comes first. If two sealed bags are at peak, the one leaving that window sooner wins. A frozen bag can wait a little longer because its clock has stopped.
+
+## What the history tells me
+
+Keeping those dates gave me a better question to ask than how many bags I had left. How long do I actually wait before opening a coffee, and how quickly do I finish it?
+
+![Stats showing typical rest and open times, bags on hand and a breakdown by roaster](../../assets/offroast/stats.png)
+
+In this collection, the median bag rests for 20 days before opening and takes 9 days to finish. I can look at those numbers alongside the breakdown by roaster. That's the comparison I wanted when I ran out of charts in Notion.
+
+**Rewind** takes a year's worth of bags and turns them into a short set of cards. The first one gives me a sense of scale, right down to an estimate of how many cups I brewed at 15 grams each.
+
+![Rewind summarizing 96 demo bags across 36 roasters and 26 origins in 2026](../../assets/offroast/rewind.png)
+
+## How I run it
+
+I run the private app on a single Cloudflare Worker. Astro renders the pages and Svelte handles interactions like filtering the Queue. I sign in with a passkey, with a one-time email link or code as a fallback.
+
+<Architecture />
+
+The Worker reads and writes bag records in D1. A scheduled job exports the database to R2 every night. After building the whole thing around keeping a history, I wanted a copy I could restore if I made a mistake.
+
+The public demo works differently. It loads a sample collection into SQLite in the browser. You can thaw a bag, change a date and see the Queue update without creating an account. Those edits stay in your browser, and you can reset the collection whenever you like.
+
+## How fast is it?
+
+The audit measures the public landing page. The signed-in Queue stays private.
+
+<Lighthouse url={frontmatter.url} />

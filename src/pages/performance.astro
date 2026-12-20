@@ -208,7 +208,7 @@ const steps = [
   {
     num: "01",
     title: "Trigger after deploy and every month",
-    body: "A GitHub Action waits for Cloudflare Pages to finish deploying main, and also runs on a monthly cron on the 1st. It scans the project front matter automatically so new pages and live client URLs are tested without updating the workflow.",
+    body: "A GitHub Action waits for Cloudflare Pages to finish deploying main, and also runs on a monthly cron on the 1st. It scans the project front matter automatically so new pages and live project URLs are tested without updating the workflow.",
   },
   {
     num: "02",
@@ -225,7 +225,7 @@ const steps = [
 
 <Main
   title="Tracking performance over time"
-  description="How yount.dev and its shipped client sites are audited with mobile Lighthouse on every deploy and every month."
+  description="How yount.dev and the projects featured here are audited with mobile Lighthouse on every deploy and every month."
 >
   <article class="page-width flex flex-col pt-8 md:pt-10 pb-24 md:pb-32">
     <div class="flex flex-wrap items-center justify-between gap-4">
@@ -251,7 +251,7 @@ const steps = [
     >
       Lighthouse scores go stale the moment you screenshot them. Instead of
       editing case studies by hand, a GitHub Action audits this site and every
-      shipped client project automatically, storing the results in one shared
+      published project automatically, storing the results in one shared
       JSON file.
     </p>
 

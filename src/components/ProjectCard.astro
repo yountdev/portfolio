@@ -6,9 +6,10 @@ import { twoDigits } from "../lib/projects";
 interface Props {
   project: CollectionEntry<"projects">;
   index: number;
-  featured: boolean;
+  wide: boolean;
 }
-const { project, index, featured } = Astro.props;
+const { project, index, wide } = Astro.props;
+const featured = index === 0;
 const { title, description, year, cover, tags, url } = project.data;
 const host = new URL(url).host;
 const hostParts = host.split(".");
@@ -19,7 +20,7 @@ const num = twoDigits(index + 1);
   href={`/projects/${project.id}`}
   class:list={[
     "project-card group",
-    featured ? "is-featured" : "is-standard",
+    wide ? "is-wide" : "is-standard",
   ]}
 >
   <div class="card-media">
@@ -40,7 +41,7 @@ const num = twoDigits(index + 1);
       <Image
         src={cover}
         alt={`${title} website screenshot`}
-        width={featured ? 1200 : 900}
+        width={wide ? 1200 : 900}
         loading={featured ? "eager" : "lazy"}
         fetchpriority={featured ? "high" : undefined}
         class="w-full aspect-[16/10] object-cover object-top"
@@ -176,7 +177,7 @@ const num = twoDigits(index + 1);
     line-height: 1.6;
     max-width: 52ch;
   }
-  .is-featured .card-desc {
+  .is-wide .card-desc {
     font-size: 1.0625rem;
   }
 
@@ -208,22 +209,22 @@ const num = twoDigits(index + 1);
   }
 
   @media (min-width: 1024px) {
-    .project-card.is-featured {
+    .project-card.is-wide {
       display: grid;
       grid-template-columns: 7fr 5fr;
     }
-    .is-featured .card-media {
+    .is-wide .card-media {
       border-bottom: none;
       border-right: 1px solid var(--line);
     }
-    .is-featured .media-frame {
+    .is-wide .media-frame {
       flex: 1;
     }
-    .is-featured .card-body {
+    .is-wide .card-body {
       padding: 32px;
       justify-content: space-between;
     }
-    .is-featured .card-content {
+    .is-wide .card-content {
       flex: 0;
       margin-block: auto;
       padding-block: 24px;
