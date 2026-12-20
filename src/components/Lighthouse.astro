@@ -1,10 +1,6 @@
 ---
 import { BANDS, band, CATEGORIES, pageKey } from "../lib/lighthouse.js";
-import {
-  type LighthouseRun,
-  loadLighthouseHistory,
-  type Scores,
-} from "../lib/lighthouse-history";
+import { loadLighthouseHistory } from "../lib/lighthouse-history";
 
 interface Props {
   url: string;
@@ -21,34 +17,12 @@ const CENTER = VIEWBOX / 2;
 const RADIUS = 56;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-// Dev only: two green, one orange and one red score, in random order
-function sampleScores(): Scores {
-  const [fail, average, pass] = BANDS;
-  const picks: Band[] = [fail, average, pass, pass];
-  for (let i = picks.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [picks[i], picks[j]] = [picks[j], picks[i]];
-  }
-  return Object.fromEntries(
-    Object.keys(CATEGORIES).map((category, i) => {
-      const min = Math.max(picks[i].min, 20);
-      const max = picks[i].max;
-      return [category, min + Math.floor(Math.random() * (max - min + 1))];
-    }),
-  );
-}
-
 const { url } = Astro.props;
 const site = new URL(url);
 const key = pageKey(url);
-const real = (await loadLighthouseHistory()).findLast(
+const latest = (await loadLighthouseHistory()).findLast(
   (run) => run.scores?.[key],
 );
-const sample = import.meta.env.DEV && !real;
-const latest: LighthouseRun | undefined = sample
-  ? { date: new Date().toISOString(), scores: { [key]: sampleScores() } }
-  : real;
-
 const tested =
   latest &&
   new Date(latest.date).toLocaleDateString("en-US", {
@@ -123,13 +97,12 @@ const tested =
           </ul>
           <span>
             Mobile / Tested <time datetime={latest.date}>{tested}</time>
-            {sample && <span class="text-accent"> / Sample data</span>}
           </span>
         </div>
       </>
     ) : (
       <p class="font-mono text-sm text-fg-subtle">
-        Lighthouse hasn't tested {site.host} yet.
+        No mobile Lighthouse results available for <a class="underline underline-offset-4" href={site.href}>{key}</a> yet.
       </p>
     )
   }

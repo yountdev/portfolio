@@ -45,9 +45,21 @@ Keeping those dates gave me a better question to ask than how many bags I had le
 
 In the screenshot, the median rest before opening is 20 days. The median time to finish a bag is 14 days. I can look at those numbers alongside the breakdown by roaster. That's the comparison I wanted when I ran out of charts in Notion.
 
-**Rewind** takes a year's worth of bags and turns them into a short set of cards. The first one gives me a sense of scale, right down to an estimate of how many cups I brewed at 15 grams each.
+## Rewind
 
-![Rewind summarizing 96 demo bags across 36 roasters and 26 origins in 2026](../../assets/offroast/rewind.png)
+If I could put a whole year of coffee into one bag, what would the label say?
+
+I built Rewind to answer that question with the tasting notes I was already saving. In the demo, peach shows up on 17 bags, more than any other note. Zoom out a little and a different pattern emerges. Sweet and spice notes lead in three seasons, but red fruit takes over in summer.
+
+![Rewind showing the leading flavor family each season and the most common tasting notes](../../assets/offroast/flavors.png)
+
+The tricky part was deciding what to count. A bag labeled strawberry and raspberry should count once for red fruit. I keep a set of bag IDs for each flavor family, so a detailed label carries the same weight as a short one. Both berries still count individually when I rank the notes.
+
+The last card puts the most common roaster, origin, process, variety and four tasting notes together on one imaginary label. For these 96 bags, that works out to a washed Ethiopian SL-28 from Hydrangea with notes of peach, milk chocolate, black tea and honey.
+
+![The downloadable 2026 tasting card for the demo collection, with its imaginary coffee label and flavor spectrum](../../assets/offroast/rewind.png)
+
+I draw the card in the browser with Canvas so I can save it as a PNG or share it from my phone. The image above came straight from the demo's **Download PNG** button.
 
 ## How I run it
 
@@ -61,6 +73,6 @@ The public demo works differently. It loads a sample collection into SQLite in t
 
 ## How fast is it?
 
-The audit measures the public landing page. The signed-in Queue stays private.
+The mobile Lighthouse audit covers the [public landing page](https://offroast.app/). The demo and the signed-in Queue load different code and data, so their performance can differ.
 
 <Lighthouse url={frontmatter.url} />
