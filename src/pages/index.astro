@@ -110,10 +110,15 @@ const toolGroups = [
         {Math.max(...projects.map((p) => p.data.year))}
       </span>
     </div>
-    <ol class="grid md:grid-cols-2 gap-6">
+    <ol class="grid gap-6 md:grid-cols-2 xl:grid-cols-6">
       {projects.map((project, index) => (
-        <li class:list={[index < 2 && "md:col-span-2"]}>
-          <ProjectCard {project} {index} wide={index < 2} />
+        <li
+          class:list={[
+            index === 0 && "md:col-span-full",
+            index > 0 && (index < 3 ? "xl:col-span-3" : "xl:col-span-2"),
+          ]}
+        >
+          <ProjectCard {project} {index} featured={index === 0} />
         </li>
       ))}
     </ol>

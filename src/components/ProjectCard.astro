@@ -6,10 +6,9 @@ import { twoDigits } from "../lib/projects";
 interface Props {
   project: CollectionEntry<"projects">;
   index: number;
-  wide: boolean;
+  featured: boolean;
 }
-const { project, index, wide } = Astro.props;
-const featured = index === 0;
+const { project, index, featured } = Astro.props;
 const { title, description, year, cover, tags, url } = project.data;
 const host = new URL(url).host;
 const hostParts = host.split(".");
@@ -20,7 +19,7 @@ const num = twoDigits(index + 1);
   href={`/projects/${project.id}`}
   class:list={[
     "project-card group",
-    wide ? "is-wide" : "is-standard",
+    featured ? "is-featured" : "is-standard",
   ]}
 >
   <div class="card-media">
@@ -39,9 +38,9 @@ const num = twoDigits(index + 1);
       transition:name={`cover-${project.id}`}
     >
       <Image
-        src={cover}
+        src={project.data.thumbnail ?? cover}
         alt={`${title} website screenshot`}
-        width={wide ? 1200 : 900}
+        width={featured ? 1200 : 900}
         loading={featured ? "eager" : "lazy"}
         fetchpriority={featured ? "high" : undefined}
         class="w-full aspect-[16/10] object-cover object-top"
@@ -177,7 +176,7 @@ const num = twoDigits(index + 1);
     line-height: 1.6;
     max-width: 52ch;
   }
-  .is-wide .card-desc {
+  .is-featured .card-desc {
     font-size: 1.0625rem;
   }
 
@@ -209,22 +208,22 @@ const num = twoDigits(index + 1);
   }
 
   @media (min-width: 1024px) {
-    .project-card.is-wide {
+    .project-card.is-featured {
       display: grid;
       grid-template-columns: 7fr 5fr;
     }
-    .is-wide .card-media {
+    .is-featured .card-media {
       border-bottom: none;
       border-right: 1px solid var(--line);
     }
-    .is-wide .media-frame {
+    .is-featured .media-frame {
       flex: 1;
     }
-    .is-wide .card-body {
+    .is-featured .card-body {
       padding: 32px;
       justify-content: space-between;
     }
-    .is-wide .card-content {
+    .is-featured .card-content {
       flex: 0;
       margin-block: auto;
       padding-block: 24px;
