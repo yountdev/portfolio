@@ -54,7 +54,9 @@
     text-wrap: balance;
   }
 
-  p {
+  p,
+  li,
+  figcaption {
     text-wrap: pretty;
   }
 
@@ -80,6 +82,12 @@
   ::selection {
     background: var(--accent);
     color: var(--ink);
+  }
+
+  [astro-icon] {
+    display: inline-block;
+    flex: none;
+    vertical-align: -0.125em;
   }
 }
 
@@ -249,12 +257,6 @@ body::after {
   background: var(--accent);
 }
 
-.case-study p:has(> strong:first-child) {
-  border-left: 2px solid var(--line);
-  padding-left: 1.25rem;
-  margin-block: 1.75rem;
-}
-
 .case-study pre {
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -262,7 +264,6 @@ body::after {
 }
 
 .case-study img {
-  border: 1px solid var(--line);
   border-radius: 8px;
 }
 

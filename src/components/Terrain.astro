@@ -1,12 +1,13 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { twoDigits } from "../lib/projects";
+import Icon from "./Icon.astro";
 
 interface Props {
   projects: CollectionEntry<"projects">[];
 }
 const { projects } = Astro.props;
-const mappedProjects = projects.slice(0, 5);
+const mappedProjects = projects.slice(0, 6);
 const initialProject = mappedProjects[0];
 ---
 
@@ -77,7 +78,9 @@ const initialProject = mappedProjects[0];
         <span class="readout-year" data-readout-year>
           {initialProject.data.year}
         </span>
-        <span class="readout-arrow" aria-hidden="true">→</span>
+        <span class="readout-arrow" aria-hidden="true">
+          <Icon name="arrow-right" />
+        </span>
       </a>
     )}
     <span class="sr-only" aria-live="polite" aria-atomic="true" data-readout-summary>

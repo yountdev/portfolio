@@ -1,0 +1,189 @@
+---
+year: 2026
+title: "Off Roast"
+description: "A coffee tracker I designed and built to follow every bag from roast date to empty, and to answer one question: which bag should I open next?"
+rank: 0
+url: "https://offroast.app"
+lighthouseUrls: ["https://offroast.app/demo"]
+tags: ["UI Design", "Astro", "Svelte", "Cloudflare"]
+cover: "../../assets/offroast/landing.png"
+---
+
+import Architecture from "../../components/OffRoastArchitecture.astro";
+import Rest from "../../components/OffRoastRest.astro";
+import Spreadsheet from "../../components/OffRoastSpreadsheet.astro";
+import queue from "../../assets/offroast/mobile.png";
+import history from "../../assets/offroast/history.png";
+import statsShot from "../../assets/offroast/stats.png";
+import restWindowsShot from "../../assets/offroast/rest-windows.png";
+import queueDesktop from "../../assets/offroast/queue.png";
+import boardShot from "../../assets/offroast/board.png";
+import rewindCard from "../../assets/offroast/rewind.png";
+import { loadBuildStats } from "../../lib/offroast-build-stats";
+import { facts, count, plural, list, longDate, monthYear, lotPhrase, fewOpeningDates } from "../../lib/offroast-facts";
+
+export const { upNext, board, mostRestedOpen, history: example, stats, rewind } = facts;
+export const build = await loadBuildStats();
+export const title = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+export const skipped = mostRestedOpen && mostRestedOpen.daysRested >= upNext.daysRested ? mostRestedOpen : null;
+
+I buy more specialty coffee than I can drink at once, so most of it waits in a drawer or the freezer. Off Roast is the personal coffee tracker I designed and built to manage that collection and answer one question: which bag should I open next?
+
+<Stats
+  items={[
+    { value: String(build.tests), label: "Automated tests, run on every push", accent: true },
+    { value: String(build.commits), label: "Commits from first sketch to today" },
+    { value: String(build.migrations), label: "Database migrations as the schema grew" },
+  ]}
+/>
+
+Sign-ups are closed for now, so the best way to try it is the **[full demo](https://offroast.app/demo)**, which needs no account. You can also [read the source on GitHub](https://github.com/yountdev/offroast). The screenshots and numbers below come from my own collection as of {monthYear(facts.capturedOn)}. The demo uses a fictional collection.
+
+## Why not a spreadsheet?
+
+I started with one. It worked at my desk, but updating it on my phone was a pain, and every time I changed a bag's status I lost a piece of its history. I could tell a bag was empty, but I couldn't tell when I'd finished it.
+
+<Spreadsheet />
+
+That gave me three requirements:
+
+1. **Answer one question.** Which bag should I open next?
+2. **Add bags quickly.** Low-friction entry makes it easier to keep the collection up to date.
+3. **Preserve every date.** Opening, freezing or thawing a bag should add to its history, not replace what was already there.
+
+<div class="not-prose my-8 grid grid-cols-2 gap-3 md:gap-6">
+  <figure>
+    <Image src={queue} alt={`Mobile Queue suggesting ${upNext.name}${upNext.roaster ? ` from ${upNext.roaster}` : ""}, ${upNext.state} at ${upNext.daysRested} days rested`} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 320px, 45vw" class="w-full rounded-lg" />
+    <figcaption class="mt-3 text-sm leading-snug text-fg-subtle">The mobile Queue puts the suggested bag and its next action first: {upNext.roaster}'s <em>{upNext.name}</em>.</figcaption>
+  </figure>
+  <figure>
+    <Image src={history} alt={`${example.name} at ${example.daysRested} days rested, with a freeze from ${longDate(example.lastFreeze.start)} to ${longDate(example.lastFreeze.end)}${example.openedOn ? ` and an opening on ${longDate(example.openedOn)}` : ""}`} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 320px, 45vw" class="w-full rounded-lg" />
+    <figcaption class="mt-3 text-sm leading-snug text-fg-subtle">The history for {example.roaster}'s <em>{example.name}</em>, including the dates behind its current state.</figcaption>
+  </figure>
+</div>
+
+The two layouts use the same data: cards keep the mobile Queue easy to scan, while the desktop table leaves room for side-by-side comparison.
+
+The history on the right is what my spreadsheet was missing. {example.roaster}'s <em>{example.name}</em> spent {plural(example.daysFrozen, "day")} in the freezer{example.openedOn === example.lastFreeze.end ? `, and I thawed and opened it on ${longDate(example.openedOn)}` : example.openedOn ? `. I thawed it on ${longDate(example.lastFreeze.end)} and opened it on ${longDate(example.openedOn)}` : `, and I thawed it on ${longDate(example.lastFreeze.end)}`}. My spreadsheet would only say "{example.state}." Off Roast shows how the bag got there, and I can correct any date if I logged an event late.
+
+## How does it pick the next bag?
+
+Freshly roasted coffee (especially light and ultralight coffees) releases a lot of CO<sub>2</sub>. Brew it before it has had enough time to rest and degas, and that gas can disrupt extraction, leaving the cup harsh, sour, or flat.
+
+Give it too much time, though, and the coffee will eventually taste stale. Freezing slows that aging so much that I treat it as paused. My rule of thumb is to freeze a bag if I don't expect to drink it within one to three months of roasting. With 30-plus bags on hand, keeping those dates straight in my head stops being practical.
+
+Off Roast turns that into one number, days off roast: the time since roasting minus the days spent frozen. A bag frozen 21 days after roasting and thawed two weeks later has still rested only 21 days.
+
+<Rest />
+
+The "Up next" card follows one rule: suggest the most rested bag that isn't currently open. In my Queue that's <em>{upNext.name}</em>{upNext.roaster ? ` from ${upNext.roaster}` : ""}, {upNext.state} at {upNext.daysRested} days.{skipped && <span> <em>{skipped.name}</em> from {skipped.roaster} has rested {skipped.daysRested > upNext.daysRested ? "longer" : "just as long"}, but it’s already open, so it’s skipped.</span>}
+
+<figure class="not-prose my-8">
+  <Image src={queueDesktop} alt={`Desktop Queue with ${upNext.name} as Up next, ${upNext.daysRested} days rested, above a table of every bag on hand`} widths={[700, 1400, 2000, 2880]} sizes="(min-width: 1024px) 660px, 100vw" class="w-full rounded-lg" />
+  <figcaption class="mt-3 text-sm leading-snug text-fg-subtle">The desktop Queue pairs the Up next suggestion with a table for comparing rest across the whole collection.</figcaption>
+</figure>
+
+Acting on the pick takes one drag. The Board lays every bag out in columns by state, and picking one up shows what letting go will do. Here I’m holding <em>{upNext.name}</em> over {title(board.to)}, which offers “{board.action}.” A dock at the top takes a bag straight to Empty.
+
+I spent a lot of time tuning the board physics. Pointer velocity controls each card's tilt, so faster drags create more lean and a stronger sense of momentum. The effect gives the card some weight as you move it, rather than making it feel like a label chasing the cursor.
+
+<figure class="not-prose my-8">
+  <Image src={boardShot} alt={`Board mid-drag: ${upNext.name} lifted out of ${title(board.from)} and held over ${title(board.to)}, which shows a “${board.action}” drop slot`} widths={[700, 1400, 2000, 2880]} sizes="(min-width: 1024px) 660px, 100vw" class="w-full rounded-lg" />
+  <figcaption class="mt-3 text-sm leading-snug text-fg-subtle">The Board previews what letting go will do before the bag changes state.</figcaption>
+</figure>
+
+Days rested is a blunt measure, so I added optional Rest windows. They estimate three stages: ready to drink, at peak and starting to fade. Roast level supplies the initial ready and peak ranges, and takes into account its Agtron reading (a numerical measure of roast color) when one is available. A roaster's guidance can set a longer minimum, and an individual bag can override both. Decaf moves those ranges earlier unless the bag's own rest setting already accounts for it.
+
+With windows on, the Queue prioritizes bags that need attention now:
+
+- A sealed bag past its peak moves ahead of bags that are still resting.
+- If two sealed bags are both in their peak phase, the one with less remaining time in peak takes priority.
+- A frozen bag can wait because its clock has stopped.
+
+Say one sealed bag has rested 30 days and is still improving, while another has rested 24 days with one day of peak left. The default rule picks the 30-day bag. Rest windows pick the 24-day bag because its peak is almost over.
+
+<figure class="not-prose my-8">
+  <Image src={restWindowsShot} alt="Bag detail header with the coffee name, state, roaster and origin above a rest card inside its ready or peak window, with the timeline set by the roaster's rest guidance" widths={[400, 700, 1000]} sizes="(min-width: 1024px) 660px, 100vw" class="w-full rounded-lg" />
+  <figcaption class="mt-3 text-sm leading-snug text-fg-subtle">The bag detail view shows where the coffee sits in its Ready or Peak window and the guidance behind its timeline.</figcaption>
+</figure>
+
+These ranges are rough guidance, not a prediction of flavor, so Rest windows are off by default. The most reliable way to check a coffee is still to drink it.
+
+## What do the stats show?
+
+Off Roast also turns the collection's records into a check on my buying habits. The charts group every bag by origin, process, variety and flavor, so I can see which kinds of coffee I actually return to and which tasting notes dominate.
+
+<figure class="not-prose my-8">
+  <Image src={statsShot} alt={`Stats for ${stats.totalBags} bags: origins led by ${stats.origin.name}, processes led by ${stats.process.name}, varieties led by ${stats.variety.name} and flavor families led by ${stats.family.name}`} widths={[700, 1400, 2000, 2880]} sizes="(min-width: 1024px) 660px, 100vw" class="w-full rounded-lg" />
+  <figcaption class="mt-3 text-sm leading-snug text-fg-subtle">The Coffees and Flavors charts make my most common origins, processes and tasting notes easy to compare.</figcaption>
+</figure>
+
+<p>{fewOpeningDates
+  ? `I only started recording opening dates in Off Roast. Most of my ${stats.totalBags} bags came over from the spreadsheet, so ${plural(stats.openedCount, "bag")} ${stats.openedCount === 1 ? "has" : "have"} one on record.${stats.openedCount === 1 ? ` It rested ${stats.medianRestAtOpen} days before I opened it.` : stats.openedCount === 2 ? ` On average they rested ${stats.medianRestAtOpen} days before I opened them.` : stats.openedCount > 2 ? ` Their median rest before opening is ${stats.medianRestAtOpen} days.` : ""}`
+  : `My collection has ${stats.totalBags} bags. Among those with opening dates, the median rest before opening is ${stats.medianRestAtOpen} days${stats.medianDaysToFinish !== null ? `, and the median time to finish a bag is ${stats.medianDaysToFinish} days` : ""}.`}</p>
+
+{fewOpeningDates ? "The other charts need no opening dates. " : ""}{stats.process.name} coffees make up {stats.process.bags} of my {stats.totalBags} bags, and {stats.origin.name} leads the origins with {stats.origin.bags}. {stats.variety.name} is the variety I buy most. {stats.family.name.toLowerCase()} notes appear on {stats.family.bags} bags, more than any other flavor family. {count(stats.topRoasters.length).replace(/^./, (c) => c.toUpperCase())} roasters, {list(stats.topRoasters)}, account for {stats.topRoastersBags} of them.
+
+## A year of tasting notes
+
+Rewind uses those same tasting notes for a year in review. It turns the patterns in my collection into a tasting card: an imaginary bag made from my most common roaster, origin, process, variety and four top notes.
+
+The imaginary bag for {rewind.year} is {lotPhrase(rewind)}{rewind.roaster ? `, roasted by ${rewind.roaster}` : ""}, with notes of {list(rewind.notes.map((n) => n.toLowerCase()))}. {rewind.family ? `${rewind.family} notes led my year, so the card calls me ${rewind.persona}.` : `The card calls me ${rewind.persona}.`} It's drawn in the browser with Canvas, so I can save it as a PNG or share it straight from my phone.
+
+<figure class="not-prose my-8">
+  <Image src={rewindCard} alt={`My ${rewind.year} Tasting Card: ${rewind.persona}, an imaginary ${rewind.roaster ? `${rewind.roaster} ` : ""}${rewind.headline} with ${list(rewind.notes.map((n) => n.toLowerCase()))} notes${rewind.bags ? `, from ${rewind.bags} bags` : ""}`} widths={[700, 1400, 2000, 2880]} sizes="(min-width: 1024px) 660px, 100vw" class="w-full rounded-lg" />
+  <figcaption class="mt-3 text-sm leading-snug text-fg-subtle">My {rewind.year} Tasting Card, exported from Rewind.</figcaption>
+</figure>
+
+The tricky part was deciding what to count for the flavor spectrum. A bag labeled strawberry and raspberry should count once for red fruit, not twice. I keep a set of bag IDs for each flavor family, so a detailed label carries the same weight as a short one. Each berry still counts on its own when I rank individual notes.
+
+## How is it built?
+
+The private app holds my collection on Cloudflare. The public demo runs the same product in your browser, against a local collection you can reset.
+
+<Architecture />
+
+### Shared actions, two runtimes
+
+Each data action has a shared Zod schema and handler. Production wraps those handlers in Astro actions on one Cloudflare Worker; the demo calls them in the browser. A small context supplies D1 and R2 in production, or a D1-compatible adapter over local SQLite in the demo. Product-photo scraping is deliberately unavailable in the demo, which adds an adapter rather than a second implementation of the product.
+
+The Worker also serves the native API and runs scheduled backups and rest reminders. Sign-in uses a passkey, with a one-time email link or code as a fallback. The app has a single user for now, and registration is closed, so there is no account system yet.
+
+### Persistent demo state
+
+Successful writes export a SQLite snapshot to IndexedDB, so edits survive reloads without leaving the device. Batches use savepoints, failed writes restore the last good snapshot and revision checks stop stale tabs from overwriting newer edits.
+
+The 688 KB WebAssembly file compresses to 337 KB with gzip and loads only on the demo route. A saved Queue snapshot renders during startup, while other screens load on demand.
+
+### History with constraints
+
+Bags hold their current state, while a separate freezes table records each interval and the state to restore after thawing. The database enforces the lifecycle rules:
+
+- A unique index allows only one active freeze per bag.
+- Openings cannot predate the roast, and emptying cannot predate the opening.
+- Conflicting freeze and thaw operations fail instead of silently changing state.
+
+### Tested recovery
+
+Nightly jobs export the full collection to R2 as JSON. Restores go into a new D1 database, and the Worker switches only after I have checked it. On December 10, 2026, I restored a live backup into a scratch database: 76 bags, 410 tag links and 25 freezes, with a fresh export that matched the backup. Passkeys and sessions are excluded, so recovery uses email sign-in and a fresh passkey.
+
+The {build.tests} automated tests cover rest and lifecycle rules, batch rollback, stale-tab writes, the fallback when Web Workers are blocked and the backup round trip.
+
+## How fast is it?
+
+The mobile Lighthouse audits cover the [public landing page](https://offroast.app/) and the [interactive demo](https://offroast.app/demo). They run with each portfolio deployment and once a month, so the reports below carry the latest scores and test dates instead of a snapshot that would quickly go out of date.
+
+<Lighthouse
+  pages={[
+    { url: frontmatter.url, label: "Landing page" },
+    { url: frontmatter.lighthouseUrls[0], label: "Demo page" },
+  ]}
+/>
+
+## What's next?
+
+The next step is opening Off Roast to other people. Today the whole stack assumes one owner: no table of users, no owner on any bag, and a passkey and login email tied to my address. Going public means adding real accounts, scoping every query to its user so nobody can see or change anyone else's coffee, and keeping the free-tier limits and backups working with more than one collection.
+
+After that comes an iOS app. The Worker already serves a token-authenticated JSON API for it, the domain can share its passkeys with a native app, and push reminders for bags in or past their peak window are built and waiting for the app to exist.
+
+**[Read the source on GitHub](https://github.com/yountdev/offroast)**, or [visit the landing page](https://offroast.app/).

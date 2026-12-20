@@ -25,3 +25,30 @@ export const pageKey = (url) => {
   const u = new URL(url);
   return `${u.host}${u.pathname}`;
 };
+
+// Core Web Vitals thresholds from web.dev: good up to `good`, poor above `poor`
+export const METRICS = {
+  lcp: {
+    label: "LCP",
+    name: "Largest Contentful Paint",
+    good: 2500,
+    poor: 4000,
+  },
+  cls: { label: "CLS", name: "Cumulative Layout Shift", good: 0.1, poor: 0.25 },
+  tbt: { label: "TBT", name: "Total Blocking Time", good: 200, poor: 600 },
+};
+
+/** @type {(id: keyof typeof METRICS, value: number) => BandName} */
+export const metricBand = (id, value) =>
+  value <= METRICS[id].good
+    ? "pass"
+    : value > METRICS[id].poor
+      ? "fail"
+      : "average";
+
+/** @type {(id: keyof typeof METRICS, value: number) => string} */
+export const formatMetric = (id, value) => {
+  if (id === "lcp") return `${(value / 1000).toFixed(1)} s`;
+  if (id === "cls") return value === 0 ? "0" : value.toFixed(2);
+  return `${Math.round(value)} ms`;
+};

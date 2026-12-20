@@ -193,7 +193,14 @@ const { title, description } = Astro.props;
         const origin = trail[String(currentIndex)];
         if (!origin) return;
 
-        backLink.textContent = `\u2190 ${origin.label}`;
+        const backLabel = backLink.querySelector<HTMLElement>(
+          "[data-back-label]",
+        );
+        if (backLabel) {
+          backLabel.textContent = origin.label;
+        } else {
+          backLink.textContent = origin.label;
+        }
         backLink.setAttribute("href", origin.href);
 
         const loadedHash = location.hash;

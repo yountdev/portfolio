@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Terrain from "../components/Terrain.astro";
 import Main from "../layouts/Main.astro";
@@ -55,7 +56,15 @@ const toolGroups = [
   {
     index: "05",
     title: "Web & workflow",
-    items: ["TypeScript", "GitHub Actions", "Astro", "SQLite", "Tailwind CSS"],
+    items: [
+      "TypeScript",
+      "GitHub Actions",
+      "Astro",
+      "Svelte",
+      "Cloudflare Workers",
+      "SQLite",
+      "Tailwind CSS",
+    ],
   },
 ];
 ---
@@ -71,15 +80,15 @@ const toolGroups = [
         IT support &amp; web development
       </p>
       <p class="summary reveal" style="--d: 130ms">
-        Full-time IT technician building fast, low-maintenance websites for
-        local businesses.
+        Full-time IT technician building websites for local businesses and
+        apps I use every day.
       </p>
       <div
         class="flex flex-wrap items-center gap-7 mt-8 reveal"
         style="--d: 190ms"
       >
         <a class="action" href="#work">
-          Explore work <span aria-hidden="true">↓</span>
+          Explore work <Icon name="arrow-down" />
         </a>
         <a
           class="link min-h-[44px]"
@@ -87,7 +96,7 @@ const toolGroups = [
           target="_blank"
           rel="noopener noreferrer"
         >
-          GitHub <span aria-hidden="true">↗</span>
+          GitHub <Icon name="arrow-up-right" />
         </a>
       </div>
     </div>
@@ -102,9 +111,14 @@ const toolGroups = [
         {Math.max(...projects.map((p) => p.data.year))}
       </span>
     </div>
-    <ol class="grid md:grid-cols-2 gap-3 sm:gap-6">
+    <ol class="grid gap-3 sm:gap-6 md:grid-cols-2 xl:grid-cols-6">
       {projects.map((project, index) => (
-        <li class:list={[index === 0 && "md:col-span-2"]}>
+        <li
+          class:list={[
+            index === 0 && "md:col-span-full",
+            index > 0 && (index < 3 ? "xl:col-span-3" : "xl:col-span-2"),
+          ]}
+        >
           <ProjectCard {project} {index} featured={index === 0} />
         </li>
       ))}
@@ -124,10 +138,11 @@ const toolGroups = [
         </p>
         <div class="about-paragraphs">
           <p>
-            On the web side, I stick to static sites that load fast, cost
-            nothing to host, and don't need constant maintenance. On the IT
-            side, I focus on practical security and reliability: keeping systems
-            updated, encrypted, and accessible when people need them.
+            I build static sites for local businesses and web apps like
+            <a class="link" href="/projects/offroast">Off Roast</a>, my coffee
+            tracker. On the IT side, I focus on practical security and
+            reliability: keeping systems updated, encrypted, and accessible
+            when people need them.
           </p>
           <p>
             Most of what I know comes from running my own gear. I build small
@@ -282,12 +297,18 @@ const toolGroups = [
               <span class="flow-title">Deploy / 1st</span>
               <span class="flow-sub">of each month</span>
             </div>
-            <span class="flow-arrow"></span>
+            <span class="flow-arrow" aria-hidden="true">
+              <span class="flow-arrow-v"><Icon name="arrow-down" /></span>
+              <span class="flow-arrow-h"><Icon name="arrow-right" /></span>
+            </span>
             <div class="flow-node">
               <span class="flow-title">Mobile Lighthouse</span>
               <span class="flow-sub">median of 3 on outlier</span>
             </div>
-            <span class="flow-arrow is-accent"></span>
+            <span class="flow-arrow is-accent" aria-hidden="true">
+              <span class="flow-arrow-v"><Icon name="arrow-down" /></span>
+              <span class="flow-arrow-h"><Icon name="arrow-right" /></span>
+            </span>
             <div class="flow-node is-output">
               <span class="flow-title">history.json</span>
               <span class="flow-sub">live case study gauges</span>
@@ -312,7 +333,7 @@ const toolGroups = [
         </p>
         <div class="note-footer">
           <a class="link min-h-[44px]" href="/performance">
-            See live scores <span aria-hidden="true">→</span>
+            See live scores <Icon name="arrow-right" />
           </a>
         </div>
       </article>
@@ -327,12 +348,18 @@ const toolGroups = [
               <span class="flow-title">2× daily / deploy</span>
               <span class="flow-sub">cron + post-deploy</span>
             </div>
-            <span class="flow-arrow"></span>
+            <span class="flow-arrow" aria-hidden="true">
+              <span class="flow-arrow-v"><Icon name="arrow-down" /></span>
+              <span class="flow-arrow-h"><Icon name="arrow-right" /></span>
+            </span>
             <div class="flow-node">
               <span class="flow-title">HTTPS + TLS probe</span>
               <span class="flow-sub">retry on error, cert check</span>
             </div>
-            <span class="flow-arrow is-accent"></span>
+            <span class="flow-arrow is-accent" aria-hidden="true">
+              <span class="flow-arrow-v"><Icon name="arrow-down" /></span>
+              <span class="flow-arrow-h"><Icon name="arrow-right" /></span>
+            </span>
             <div class="flow-node is-output">
               <span class="flow-title">history.json</span>
               <span class="flow-sub">uptime &amp; cert expiry</span>
@@ -351,14 +378,14 @@ const toolGroups = [
         </div>
         <h3>Monitoring uptime &amp; TLS</h3>
         <p>
-          A GitHub Action checks this site and every shipped client project
+          A GitHub Action checks this site and every published project
           twice a day for uptime, response time, and TLS certificate expiry,
           retrying once on errors. Results go into a shared history file that
           keeps the status page current on its own.
         </p>
         <div class="note-footer">
           <a class="link min-h-[44px]" href="/status">
-            See live status <span aria-hidden="true">→</span>
+            See live status <Icon name="arrow-right" />
           </a>
         </div>
       </article>
@@ -762,8 +789,12 @@ const toolGroups = [
     font-size: 12px;
     line-height: 1;
   }
-  .flow-arrow::before {
-    content: "↓";
+  .flow-arrow-v,
+  .flow-arrow-h {
+    display: inline-flex;
+  }
+  .flow-arrow-h {
+    display: none;
   }
   .flow-arrow.is-accent {
     color: var(--accent);
@@ -820,8 +851,11 @@ const toolGroups = [
       gap: 8px;
       align-items: stretch;
     }
-    .flow-arrow::before {
-      content: "→";
+    .flow-arrow-v {
+      display: none;
+    }
+    .flow-arrow-h {
+      display: inline-flex;
     }
   }
   .note-card h3 {

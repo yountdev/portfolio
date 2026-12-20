@@ -1,4 +1,6 @@
 ---
+import Icon from "./Icon.astro";
+
 const host = Astro.site?.hostname ?? "yount.dev";
 const local = "hello";
 
@@ -44,7 +46,9 @@ const year = new Date().getFullYear();
             aria-label="Send email to hello at yount dot dev"
           >
             <span class="email-display"></span>
-            <span class="email-arrow" aria-hidden="true">&#8599;</span>
+            <span class="email-arrow" aria-hidden="true">
+              <Icon name="arrow-up-right" />
+            </span>
           </button>
           <noscript>
             <style is:inline>
@@ -83,7 +87,9 @@ const year = new Date().getFullYear();
           <span class="github-label">GitHub</span>
           <span class="github-detail">github.com/yountdev</span>
         </span>
-        <span class="github-arrow" aria-hidden="true">&#8599;</span>
+        <span class="github-arrow" aria-hidden="true">
+          <Icon name="arrow-up-right" />
+        </span>
       </a>
     </div>
   </div>
@@ -95,7 +101,7 @@ const year = new Date().getFullYear();
       data-back-to-top
       class="py-3 -my-3 inline-flex items-center gap-1.5 min-h-[44px]"
     >
-      Back to top <span aria-hidden="true">&uarr;</span>
+      Back to top <span aria-hidden="true"><Icon name="arrow-up" /></span>
     </a>
   </div>
 </footer>

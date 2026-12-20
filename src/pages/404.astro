@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import Main from "../layouts/Main.astro";
 ---
 
@@ -15,10 +16,10 @@ import Main from "../layouts/Main.astro";
 
     <div class="flex flex-wrap items-center gap-7 mt-10">
       <a href="/" class="action">
-        <span aria-hidden="true">&larr;</span> Back to home
+        <Icon name="arrow-left" /> Back to home
       </a>
       <a href="/#work" class="link min-h-[44px]">
-        Explore work <span aria-hidden="true">&rarr;</span>
+        Explore work <Icon name="arrow-right" />
       </a>
     </div>
   </section>

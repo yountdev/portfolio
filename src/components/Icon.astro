@@ -1,0 +1,25 @@
+---
+import { Icon as IconifyIcon } from "astro-iconify";
+
+interface Props {
+  name: string;
+  class?: string;
+  size?: number | string;
+  "aria-hidden"?: "true" | "false" | boolean;
+}
+
+const {
+  name,
+  class: className,
+  size = "1em",
+  "aria-hidden": ariaHidden = "true",
+} = Astro.props;
+---
+
+<IconifyIcon
+  name={`lucide:${name}`}
+  optimize={false}
+  size={size}
+  class={className}
+  aria-hidden={ariaHidden}
+/>

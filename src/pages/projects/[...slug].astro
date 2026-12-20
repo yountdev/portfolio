@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { getCollection, render } from "astro:content";
 import CaseStudyHeading from "../../components/CaseStudyHeading.astro";
+import Icon from "../../components/Icon.astro";
 import Lighthouse from "../../components/Lighthouse.astro";
 import Stats from "../../components/Stats.astro";
 import Main from "../../layouts/Main.astro";
@@ -44,12 +45,25 @@ const [{ Content, headings }, history] = await Promise.all([
   loadLighthouseHistory(),
 ]);
 
+const studyCovers = import.meta.glob<{ default: ImageMetadata }>(
+  "../../assets/*/case-study.png",
+  { eager: true },
+);
+const cover =
+  studyCovers[`../../assets/${entry.id}/case-study.png`]?.default ??
+  entry.data.cover;
 const { tags } = entry.data;
 const siteHost = new URL(entry.data.url).host;
 const lastDot = siteHost.lastIndexOf(".");
 const hostLead = lastDot > 0 ? siteHost.slice(0, lastDot) : "";
 const hostTail = lastDot > 0 ? siteHost.slice(lastDot) : siteHost;
-const toc = headings.filter((h) => h.depth === 2);
+const toc: Array<(typeof headings)[number] & { children: typeof headings }> =
+  [];
+for (const heading of headings) {
+  if (heading.depth === 2) toc.push({ ...heading, children: [] });
+  else if (heading.depth === 3 && toc.length > 0)
+    toc.at(-1)?.children.push(heading);
+}
 
 const key = pageKey(entry.data.url);
 const latestRun = history.findLast((r) => r.scores?.[key]);
@@ -62,9 +76,10 @@ const perfScore = latestRun?.scores[key]?.performance;
       <a
         href="/#work"
         data-back-link
-        class="meta hover:text-accent inline-flex items-center min-h-[44px] -my-2.5"
+        class="meta hover:text-accent inline-flex items-center gap-1.5 min-h-[44px] -my-2.5"
       >
-        &larr; All work
+        <Icon name="arrow-left" />
+        <span data-back-label>All work</span>
       </a>
       {
         index && (
@@ -95,7 +110,7 @@ const perfScore = latestRun?.scores[key]?.performance;
           rel="noopener noreferrer"
           class="action min-h-[44px]"
         >
-          Visit live site <span aria-hidden="true">&#8599;</span>
+          Visit live site <Icon name="arrow-up-right" />
         </a>
       </div>
     </div>
@@ -119,7 +134,7 @@ const perfScore = latestRun?.scores[key]?.performance;
             class="hover:text-accent"
           >
             <span>
-              {hostLead}<span class="whitespace-nowrap">{hostTail}&nbsp;<span aria-hidden="true">&#8599;</span></span>
+              {hostLead}<span class="whitespace-nowrap">{hostTail}&nbsp;<Icon name="arrow-up-right" /></span>
             </span>
           </a>
         </dd>
@@ -134,8 +149,11 @@ const perfScore = latestRun?.scores[key]?.performance;
                 <span class="text-fg-subtle">/ 100</span>
               </a>
             ) : (
-              <a href="/performance" class="hover:text-accent whitespace-nowrap">
-                See audits&nbsp;<span aria-hidden="true">&rarr;</span>
+              <a
+                href="/performance"
+                class="hover:text-accent inline-flex items-center gap-1 whitespace-nowrap"
+              >
+                See audits <Icon name="arrow-right" />
               </a>
             )
           }
@@ -149,12 +167,13 @@ const perfScore = latestRun?.scores[key]?.performance;
       transition:name={`cover-${entry.id}`}
     >
       <Image
-        src={entry.data.cover}
-        width="1600"
+        src={cover}
+        widths={[800, 1400, 2000, 2880]}
+        sizes="(min-width: 1480px) 1480px, 100vw"
         loading="eager"
         fetchpriority="high"
         alt={`Screenshot of ${entry.data.title}`}
-        class="w-full rounded-lg bg-surface ring-1 ring-line"
+        class="w-full rounded-lg bg-surface"
       />
     </div>
 
@@ -166,10 +185,21 @@ const perfScore = latestRun?.scores[key]?.performance;
             <ol class="toc-list" data-toc>
               {toc.map((h, i) => (
                 <li>
-                  <a href={`#${h.slug}`} data-toc-link={h.slug}>
+                  <a href={`#${h.slug}`} data-toc-link={h.slug} title={h.text}>
                     <span class="toc-num">{twoDigits(i + 1)}</span>
                     <span>{h.text}</span>
                   </a>
+                  {h.children.length > 0 && (
+                    <ol class="toc-children" data-toc-children={h.slug} aria-label={`${h.text} subsections`} hidden>
+                      {h.children.map((child) => (
+                        <li>
+                          <a href={`#${child.slug}`} data-toc-link={child.slug} data-toc-parent={h.slug} title={child.text}>
+                            <span>{child.text}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
                 </li>
               ))}
             </ol>
@@ -180,10 +210,10 @@ const perfScore = latestRun?.scores[key]?.performance;
                 rel="noopener noreferrer"
                 class="rail-live-link meta hover:text-accent"
               >
-                Visit live site <span aria-hidden="true">&#8599;</span>
+                Visit live site <Icon name="arrow-up-right" />
               </a>
               <a href="/performance" class="meta hover:text-accent">
-                All Lighthouse scores <span aria-hidden="true">&rarr;</span>
+                All Lighthouse scores <Icon name="arrow-right" />
               </a>
             </div>
           </aside>
@@ -192,7 +222,7 @@ const perfScore = latestRun?.scores[key]?.performance;
 
       <div
         class:list={[
-          "case-study min-w-0 w-full font-sans text-base md:text-[1.125rem] prose prose-lg prose-invert [--tw-prose-invert-body:var(--fg-muted)] [--tw-prose-invert-bold:var(--fg)] [--tw-prose-invert-hr:var(--line)] [--tw-prose-invert-quote-borders:var(--line-strong)] [--tw-prose-invert-quotes:var(--fg-muted)] [--tw-prose-invert-captions:var(--fg-subtle)] prose-p:leading-[1.75] prose-li:leading-[1.75] prose-p:my-5 prose-blockquote:font-normal prose-quoteless prose-headings:font-header prose-headings:font-medium prose-headings:text-fg prose-strong:text-fg prose-strong:font-semibold prose-a:text-accent prose-a:underline-offset-4 prose-a:decoration-1 prose-a:hover:text-fg prose-code:text-fg prose-code:before:content-none prose-code:after:content-none",
+          "case-study min-w-0 w-full font-sans text-base md:text-[1.125rem] prose prose-lg prose-invert [--tw-prose-invert-body:var(--fg-muted)] [--tw-prose-invert-bold:var(--fg)] [--tw-prose-invert-hr:var(--line)] [--tw-prose-invert-quote-borders:var(--line-strong)] [--tw-prose-invert-quotes:var(--fg-muted)] [--tw-prose-invert-captions:var(--fg-subtle)] prose-p:leading-[1.75] prose-li:leading-[1.75] prose-li:my-1 prose-p:my-5 prose-blockquote:font-normal prose-quoteless prose-headings:font-header prose-headings:font-medium prose-headings:text-fg prose-strong:text-fg prose-strong:font-semibold prose-a:text-accent prose-a:underline-offset-4 prose-a:decoration-1 prose-a:hover:text-fg prose-code:text-fg prose-code:before:content-none prose-code:after:content-none",
           toc.length > 0 ? "study-body" : "max-w-[65ch] mx-auto",
         ]}
       >
@@ -216,9 +246,9 @@ const perfScore = latestRun?.scores[key]?.performance;
             <span class="meta">{next ? "Next project" : "More projects"}</span>
             <a
               href="/#work"
-              class="meta hover:text-accent inline-flex items-center min-h-[44px] -my-2.5"
+              class="meta hover:text-accent inline-flex items-center gap-1.5 min-h-[44px] -my-2.5"
             >
-              &larr; All work
+              <Icon name="arrow-left" /> All work
             </a>
           </div>
           {next && (
@@ -231,7 +261,8 @@ const perfScore = latestRun?.scores[key]?.performance;
                 <Image
                   src={next.entry.data.cover}
                   alt={`${next.entry.data.title} website screenshot`}
-                  width={640}
+                  widths={[400, 700, 1000]}
+                  sizes="(min-width: 1024px) 360px, 100vw"
                   loading="lazy"
                   class="w-full aspect-[16/10] object-cover object-top"
                 />
@@ -249,7 +280,7 @@ const perfScore = latestRun?.scores[key]?.performance;
                     aria-hidden="true"
                     class="inline-block text-[.7em] text-fg-subtle motion-safe:transition-transform duration-200 motion-safe:group-hover:translate-x-1 group-hover:text-accent"
                   >
-                    &rarr;
+                    <Icon name="arrow-right" />
                   </span>
                 </h3>
                 <p>{next.entry.data.description}</p>
@@ -260,9 +291,9 @@ const perfScore = latestRun?.scores[key]?.performance;
             <div class="mt-6 flex items-center">
               <a
                 href={`/projects/${prev.entry.id}`}
-                class="meta hover:text-accent inline-flex items-center min-h-[44px]"
+                class="meta hover:text-accent inline-flex items-center gap-1.5 min-h-[44px]"
               >
-                &larr; Previous: {prev.entry.data.title}
+                <Icon name="arrow-left" /> Previous: {prev.entry.data.title}
               </a>
             </div>
           )}
@@ -270,10 +301,79 @@ const perfScore = latestRun?.scores[key]?.performance;
       )
     }
   </article>
+
+  <dialog class="lightbox" data-lightbox aria-label="Expanded image">
+    <img data-lightbox-img alt="" />
+    <button
+      type="button"
+      class="lightbox-close"
+      aria-label="Close image"
+      data-lightbox-close
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path
+          d="M6 6l12 12M18 6L6 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"></path>
+      </svg>
+    </button>
+  </dialog>
 </Main>
 
 <script>
+  const ZOOMABLE = ".case-study img, [data-cover-transition] > img";
   let cleanupStudy: (() => void) | undefined;
+
+  function openLightbox(source: HTMLImageElement, byKeyboard = false) {
+    const dialog = document.querySelector<HTMLDialogElement>("[data-lightbox]");
+    const img = dialog?.querySelector<HTMLImageElement>("[data-lightbox-img]");
+    if (!dialog || !img) return;
+    img.removeAttribute("srcset");
+    img.src = source.currentSrc || source.src;
+    if (source.srcset) {
+      img.sizes = "100vw";
+      img.srcset = source.srcset;
+    }
+    img.alt = source.alt;
+    img.width = source.naturalWidth || source.width;
+    img.height = source.naturalHeight || source.height;
+    dialog.showModal();
+    // The dialog hands focus back to the image on close. Keep it only for keyboard opens.
+    dialog.addEventListener(
+      "close",
+      () => {
+        if (!byKeyboard) source.blur();
+      },
+      { once: true },
+    );
+  }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element | null;
+    const source = target?.closest<HTMLImageElement>("img[data-zoomable]");
+    if (source) {
+      openLightbox(source);
+      return;
+    }
+    const dialog = target?.closest<HTMLDialogElement>("[data-lightbox]");
+    if (dialog) dialog.close();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const source = (event.target as Element | null)?.closest<HTMLImageElement>(
+      "img[data-zoomable]",
+    );
+    if (!source) return;
+    event.preventDefault();
+    openLightbox(source, true);
+  });
+
+  document.addEventListener("astro:before-swap", () => {
+    document.querySelector<HTMLDialogElement>("[data-lightbox]")?.close();
+  });
 
   function initStudy() {
     cleanupStudy?.();
@@ -287,12 +387,29 @@ const perfScore = latestRun?.scores[key]?.performance;
       }
     }
 
+    for (const img of document.querySelectorAll<HTMLImageElement>(
+      ZOOMABLE,
+    )) {
+      if (img.closest("a, button")) continue;
+      img.dataset.zoomable = "";
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute(
+        "aria-label",
+        `Expand image${img.alt ? `: ${img.alt}` : ""}`,
+      );
+    }
+
     const links = Array.from(
       document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"),
     );
     if (links.length === 0) return;
 
     const map = new Map<string, HTMLAnchorElement>();
+    const childLists = new Map<string, HTMLOListElement>();
+    for (const list of document.querySelectorAll<HTMLOListElement>("[data-toc-children]")) {
+      if (list.dataset.tocChildren) childLists.set(list.dataset.tocChildren, list);
+    }
     const targets: HTMLElement[] = [];
     for (const link of links) {
       const slug = link.dataset.tocLink;
@@ -308,10 +425,12 @@ const perfScore = latestRun?.scores[key]?.performance;
     const setActive = (slug: string) => {
       if (slug === currentSlug) return;
       currentSlug = slug;
+      const parentSlug = map.get(slug)?.dataset.tocParent ?? slug;
       for (const [id, link] of map) {
-        if (id === slug) link.setAttribute("data-active", "true");
+        if (id === slug || id === parentSlug) link.setAttribute("data-active", "true");
         else link.removeAttribute("data-active");
       }
+      for (const [id, list] of childLists) list.hidden = id !== parentSlug;
     };
 
     const update = () => {
@@ -365,6 +484,98 @@ const perfScore = latestRun?.scores[key]?.performance;
 </script>
 
 <style>
+  :global(img[data-zoomable]) {
+    cursor: zoom-in;
+  }
+  :global(img[data-zoomable]:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  :global(html:has(.lightbox[open])) {
+    overflow: hidden;
+  }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 56px 8px 16px;
+    border: 0;
+    background: transparent;
+    cursor: zoom-out;
+  }
+  @media (min-width: 768px) {
+    .lightbox {
+      padding: 56px 24px 24px;
+    }
+  }
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+  .lightbox::backdrop {
+    background: rgb(0 0 0 / 0.94);
+  }
+  .lightbox img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 80px);
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .lightbox-close {
+    position: fixed;
+    top: 6px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.1);
+    color: var(--fg);
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+  .lightbox-close:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
+  .lightbox-close:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  @media (min-width: 768px) {
+    .lightbox-close {
+      top: 12px;
+      right: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lightbox[open],
+    .lightbox[open]::backdrop {
+      animation: lightbox-in 180ms ease-out;
+    }
+    .lightbox[open] img {
+      animation: lightbox-zoom 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+  @keyframes lightbox-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes lightbox-zoom {
+    from {
+      transform: scale(0.96);
+    }
+  }
+
   .spec-strip {
     --pass: #0cce6b;
     --average: #ffa400;
@@ -485,10 +696,14 @@ const perfScore = latestRun?.scores[key]?.performance;
     flex-direction: column;
     border-left: 1px solid var(--line);
   }
+  .toc-list li {
+    min-width: 0;
+  }
   .toc-list a {
     display: flex;
     align-items: baseline;
     gap: 10px;
+    min-width: 0;
     padding: 8px 0 8px 16px;
     margin-left: -1px;
     border-left: 2px solid transparent;
@@ -498,6 +713,12 @@ const perfScore = latestRun?.scores[key]?.performance;
     transition:
       color 150ms ease,
       border-color 150ms ease;
+  }
+  .toc-list a > span:last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   @media (hover: hover) {
     .toc-list a:hover {
@@ -522,6 +743,29 @@ const perfScore = latestRun?.scores[key]?.performance;
     color: var(--fg-subtle);
   }
   .toc-list a[data-active="true"] .toc-num {
+    color: var(--accent);
+  }
+  .toc-children {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 4px 0 12px 27px;
+    padding-left: 12px;
+    border-left: 1px solid var(--line);
+  }
+  .toc-children[hidden] {
+    display: none;
+  }
+  .toc-list .toc-children a {
+    min-height: 0;
+    margin-left: 0;
+    padding: 5px 0 5px 10px;
+    border-left: 0;
+    color: var(--fg-subtle);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .toc-list .toc-children a[data-active="true"] {
     color: var(--accent);
   }
   .rail-actions {
@@ -599,6 +843,9 @@ const perfScore = latestRun?.scores[key]?.performance;
     .toc-list a {
       min-height: 44px;
       padding: 11px 0 11px 16px;
+    }
+    .toc-list .toc-children a {
+      padding: 9px 0 9px 10px;
     }
     .rail-actions a {
       min-height: 44px;

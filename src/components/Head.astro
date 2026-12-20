@@ -10,7 +10,7 @@ const SITE_NAME = "Matt Yount";
 
 const {
   title: pageTitle,
-  description = "Full-time IT technician building fast, low-maintenance websites for local businesses.",
+  description = "Full-time IT technician building websites for local businesses and apps I use every day.",
 } = Astro.props;
 const title = pageTitle ? `${pageTitle} | ${SITE_NAME}` : SITE_NAME;
 const canonical = new URL(Astro.url.pathname, Astro.site);

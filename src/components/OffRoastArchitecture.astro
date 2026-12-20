@@ -1,0 +1,290 @@
+<figure class="architecture not-prose my-10" aria-label="Off Roast architecture: one shared action layer used by my Cloudflare app and by the browser-only demo">
+  <div class="shared">
+    <span>Shared action layer</span>
+    <strong>Validation, actions and coffee-rest logic</strong>
+  </div>
+
+  <div class="fork" aria-hidden="true"><span></span><span></span></div>
+
+  <div class="lanes">
+    <section class="lane" aria-labelledby="offroast-private-title">
+      <h3 id="offroast-private-title"><span>My app (sign-ups closed)</span></h3>
+      <div class="node runtime">
+        <strong>Browser + Cloudflare Worker</strong>
+        <span>Svelte UI, Astro pages and server actions</span>
+        <span>Also the native API, backups and sign-in</span>
+      </div>
+      <div class="connector"><span>Database and object storage</span></div>
+      <div class="stores">
+        <div class="node">
+          <strong>D1</strong>
+          <span>Collection and history</span>
+        </div>
+        <div class="node">
+          <strong>R2</strong>
+          <span>Photos and nightly JSON backups</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="mobile-shared" aria-hidden="true"><span>Same shared action layer</span></div>
+
+    <section class="lane" aria-labelledby="offroast-demo-title">
+      <h3 id="offroast-demo-title"><span>Public demo</span></h3>
+      <div class="node runtime">
+        <strong>Browser runtime</strong>
+        <span>Same Svelte UI and handlers, no account</span>
+        <span>No sign-in, scraping or scheduled jobs</span>
+      </div>
+      <div class="connector"><span>Local database and snapshots</span></div>
+      <div class="stores">
+        <div class="node">
+          <strong>Local SQLite</strong>
+          <span>SQL.js, WASM</span>
+        </div>
+        <div class="node">
+          <strong>IndexedDB</strong>
+          <span>Snapshots and revision checks</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</figure>
+
+<style>
+  .architecture {
+    color: var(--fg);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .shared {
+    max-width: 26rem;
+    margin: 0 auto;
+    padding: 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
+    text-align: center;
+  }
+
+  .shared span {
+    display: block;
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .shared strong {
+    display: block;
+    margin-top: 0.25rem;
+    font: 500 1.25rem/1.35 "Funnel Display", system-ui, sans-serif;
+  }
+
+  .fork {
+    position: relative;
+    height: 1.5rem;
+  }
+
+  .fork::before,
+  .fork::after,
+  .fork span {
+    position: absolute;
+    content: "";
+  }
+
+  .fork::before,
+  .fork span {
+    width: 0;
+    border-left: 1px dashed var(--line-strong);
+  }
+
+  .fork::before {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+  }
+
+  .fork::after,
+  .fork span {
+    display: none;
+  }
+
+  .lanes {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .lane {
+    min-width: 0;
+  }
+
+  .lane h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .lane h3 span {
+    position: relative;
+    z-index: 1;
+    padding: 0 0.5rem;
+    background: var(--ink);
+  }
+
+  .node {
+    min-width: 0;
+    padding: 1rem 0.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .node strong {
+    display: block;
+    font: 500 1rem/1.35 "Funnel Display", system-ui, sans-serif;
+  }
+
+  .node span {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--fg-subtle);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .connector {
+    display: grid;
+    justify-items: center;
+    color: var(--fg-subtle);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .connector::before,
+  .connector::after {
+    width: 1px;
+    height: 0.75rem;
+    background: var(--line-strong);
+    content: "";
+  }
+
+  .stores {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+  }
+
+  .stores::before {
+    position: absolute;
+    top: 0;
+    right: calc(25% - 0.1875rem);
+    left: calc(25% - 0.1875rem);
+    height: 1px;
+    background: var(--line-strong);
+    content: "";
+  }
+
+  .stores .node {
+    position: relative;
+    padding: 0.875rem 0.5rem;
+  }
+
+  .stores .node::before {
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    width: 1px;
+    height: 0.75rem;
+    background: var(--line-strong);
+    content: "";
+  }
+
+  .mobile-shared {
+    display: grid;
+    justify-items: center;
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .mobile-shared::before,
+  .mobile-shared::after {
+    width: 1px;
+    height: 0.75rem;
+    background: var(--line-strong);
+    content: "";
+  }
+
+
+  @media (min-width: 640px) {
+    .fork {
+      height: 2rem;
+    }
+
+    .fork::before {
+      bottom: auto;
+      height: 1rem;
+    }
+
+    .fork::after {
+      top: 1rem;
+      right: calc(25% - 0.5rem);
+      left: calc(25% - 0.5rem);
+      display: block;
+      height: 0;
+      border-top: 1px dashed var(--line-strong);
+    }
+
+    .fork span {
+      top: 1rem;
+      bottom: 0;
+      display: block;
+    }
+
+    .fork span:first-child {
+      left: calc(25% - 0.5rem);
+    }
+
+    .fork span:last-child {
+      right: calc(25% - 0.5rem);
+    }
+
+    .lane h3 {
+      position: relative;
+    }
+
+    .lane h3::before,
+    .lane h3::after {
+      position: absolute;
+      left: 50%;
+      width: 1px;
+      background: var(--line-strong);
+      content: "";
+    }
+
+    .lane h3::before {
+      top: 0;
+      bottom: 0;
+    }
+
+    .lane h3::after {
+      top: 100%;
+      height: 0.75rem;
+    }
+
+    .lanes {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .mobile-shared {
+      display: none;
+    }
+  }
+</style>

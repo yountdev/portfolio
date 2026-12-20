@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import Main from "../layouts/Main.astro";
 import { BANDS, band, CATEGORIES, pageKey } from "../lib/lighthouse.js";
 import { loadLighthouseHistory } from "../lib/lighthouse-history";
@@ -94,15 +95,28 @@ const baseSites = [
     href: "/",
     key: pageKey(`${siteOrigin}/`),
   },
-  ...projects.map((p) => {
+  ...projects.flatMap((p) => {
     const u = new URL(p.data.url);
-    return {
-      label: p.data.title,
-      shortLabel: p.data.title,
-      sublabel: u.host,
-      href: `/projects/${p.id}`,
-      key: pageKey(p.data.url),
-    };
+    return [
+      {
+        label: p.data.title,
+        shortLabel: p.data.title,
+        sublabel: u.host,
+        href: `/projects/${p.id}`,
+        key: pageKey(p.data.url),
+      },
+      ...p.data.lighthouseUrls.map((url) => {
+        const pageUrl = new URL(url);
+        const path = pageUrl.pathname.replace(/^\/+|\/+$/g, "") || "homepage";
+        return {
+          label: `${p.data.title} ${path}`,
+          shortLabel: `${p.data.title} ${path}`,
+          sublabel: `${pageUrl.host}/${path}`,
+          href: `/projects/${p.id}`,
+          key: pageKey(url),
+        };
+      }),
+    ];
   }),
 ];
 
@@ -208,7 +222,7 @@ const steps = [
   {
     num: "01",
     title: "Trigger after deploy and every month",
-    body: "A GitHub Action waits for Cloudflare Pages to finish deploying main, and also runs on a monthly cron on the 1st. It scans the project front matter automatically so new pages and live client URLs are tested without updating the workflow.",
+    body: "A GitHub Action waits for Cloudflare Pages to finish deploying main, and also runs on a monthly cron on the 1st. It scans the project front matter automatically so new pages and live project URLs are tested without updating the workflow.",
   },
   {
     num: "02",
@@ -225,16 +239,17 @@ const steps = [
 
 <Main
   title="Tracking performance over time"
-  description="How yount.dev and its shipped client sites are audited with mobile Lighthouse on every deploy and every month."
+  description="How yount.dev and the projects featured here are audited with mobile Lighthouse on every deploy and every month."
 >
   <article class="page-width flex flex-col pt-8 md:pt-10 pb-24 md:pb-32">
     <div class="flex flex-wrap items-center justify-between gap-4">
       <a
         href="/#notes"
         data-back-link
-        class="back-link meta hover:text-accent inline-flex items-center min-h-[44px] py-2 -my-2"
+        class="back-link meta hover:text-accent inline-flex items-center gap-1.5 min-h-[44px] py-2 -my-2"
       >
-        &larr; Under the hood
+        <Icon name="arrow-left" />
+        <span data-back-label>Under the hood</span>
       </a>
       <span class="meta">01 / GitHub Actions + LHCI</span>
     </div>
@@ -251,7 +266,7 @@ const steps = [
     >
       Lighthouse scores go stale the moment you screenshot them. Instead of
       editing case studies by hand, a GitHub Action audits this site and every
-      shipped client project automatically, storing the results in one shared
+      published project automatically, storing the results in one shared
       JSON file.
     </p>
 
@@ -281,7 +296,7 @@ const steps = [
       <div class="scores-panel">
         <div class="scores-scroll-wrap" data-scores-scroll-wrap>
           <div class="scroll-hint meta" aria-hidden="true">
-            Scroll table →
+            Scroll table <Icon name="arrow-right" />
           </div>
           <div class="scores-scroll" data-scores-scroll>
             <table class="scores-table">
@@ -488,7 +503,7 @@ const steps = [
             <summary class="history-summary">
               <span class="history-summary-title">
                 <span class="history-chevron" aria-hidden="true">
-                  ▸
+                  <Icon name="chevron-right" />
                 </span>
                 <span>
                   Run history ({totalRuns}{" "}
@@ -597,8 +612,8 @@ const steps = [
                   ]}
                   aria-hidden="true"
                 >
-                  <span class="arrow-h">→</span>
-                  <span class="arrow-v">↓</span>
+                  <span class="arrow-h"><Icon name="arrow-right" /></span>
+                  <span class="arrow-v"><Icon name="arrow-down" /></span>
                 </span>
               )}
             </li>
@@ -629,7 +644,7 @@ const steps = [
           rel="noopener noreferrer"
         >
           <span class="source-link-label">
-            lighthouse.yml <span aria-hidden="true">↗</span>
+            lighthouse.yml <Icon name="arrow-up-right" />
           </span>
         </a>
         <a
@@ -639,7 +654,7 @@ const steps = [
           rel="noopener noreferrer"
         >
           <span class="source-link-label">
-            scripts/ <span aria-hidden="true">↗</span>
+            scripts/ <Icon name="arrow-up-right" />
           </span>
         </a>
         <a
@@ -649,7 +664,7 @@ const steps = [
           rel="noopener noreferrer"
         >
           <span class="source-link-label">
-            history.json <span aria-hidden="true">↗</span>
+            history.json <Icon name="arrow-up-right" />
           </span>
         </a>
       </div>
@@ -742,6 +757,7 @@ const steps = [
     display: none;
     align-items: center;
     justify-content: flex-end;
+    gap: 6px;
     padding: 8px 16px;
     border-bottom: 1px solid var(--line);
     background: color-mix(in srgb, var(--ink) 35%, transparent);
@@ -972,7 +988,9 @@ const steps = [
     gap: 10px;
   }
   .history-chevron {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     color: var(--accent);
     font:
       12px/1 ui-monospace,
@@ -1150,6 +1168,9 @@ const steps = [
   .pipeline-arrow-accent {
     color: var(--accent);
   }
+  .arrow-h {
+    display: inline-flex;
+  }
   .arrow-v {
     display: none;
   }
@@ -1247,7 +1268,7 @@ const steps = [
       display: none;
     }
     .arrow-v {
-      display: inline;
+      display: inline-flex;
     }
   }
 

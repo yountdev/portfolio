@@ -60,6 +60,10 @@ jobs:
             urls+=(--url="$SITE/projects/$(basename "$f" .mdx)/")
             client=$(awk '/^---[[:space:]]*$/ { if (++n == 2) exit } n == 1 && sub(/^url:[[:space:]]*/, "") { gsub(/"/, ""); print }' "$f")
             [ -n "$client" ] && urls+=(--url="$client")
+            extras=$(awk '/^---[[:space:]]*$/ { if (++n == 2) exit } n == 1 && sub(/^lighthouseUrls:[[:space:]]*/, "") { print }' "$f")
+            for extra in $(printf '%s' "$extras" | grep -oE 'https?://[^][",[:space:]]+' || true); do
+              urls+=(--url="$extra")
+            done
           done
           npx lhci collect \
             "${urls[@]}" \
