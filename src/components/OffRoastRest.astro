@@ -1,14 +1,14 @@
 ---
 const segments = [
-  { days: 10, label: "Resting", counted: true },
-  { days: 30, label: "Frozen", counted: false },
-  { days: 15, label: "Resting", counted: true },
+  { days: 21, label: "Resting", counted: true },
+  { days: 14, label: "Frozen", counted: false },
+  { days: 7, label: "Drinking", counted: true },
 ];
 const events = [
   { day: 0, name: "Roasted", note: "Clock starts" },
-  { day: 10, name: "Frozen", note: "10 days rested" },
-  { day: 40, name: "Thawed", note: "Still 10 days" },
-  { day: 55, name: "Today", note: "25 days rested" },
+  { day: 21, name: "Frozen", note: "21 days rested" },
+  { day: 35, name: "Thawed", note: "Still 21 days" },
+  { day: 42, name: "Today", note: "28 days rested" },
 ];
 const total = segments.reduce((sum, s) => sum + s.days, 0);
 ---
@@ -21,7 +21,7 @@ const total = segments.reduce((sum, s) => sum + s.days, 0);
           class:list={["segment", !s.counted && "paused"]}
           style={`flex-grow: ${s.days / total}`}
         >
-          <span class="days">{s.days}</span>
+          <span class="days">{s.days} days</span>
           <span class="name">{s.label}</span>
         </div>
       ))
@@ -39,13 +39,13 @@ const total = segments.reduce((sum, s) => sum + s.days, 0);
     }
   </ol>
   <figcaption id="rest-caption">
-    <span>55 days since roast</span>
+    <span>42 days since roast</span>
     <span aria-hidden="true">&minus;</span>
     <span class="sr-only">minus</span>
-    <span>30 frozen</span>
+    <span>14 frozen</span>
     <span aria-hidden="true">=</span>
     <span class="sr-only">equals</span>
-    <strong>25 days rested</strong>
+    <strong>28 days rested</strong>
   </figcaption>
 </figure>
 
