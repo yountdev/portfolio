@@ -19,3 +19,9 @@ export function loadLighthouseHistory(): Promise<LighthouseRun[]> {
     .catch(() => []);
   return historyPromise;
 }
+
+export type PageMetrics = Partial<Record<"lcp" | "cls" | "tbt", number>>;
+
+// Runs recorded before metrics were tracked have none
+export const metricsOf = (run: LighthouseRun, key: string): PageMetrics =>
+  (run.scores[key] as { metrics?: PageMetrics }).metrics ?? {};

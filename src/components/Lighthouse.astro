@@ -1,9 +1,23 @@
 ---
-import { BANDS, band, CATEGORIES, pageKey } from "../lib/lighthouse.js";
-import { loadLighthouseHistory } from "../lib/lighthouse-history";
+import {
+  BANDS,
+  band,
+  CATEGORIES,
+  formatMetric,
+  METRICS,
+  metricBand,
+  pageKey,
+} from "../lib/lighthouse.js";
+import { loadLighthouseHistory, metricsOf } from "../lib/lighthouse-history";
 
-interface Props {
+interface Page {
   url: string;
+  label?: string;
+}
+interface Props {
+  url?: string;
+  label?: string;
+  pages?: Page[];
 }
 
 type Band = (typeof BANDS)[number];
@@ -17,75 +31,158 @@ const CENTER = VIEWBOX / 2;
 const RADIUS = 56;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-const { url } = Astro.props;
-const site = new URL(url);
-const key = pageKey(url);
-const latest = (await loadLighthouseHistory()).findLast(
-  (run) => run.scores?.[key],
-);
+const props = Astro.props;
+const requested: Page[] =
+  props.pages ?? (props.url ? [{ url: props.url, label: props.label }] : []);
+const history = await loadLighthouseHistory();
+const results = requested.map(({ url, label }) => {
+  const site = new URL(url);
+  const key = pageKey(url);
+  const latest = history.findLast((run) => run.scores?.[key]);
+  return {
+    label,
+    site,
+    key,
+    latest,
+    shownPath:
+      site.pathname === "/" ? site.host : `${site.host}${site.pathname}`,
+    metrics: latest ? metricsOf(latest, key) : {},
+  };
+});
+const multi = results.length > 1;
+const found = results.filter((r) => r.latest);
+const newest = found
+  .map((r) => r.latest?.date ?? "")
+  .sort()
+  .at(-1);
 const tested =
-  latest &&
-  new Date(latest.date).toLocaleDateString("en-US", {
+  newest &&
+  new Date(newest).toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
     year: "numeric",
     timeZone: "UTC",
   });
+const ariaLabel = `Lighthouse scores for ${results
+  .map((r) => `${r.label ? `${r.label} at ` : ""}${r.shownPath}`)
+  .join(" and ")}`;
 ---
 
 <section
   class="lighthouse not-prose my-10 rounded-lg bg-surface ring-1 ring-line px-5 py-8 md:px-6"
-  aria-label={`Lighthouse scores for ${site.host}`}
+  aria-label={ariaLabel}
 >
   {
-    latest ? (
+    found.length > 0 ? (
       <>
-        <ul class="grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-3">
-          {Object.entries(CATEGORIES).map(([id, label]) => {
-            const score = latest.scores[key][id];
-            const scoreBand = band(score);
-            return (
-              <li
-                class={`gauge ${scoreBand} flex flex-col items-center gap-3 text-center`}
-              >
-                <div class="relative size-24">
-                  <svg
-                    viewBox={`0 0 ${VIEWBOX} ${VIEWBOX}`}
-                    class="size-full"
-                    style={`--circumference: ${CIRCUMFERENCE}`}
-                    aria-hidden="true"
-                  >
-                    <circle
-                      class="gauge-base"
-                      cx={CENTER}
-                      cy={CENTER}
-                      r={RADIUS}
-                    />
-                    <circle
-                      class="gauge-arc"
-                      cx={CENTER}
-                      cy={CENTER}
-                      r={RADIUS}
-                      style={`stroke-dasharray: ${(score / 100) * CIRCUMFERENCE} ${CIRCUMFERENCE}`}
-                    />
-                  </svg>
-                  <span class="gauge-score absolute inset-0 grid place-items-center font-mono tabular-nums text-[1.75rem]">
-                    <span class="sr-only">{label}: </span>
-                    {score}
-                    <span class="sr-only"> ({BAND_LABELS[scoreBand]})</span>
+        <div class={multi ? "grid gap-10 md:grid-cols-2 md:gap-8" : ""}>
+          {results.map((r) => (
+            <div class="min-w-0">
+              {r.label && (
+                <div class="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line pb-4">
+                  <h3 class="font-header text-lg font-medium tracking-[-0.01em] text-fg">
+                    {r.label}
+                  </h3>
+                  <span class="font-mono text-xs text-fg-subtle">
+                    {r.shownPath}
                   </span>
                 </div>
-                <span
-                  class="gauge-label inline-flex items-center justify-center gap-1.5 whitespace-nowrap font-mono text-xs leading-tight text-fg"
-                  aria-hidden="true"
-                >
-                  <span class={`band-mark ${scoreBand}`}></span>
-                  <span>{label}</span>
-                </span>
-              </li>
-            );
-          })}
-        </ul>
+              )}
+              {r.latest ? (
+                <>
+                  <ul
+                    class={`grid grid-cols-2 gap-y-8 gap-x-3 ${multi ? "" : "md:grid-cols-4"}`}
+                  >
+                    {Object.entries(CATEGORIES).map(([id, label]) => {
+                      const score = r.latest?.scores[r.key][id] ?? 0;
+                      const scoreBand = band(score);
+                      return (
+                        <li
+                          class={`gauge ${scoreBand} flex flex-col items-center gap-3 text-center`}
+                        >
+                          <div class={`relative ${multi ? "size-20" : "size-24"}`}>
+                            <svg
+                              viewBox={`0 0 ${VIEWBOX} ${VIEWBOX}`}
+                              class="size-full"
+                              style={`--circumference: ${CIRCUMFERENCE}`}
+                              aria-hidden="true"
+                            >
+                              <circle
+                                class="gauge-base"
+                                cx={CENTER}
+                                cy={CENTER}
+                                r={RADIUS}
+                              />
+                              <circle
+                                class="gauge-arc"
+                                cx={CENTER}
+                                cy={CENTER}
+                                r={RADIUS}
+                                style={`stroke-dasharray: ${(score / 100) * CIRCUMFERENCE} ${CIRCUMFERENCE}`}
+                              />
+                            </svg>
+                            <span
+                              class={`gauge-score absolute inset-0 grid place-items-center font-mono tabular-nums ${multi ? "text-2xl" : "text-[1.75rem]"}`}
+                            >
+                              <span class="sr-only">{label}: </span>
+                              {score}
+                              <span class="sr-only">
+                                ({BAND_LABELS[scoreBand]})
+                              </span>
+                            </span>
+                          </div>
+                          <span
+                            class="gauge-label inline-flex items-center justify-center gap-1.5 whitespace-nowrap font-mono text-xs leading-tight text-fg"
+                            aria-hidden="true"
+                          >
+                            <span class={`band-mark ${scoreBand}`} />
+                            <span>{label}</span>
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  {Object.keys(r.metrics).length > 0 && (
+                    <dl class="metrics mt-7 grid grid-cols-3 gap-3 border-t border-line pt-5 font-mono">
+                      {(Object.keys(METRICS) as (keyof typeof METRICS)[]).map(
+                        (id) => {
+                          const value = r.metrics[id];
+                          if (value === undefined) return null;
+                          const metricTone = metricBand(id, value);
+                          return (
+                            <div class={`metric ${metricTone} text-center`}>
+                              <dt
+                                class="text-xs text-fg-subtle"
+                                title={METRICS[id].name}
+                              >
+                                {METRICS[id].label}
+                              </dt>
+                              <dd class="mt-1 inline-flex items-center gap-1.5 text-sm tabular-nums text-fg">
+                                <span class={`band-mark ${metricTone}`} />
+                                {formatMetric(id, value)}
+                                <span class="sr-only">
+                                  ({METRICS[id].name}, {BAND_LABELS[metricTone]})
+                                </span>
+                              </dd>
+                            </div>
+                          );
+                        },
+                      )}
+                    </dl>
+                  )}
+                </>
+              ) : (
+                <p class="font-mono text-sm text-fg-subtle">
+                  No mobile Lighthouse results available for{" "}
+                  <a class="underline underline-offset-4" href={r.site.href}>
+                    {r.key}
+                  </a>{" "}
+                  yet.
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
         <div class="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-5 font-mono tabular-nums text-xs sm:text-sm text-fg-subtle">
           <ul class="flex flex-wrap gap-5" aria-label="Score ranges">
             {BANDS.map((b) => (
@@ -96,14 +193,23 @@ const tested =
             ))}
           </ul>
           <span>
-            Mobile / Tested <time datetime={latest.date}>{tested}</time>
+            Mobile, simulated slow 4G / Tested{" "}
+            <time datetime={newest}>{tested}</time>
           </span>
         </div>
       </>
     ) : (
       <p class="font-mono text-sm text-fg-subtle">
-        No mobile Lighthouse results available for
-        <a class="underline underline-offset-4" href={site.href}>{key}</a> yet.
+        No mobile Lighthouse results available for{" "}
+        {results.map((r, i) => (
+          <>
+            {i > 0 && " or "}
+            <a class="underline underline-offset-4" href={r.site.href}>
+              {r.key}
+            </a>
+          </>
+        ))}{" "}
+        yet.
       </p>
     )
   }

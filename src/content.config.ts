@@ -14,6 +14,8 @@ const projectCollection = defineCollection({
       // Short labels shown on project cards and case studies
       tags: z.array(z.string()).default([]),
       url: z.url(),
+      // Extra pages audited by Lighthouse besides url
+      lighthouseUrls: z.array(z.url()).default([]),
       cover: image(),
       hidden: z.boolean().optional(),
     }),

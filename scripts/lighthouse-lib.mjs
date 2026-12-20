@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { CATEGORIES, pageKey } from "../src/lib/lighthouse.js";
+import { CATEGORIES, METRICS, pageKey } from "../src/lib/lighthouse.js";
 
 export const REPORTS = ".lighthouseci";
 
@@ -20,6 +20,11 @@ export function readScores(dir = REPORTS) {
   }
   if (byUrl.size === 0) throw new Error(`No Lighthouse reports in ${dir}`);
 
+  const AUDITS = {
+    lcp: "largest-contentful-paint",
+    cls: "cumulative-layout-shift",
+    tbt: "total-blocking-time",
+  };
   const scores = {};
   for (const [url, runs] of byUrl) {
     scores[url] = { runs: runs.length };
@@ -27,6 +32,15 @@ export function readScores(dir = REPORTS) {
       scores[url][c] = Math.round(
         median(runs.map((r) => r.categories[c].score * 100)),
       );
+    const metrics = {};
+    for (const id of Object.keys(METRICS)) {
+      const values = runs
+        .map((r) => r.audits?.[AUDITS[id]]?.numericValue)
+        .filter((v) => typeof v === "number");
+      if (values.length)
+        metrics[id] = Number(median(values).toFixed(id === "cls" ? 3 : 0));
+    }
+    if (Object.keys(metrics).length) scores[url].metrics = metrics;
   }
   return scores;
 }
