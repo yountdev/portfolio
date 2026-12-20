@@ -37,6 +37,19 @@ jobs:
       - run: npm ci
         working-directory: offroast
 
+      - name: Install Frames CLI and iPhone bezels
+        run: |
+          python3 -m venv "$RUNNER_TEMP/frames-venv"
+          "$RUNNER_TEMP/frames-venv/bin/pip" install --quiet Pillow
+          git clone --depth 1 https://github.com/viticci/frames-cli.git "$RUNNER_TEMP/frames-cli"
+          ln -s "$RUNNER_TEMP/frames-cli/frames" "$RUNNER_TEMP/frames-venv/bin/frames"
+          echo "$RUNNER_TEMP/frames-venv/bin" >> "$GITHUB_PATH"
+          assets_url=$(sed -nE 's/^ASSETS_URL = "([^"]+)".*/\1/p' "$RUNNER_TEMP/frames-cli/frames")
+          curl -fsSL "$assets_url" -o "$RUNNER_TEMP/frames-assets.zip"
+          unzip -q "$RUNNER_TEMP/frames-assets.zip" -d "$RUNNER_TEMP/frames-assets"
+          assets_dir=$(dirname "$(find "$RUNNER_TEMP/frames-assets" -name NewFrames.json -print -quit)")
+          echo "FRAMES_ASSETS=$assets_dir" >> "$GITHUB_ENV"
+
       - name: Capture screenshots and facts
         env:
           OFFROAST_DIR: ${{ github.workspace }}/offroast

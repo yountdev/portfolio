@@ -6,7 +6,13 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!package-lock.json", "!public/fonts", "!**/*.mdx"]
+    "includes": [
+      "**",
+      "!package-lock.json",
+      "!public/fonts",
+      "!**/*.mdx",
+      "!src/data/offroast.json"
+    ]
   },
   "formatter": {
     "indentStyle": "space",

@@ -3,10 +3,17 @@
 # nightly backup, then captures the case study screenshots and facts.
 #
 # Needs CLOUDFLARE_API_TOKEN (R2 read) and CLOUDFLARE_ACCOUNT_ID, or BACKUP_FILE to skip
-# the download. CHROME overrides the browser path.
+# the download. CHROME overrides the browser path. The phone screenshots are framed with
+# frames-cli (https://github.com/viticci/frames-cli), so the frames command and its device
+# assets must be installed; FRAMES_ASSETS and FRAMES_BIN override their defaults.
 set -euo pipefail
 
 : "${OFFROAST_DIR:?Set OFFROAST_DIR to an Off Roast checkout with dependencies installed}"
+frames_bin=${FRAMES_BIN:-frames}
+if ! command -v "$frames_bin" >/dev/null 2>&1; then
+  echo "Install the frames CLI from https://github.com/viticci/frames-cli and its device assets first." >&2
+  exit 1
+fi
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../.." && pwd)
 port=${PORT:-8799}
@@ -61,3 +68,14 @@ fi
 BASE="http://localhost:$port" TOKEN="$token" SCRATCH="$work" \
   OUT_DIR="$root/src/assets/offroast" FACTS="$root/src/data/offroast.json" \
   node "$here/capture.mjs"
+
+# Put the two phone captures in Apple's iPhone Air bezel.
+framed="$work/framed"
+mkdir -p "$framed"
+for shot in mobile history; do
+  src="$root/src/assets/offroast/$shot.png"
+  framed_path=$("$frames_bin" --json frame -c "${FRAMES_COLOR:-Black}" -o "$framed" "$src" |
+    node -e 'let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => { const r = JSON.parse(s); if (r.error) throw new Error(r.error); process.stdout.write(r.output); });')
+  mv "$framed_path" "$src"
+  echo "Framed $shot.png"
+done
