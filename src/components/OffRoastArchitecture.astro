@@ -1,29 +1,62 @@
-<figure class="not-prose my-10 text-center">
-  <div class="node">
-    <strong>Browser</strong>
-    Svelte controls
-  </div>
-  <div class="flow"><span>Passkey or email sign-in</span></div>
-  <div class="node worker">
-    <strong>Cloudflare Worker</strong>
-    Astro pages and server actions
-  </div>
-  <div class="stores">
-    <div>
-      <div class="flow"><span>Reads and writes</span></div>
-      <div class="node"><strong>D1</strong>Bag history</div>
+<div class="diagrams not-prose my-10">
+  <figure aria-label="Private app architecture">
+    <figcaption>Private app</figcaption>
+    <div class="node">
+      <strong>Browser</strong>
+      Svelte controls
     </div>
-    <div>
-      <div class="flow"><span>Nightly export</span></div>
-      <div class="node"><strong>R2</strong>Backups</div>
+    <div class="flow"><span>Passkey or email sign-in</span></div>
+    <div class="node worker">
+      <strong>Cloudflare Worker</strong>
+      Astro pages and server actions
     </div>
-  </div>
-</figure>
+    <div class="stores">
+      <div>
+        <div class="flow"><span>Reads and writes</span></div>
+        <div class="node"><strong>D1</strong>Bag history</div>
+      </div>
+      <div>
+        <div class="flow"><span>Nightly export</span></div>
+        <div class="node"><strong>R2</strong>Backups</div>
+      </div>
+    </div>
+  </figure>
+  <figure aria-label="Public demo architecture">
+    <figcaption>Public demo</figcaption>
+    <div class="node">
+      <strong>Browser</strong>
+      Same Queue logic
+    </div>
+    <div class="flow"><span>Reads and writes</span></div>
+    <div class="node worker">
+      <strong>SQLite in the browser</strong>
+      Sample collection, no account
+    </div>
+    <div class="flow"><span>Reset any time</span></div>
+    <div class="node"><strong>Nothing leaves your device</strong>Edits stay local</div>
+  </figure>
+</div>
 
 <style>
-  figure {
+  .diagrams {
+    display: grid;
+    gap: 2.5rem 2rem;
     font-size: 0.875rem;
     line-height: 1.5;
+    text-align: center;
+  }
+  @media (min-width: 768px) {
+    .diagrams {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  figcaption {
+    margin-bottom: 0.75rem;
+    font-family: ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-subtle);
   }
   .node {
     padding: 1rem 0.5rem;

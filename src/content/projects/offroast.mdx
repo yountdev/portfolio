@@ -12,67 +12,84 @@ import Architecture from "../../components/OffRoastArchitecture.astro";
 import queue from "../../assets/offroast/mobile.png";
 import history from "../../assets/offroast/history.png";
 
-I used to keep track of my coffee in a spreadsheet. It worked well enough at my desk, but updating it on my phone was a pain. Every time I changed a bag's status, I lost a piece of its history. I could tell you a bag was empty. I couldn't tell you when I'd opened it.
+Off Roast is a coffee tracker that tells me which bag to open next. I built it with Astro, Svelte and Cloudflare to replace my spreadsheet.
 
-I moved everything to Notion. When I tried to make a second chart, I hit the limit on the free plan. I wanted to see what I could learn from all those dates, so I built Off Roast.
+The spreadsheet worked at my desk, but updating it on my phone was a pain, and every time I changed a bag's status I lost a piece of its history. I could tell you a bag was empty. I couldn't tell you when I'd opened it. I moved everything to Notion, then hit the free plan's limit when I tried to add a second chart. I wanted to see what all those dates could tell me, so I built my own.
 
-[Try the demo](https://offroast.app/demo) or [view the source on GitHub](https://github.com/yountdev/offroast). The screenshots use the demo's fictional collection.
+<Stats
+  items={[
+    { value: "1 question", label: "Which bag should I open next?", accent: true },
+    { value: "0 sign-ups", label: "To try the live demo" },
+    { value: "Nightly", label: "D1 export to R2" },
+  ]}
+/>
 
-## From the kitchen counter
+**[Try the demo, no account needed](https://offroast.app/demo)**, or [view the source on GitHub](https://github.com/yountdev/offroast). The screenshots and numbers below come from the demo's fictional collection.
 
-On my phone, I want to be able to pull a bag out of the freezer and log it right there. The desktop Queue has enough room to compare coffees side by side. On a narrow screen, each row becomes a card, with the suggested bag and its next action above the list.
+## What did it need to do?
+
+Off Roast had to answer one question every morning: which bag should I open next? It also had to be fast enough to use with a bag in my hand, and it had to keep every date so I could look back later.
+
+On my phone, I pull a bag out of the freezer and log it right there. On a narrow screen, each Queue row becomes a card, with the suggested bag and its next action above the list. The desktop Queue has room to compare coffees side by side.
 
 <div class="not-prose my-8 grid grid-cols-2 gap-3 md:gap-6">
   <Image src={queue} alt="Mobile Queue suggesting Las Flores Sidra with a Thaw button" class="w-full rounded-lg" />
   <Image src={history} alt="Bag history showing an October 19 opening and an October 31 freeze" class="w-full rounded-lg" />
 </div>
 
-Take Las Flores Sidra in the demo. It was open for 12 days before it went into the freezer. In my spreadsheet, all I'd have left is “frozen.” Here I can look up both dates, see how long the bag was open and correct either entry if I logged it late.
+Take Las Flores Sidra in the demo. It was open for 12 days before it went into the freezer. In my spreadsheet, all I'd have left is "frozen." Here I can look up both dates, see how long the bag was open and correct either one if I logged it late.
 
-## Which bag comes next?
+## How does it pick the next bag?
 
-The roast date only tells part of the story. If I freeze a bag ten days after roast and thaw it a month later, it's still had ten days to rest. Off Roast subtracts the time spent frozen, even if a bag goes back into the freezer more than once.
+The roast date only tells part of the story. A bag frozen ten days after roasting and thawed a month later has still only rested ten days. Off Roast subtracts the time spent frozen, even if a bag goes back into the freezer more than once.
+
+- Day 0: roasted
+- Day 10: frozen, with 10 days rested
+- Day 40: thawed, still at 10 days because the 30 frozen days don't count
+- Day 55: today, with 55 days since roast minus 30 frozen, so 25 days rested
 
 By default, **Up next** suggests the most rested bag that isn't currently open. That's the 60-day figure in the screenshot. I can also set rest windows by roast level, give a particular roaster a longer minimum or override the timing for a single bag.
 
 With those windows on, a sealed bag that's already past its peak comes first. If two sealed bags are at peak, the one leaving that window sooner wins. A frozen bag can wait a little longer because its clock has stopped.
 
-## What the history tells me
+## What does the history show?
 
-Keeping those dates gave me a better question to ask than how many bags I had left. How long do I actually wait before opening a coffee, and how quickly do I finish it?
+Keeping those dates let me ask a better question than how many bags I had left. How long do I actually wait before opening a coffee, and how quickly do I finish it?
 
 ![Stats showing typical rest and open times, bags on hand and a breakdown by roaster](../../assets/offroast/stats.png)
 
-In the screenshot, the median rest before opening is 20 days. The median time to finish a bag is 14 days. I can look at those numbers alongside the breakdown by roaster. That's the comparison I wanted when I ran out of charts in Notion.
+In the demo's 96-bag collection, the median rest before opening is 20 days and the median time to finish a bag is 14 days. I can read those next to the breakdown by roaster. That's the comparison I wanted when I ran out of charts in Notion.
 
-## Rewind
+The app is still young, so my own numbers mostly confirm what I already thought. The interesting part will be a full year of rest times.
 
-If I could put a whole year of coffee into one bag, what would the label say?
+## What is Rewind?
 
-I built Rewind to answer that question with the tasting notes I was already saving. In the demo, peach shows up on 17 bags, more than any other note. Zoom out a little and a different pattern emerges. Sweet and spice notes lead in three seasons, but red fruit takes over in summer.
+Rewind is a year-in-review built from the tasting notes I was already saving. In the demo, peach shows up on 17 bags, more than any other note. Sweet and spice notes lead in three seasons, but red fruit takes over in summer.
 
 ![Rewind showing the leading flavor family each season and the most common tasting notes](../../assets/offroast/flavors.png)
 
 The tricky part was deciding what to count. A bag labeled strawberry and raspberry should count once for red fruit. I keep a set of bag IDs for each flavor family, so a detailed label carries the same weight as a short one. Both berries still count individually when I rank the notes.
 
-The last card puts the most common roaster, origin, process, variety and four tasting notes together on one imaginary label. For these 96 bags, that works out to a washed Ethiopian SL-28 from Hydrangea with notes of peach, milk chocolate, black tea and honey.
+The last card combines the most common roaster, origin, process, variety and four notes into one imaginary label. I draw it in the browser with Canvas so I can save it as a PNG or share it from my phone.
 
-![The downloadable 2026 tasting card for the demo collection, with its imaginary coffee label and flavor spectrum](../../assets/offroast/rewind.png)
+## How is it built?
 
-I draw the card in the browser with Canvas so I can save it as a PNG or share it from my phone. The image above came straight from the demo's **Download PNG** button.
-
-## How I run it
-
-I run the private app on a single Cloudflare Worker. Astro renders the pages and Svelte handles interactions like filtering the Queue. I sign in with a passkey, with a one-time email link or code as a fallback.
+There are two versions of the app. The private one is what I use. The demo runs the same Queue logic against a throwaway database in your browser.
 
 <Architecture />
 
-The Worker reads and writes bag records in D1. A scheduled job exports the database to R2 every night. After building the whole thing around keeping a history, I wanted a copy I could restore if I made a mistake.
+**The private app** runs on a single Cloudflare Worker. Astro renders the pages and Svelte handles interactions like filtering the Queue. Changes go through server actions, and bag records live in D1. A scheduled job exports the database to R2 every night. After building the whole thing around keeping a history, I wanted a copy I could restore if I made a mistake. I wrote the restore steps down too. A restore goes into a new database and the Worker switches over to it, so the old one stays untouched until I'm sure.
 
-The public demo works differently. It loads a sample collection into SQLite in the browser. You can thaw a bag, change a date and see the Queue update without creating an account. Those edits stay in your browser, and you can reset the collection whenever you like.
+**The demo** has no server for your data. It loads a sample collection into SQLite in the browser, so you can thaw a bag, change a date and watch the Queue update without creating an account. Edits stay in your browser, and you can reset the collection whenever you like.
+
+The trick that keeps the demo honest is a small adapter. The app's actions talk to a D1-shaped interface. In production that's D1, and in the demo it's SQLite compiled to WebAssembly. Both versions run the same action definitions and the same shared rest rules, so I don't maintain a second copy of the logic for the demo.
+
+**Sign-in** is a passkey, with a one-time email link or code as a fallback. It's a single-user app and registration is closed, so I wanted the lock to be strong and the setup to be small. The email code is eight characters with no `0`, `O`, `1`, `I` or `L`, so it reads the same on any screen. Codes expire after 10 minutes, and both sign-in emails and code attempts are capped at five.
 
 ## How fast is it?
 
-The mobile Lighthouse audit covers the [public landing page](https://offroast.app/). The demo and the signed-in Queue load different code and data, so their performance can differ.
+The mobile Lighthouse audit tracks the [public landing page](https://offroast.app/) after every deploy and every month.
 
 <Lighthouse url={frontmatter.url} />
+
+**[Try the demo, no account needed](https://offroast.app/demo).** You can also [read the source](https://github.com/yountdev/offroast) or [visit the landing page](https://offroast.app/).
