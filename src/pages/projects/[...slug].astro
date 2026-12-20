@@ -269,10 +269,79 @@ const perfScore = latestRun?.scores[key]?.performance;
       )
     }
   </article>
+
+  <dialog class="lightbox" data-lightbox aria-label="Expanded image">
+    <img data-lightbox-img alt="" />
+    <button
+      type="button"
+      class="lightbox-close"
+      aria-label="Close image"
+      data-lightbox-close
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path
+          d="M6 6l12 12M18 6L6 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"></path>
+      </svg>
+    </button>
+  </dialog>
 </Main>
 
 <script>
+  const ZOOMABLE = ".case-study img, [data-cover-transition] > img";
   let cleanupStudy: (() => void) | undefined;
+
+  function openLightbox(source: HTMLImageElement, byKeyboard = false) {
+    const dialog = document.querySelector<HTMLDialogElement>("[data-lightbox]");
+    const img = dialog?.querySelector<HTMLImageElement>("[data-lightbox-img]");
+    if (!dialog || !img) return;
+    img.removeAttribute("srcset");
+    img.src = source.currentSrc || source.src;
+    if (source.srcset) {
+      img.sizes = "100vw";
+      img.srcset = source.srcset;
+    }
+    img.alt = source.alt;
+    img.width = source.naturalWidth || source.width;
+    img.height = source.naturalHeight || source.height;
+    dialog.showModal();
+    // The dialog hands focus back to the image on close. Keep it only for keyboard opens.
+    dialog.addEventListener(
+      "close",
+      () => {
+        if (!byKeyboard) source.blur();
+      },
+      { once: true },
+    );
+  }
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element | null;
+    const source = target?.closest<HTMLImageElement>("img[data-zoomable]");
+    if (source) {
+      openLightbox(source);
+      return;
+    }
+    const dialog = target?.closest<HTMLDialogElement>("[data-lightbox]");
+    if (dialog) dialog.close();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const source = (event.target as Element | null)?.closest<HTMLImageElement>(
+      "img[data-zoomable]",
+    );
+    if (!source) return;
+    event.preventDefault();
+    openLightbox(source, true);
+  });
+
+  document.addEventListener("astro:before-swap", () => {
+    document.querySelector<HTMLDialogElement>("[data-lightbox]")?.close();
+  });
 
   function initStudy() {
     cleanupStudy?.();
@@ -284,6 +353,19 @@ const perfScore = latestRun?.scores[key]?.performance;
       if (!pre.hasAttribute("tabindex")) {
         pre.setAttribute("tabindex", "0");
       }
+    }
+
+    for (const img of document.querySelectorAll<HTMLImageElement>(
+      ZOOMABLE,
+    )) {
+      if (img.closest("a, button")) continue;
+      img.dataset.zoomable = "";
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute(
+        "aria-label",
+        `Expand image${img.alt ? `: ${img.alt}` : ""}`,
+      );
     }
 
     const links = Array.from(
@@ -364,6 +446,98 @@ const perfScore = latestRun?.scores[key]?.performance;
 </script>
 
 <style>
+  :global(img[data-zoomable]) {
+    cursor: zoom-in;
+  }
+  :global(img[data-zoomable]:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  :global(html:has(.lightbox[open])) {
+    overflow: hidden;
+  }
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 56px 8px 16px;
+    border: 0;
+    background: transparent;
+    cursor: zoom-out;
+  }
+  @media (min-width: 768px) {
+    .lightbox {
+      padding: 56px 24px 24px;
+    }
+  }
+  .lightbox[open] {
+    display: grid;
+    place-items: center;
+  }
+  .lightbox::backdrop {
+    background: rgb(0 0 0 / 0.94);
+  }
+  .lightbox img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 80px);
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .lightbox-close {
+    position: fixed;
+    top: 6px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.1);
+    color: var(--fg);
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+  .lightbox-close:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
+  .lightbox-close:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  @media (min-width: 768px) {
+    .lightbox-close {
+      top: 12px;
+      right: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lightbox[open],
+    .lightbox[open]::backdrop {
+      animation: lightbox-in 180ms ease-out;
+    }
+    .lightbox[open] img {
+      animation: lightbox-zoom 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+  @keyframes lightbox-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes lightbox-zoom {
+    from {
+      transform: scale(0.96);
+    }
+  }
+
   .spec-strip {
     --pass: #0cce6b;
     --average: #ffa400;
