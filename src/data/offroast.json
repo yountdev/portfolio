@@ -1,0 +1,62 @@
+{
+  "capturedOn": "2026-12-20",
+  "upNext": {
+    "id": 55,
+    "name": "Alexia Meija",
+    "roaster": "Shoebox",
+    "state": "frozen",
+    "daysRested": 76
+  },
+  "mostRestedOpen": {
+    "id": 13,
+    "name": "Suke Auto",
+    "roaster": "Delicate",
+    "state": "open",
+    "daysRested": 76
+  },
+  "history": {
+    "id": 13,
+    "name": "Suke Auto",
+    "roaster": "Delicate",
+    "state": "open",
+    "daysRested": 76,
+    "daysFrozen": 6,
+    "lastFreeze": {
+      "start": "2026-12-13",
+      "end": "2026-12-19"
+    },
+    "openedOn": "2026-12-19"
+  },
+  "stats": {
+    "totalBags": 76,
+    "onHand": 26,
+    "frozenOnHand": 21,
+    "topRoasters": [
+      "H&S",
+      "Shoebox",
+      "Bean’s Beans"
+    ],
+    "topRoastersBags": 45,
+    "openedCount": 2,
+    "medianRestAtOpen": 59,
+    "finishedCount": 0,
+    "medianDaysToFinish": null
+  },
+  "rewind": {
+    "year": 2026,
+    "persona": "The Clarity Purist",
+    "roaster": "H&S",
+    "headline": "Colombia / Washed, Gesha",
+    "origin": "Colombia",
+    "process": "Washed",
+    "variety": "Gesha",
+    "family": "Floral",
+    "notes": [
+      "Jasmine",
+      "Bergamot",
+      "Black tea",
+      "Hibiscus"
+    ],
+    "bags": 76
+  }
+}

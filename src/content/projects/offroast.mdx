@@ -12,6 +12,12 @@ import Architecture from "../../components/OffRoastArchitecture.astro";
 import Rest from "../../components/OffRoastRest.astro";
 import queue from "../../assets/offroast/mobile.png";
 import history from "../../assets/offroast/history.png";
+import statsShot from "../../assets/offroast/stats.png";
+import rewindCard from "../../assets/offroast/rewind.png";
+import { facts, count, plural, list, longDate, monthYear, lotPhrase, fewOpeningDates } from "../../lib/offroast-facts";
+
+export const { upNext, mostRestedOpen, history: example, stats, rewind } = facts;
+export const skipped = mostRestedOpen && mostRestedOpen.daysRested >= upNext.daysRested ? mostRestedOpen : null;
 
 I buy more specialty coffee than I can drink at once, so most of it waits in a cabinet or the freezer. Off Roast is the app I designed and built to keep track of all of it. It works out how long each bag has really rested and tells me which one to open next.
 
@@ -23,7 +29,7 @@ I buy more specialty coffee than I can drink at once, so most of it waits in a c
   ]}
 />
 
-**[Try the demo, no account needed](https://offroast.app/demo)**, or [read the source on GitHub](https://github.com/yountdev/offroast). The screenshots and numbers below come from the demo's fictional 96-bag collection.
+**[Try the demo, no account needed](https://offroast.app/demo)**, or [read the source on GitHub](https://github.com/yountdev/offroast). The screenshots and numbers below come from my own collection as of {monthYear(facts.capturedOn)}. The demo uses a fictional one.
 
 ## Why not a spreadsheet?
 
@@ -36,13 +42,13 @@ That gave me three requirements:
 3. **Never overwrite a date.** Every opening, freeze and thaw is kept, so I can look back later.
 
 <div class="not-prose my-8 grid grid-cols-2 gap-3 md:gap-6">
-  <Image src={queue} alt="Mobile Queue suggesting Las Flores Sidra with a Thaw button" class="w-full rounded-lg" />
-  <Image src={history} alt="Bag history showing an October 19 opening and an October 31 freeze" class="w-full rounded-lg" />
+  <Image src={queue} alt={`Mobile Queue suggesting ${upNext.name}${upNext.roaster ? ` from ${upNext.roaster}` : ""}, ${upNext.state} at ${upNext.daysRested} days rested`} class="w-full rounded-lg" />
+  <Image src={history} alt={`${example.name} at ${example.daysRested} days rested, with a freeze from ${longDate(example.lastFreeze.start)} to ${longDate(example.lastFreeze.end)}${example.openedOn ? ` and an opening on ${longDate(example.openedOn)}` : ""}`} class="w-full rounded-lg" />
 </div>
 
 On a phone, the Queue puts the suggested bag and its next action at the top, and each bag below it becomes a card. Desktop gets a table with room to compare coffees side by side.
 
-The history on the right is the part the spreadsheet couldn't do. Las Flores Sidra was opened on October 19 and frozen 12 days later. A spreadsheet would only say "frozen." Here both dates are kept, and I can correct either one if I logged it late.
+The history on the right is the part the spreadsheet couldn't do. {example.name} spent {plural(example.daysFrozen, "day")} in the freezer{example.openedOn === example.lastFreeze.end ? `, and I thawed and opened it on ${longDate(example.openedOn)}` : example.openedOn ? `. I thawed it on ${longDate(example.lastFreeze.end)} and opened it on ${longDate(example.openedOn)}` : `, and I thawed it on ${longDate(example.lastFreeze.end)}`}. A spreadsheet would only say "{example.state}." Here every date is kept, the frozen days come off its rest, and I can correct any of them if I logged it late.
 
 ## How does it pick the next bag?
 
@@ -50,7 +56,7 @@ Coffee needs to rest after roasting, but the roast date only tells part of the s
 
 <Rest />
 
-By default, the Up next card suggests the most rested bag that isn't currently open. That's the 60-day Las Flores Sidra in the screenshot: 48 days before I opened it, plus 12 days open before it went into the freezer.
+By default, the Up next card suggests the most rested bag that isn't currently open. In my Queue that's {upNext.name}{upNext.roaster ? ` from ${upNext.roaster}` : ""}, {upNext.state} at {upNext.daysRested} days.{skipped ? ` ${skipped.name} has rested ${skipped.daysRested > upNext.daysRested ? "longer" : "just as long"}, but it’s already open, so it’s skipped.` : ""}
 
 Days rested alone isn't always the right answer, so I added optional rest windows. Each roast level gets a ready and peak range, a roaster can have a longer minimum, and a single bag can override both. With windows on, the ranking changes:
 
@@ -58,25 +64,29 @@ Days rested alone isn't always the right answer, so I added optional rest window
 - Between two sealed bags at peak, the one leaving its window sooner wins.
 - A frozen bag can wait a little longer, because its clock has stopped.
 
-## What does the history show?
+## What do the stats show?
 
 Keeping every date let me ask better questions than how many bags I had left. How long do I actually wait before opening a coffee, and how quickly do I finish it?
 
-![Stats showing typical rest and open times, bags on hand and a breakdown by roaster](../../assets/offroast/stats.png)
+<Image src={statsShot} alt={`Stats for ${stats.totalBags} bags: ${stats.onHand} on hand with ${stats.frozenOnHand} frozen, and a breakdown by roaster led by ${list(stats.topRoasters)}`} class="w-full rounded-lg" />
 
-In the demo collection, the median rest before opening is 20 days and the median time to finish a bag is 14. Those sit next to the breakdown by roaster, which is the comparison I couldn't get out of Notion.
+<p>{fewOpeningDates
+  ? `History only starts when you record it, though. Most of my ${stats.totalBags} bags came over from the spreadsheet, which never kept an opening date, so only ${plural(stats.openedCount, "bag")} ${stats.openedCount === 1 ? "has" : "have"} one so far.${stats.openedCount === 1 ? ` It rested ${stats.medianRestAtOpen} days before I opened it.` : stats.openedCount === 2 ? ` On average they rested ${stats.medianRestAtOpen} days before I opened them.` : stats.openedCount > 2 ? ` Their median rest before opening is ${stats.medianRestAtOpen} days.` : ""}`
+  : `Across my ${stats.totalBags} bags, the median rest before opening is ${stats.medianRestAtOpen} days${stats.medianDaysToFinish !== null ? `, and the median time to finish a bag is ${stats.medianDaysToFinish} days` : ""}.`}</p>
+
+{fewOpeningDates ? "The rest of the page is already useful. " : ""}{count(stats.topRoasters.length).replace(/^./, (c) => c.toUpperCase())} roasters, {list(stats.topRoasters)}, account for {stats.topRoastersBags} of my {stats.totalBags} bags, and {stats.frozenOnHand} of the {stats.onHand} bags I have on hand are in the freezer. That roaster breakdown is the chart I couldn't get out of Notion.
 
 ## What is Rewind?
 
-Rewind is a year in review built from the tasting notes I was already saving. In the demo, peach shows up on 17 bags, more than any other note. Sweet and spice leads in three seasons, but red fruit takes over in summer.
+Rewind is a year in review built from the tasting notes I was already saving. It ends with a tasting card that combines the most common roaster, origin, process, variety and four top notes into one imaginary bag.
 
-![Rewind showing the leading flavor family each season and the most common tasting notes](../../assets/offroast/flavors.png)
+My {rewind.year} bag is {lotPhrase(rewind)}{rewind.roaster ? `, roasted by ${rewind.roaster},` : ""} that tastes like {list(rewind.notes.map((n) => n.toLowerCase()))}. {rewind.family ? `${rewind.family} notes led my year, and the card calls me ${rewind.persona}.` : `The card calls me ${rewind.persona}.`} It's drawn in the browser with Canvas, so I can save it as a PNG or share it straight from my phone.
 
-The tricky part was deciding what to count. A bag labeled strawberry and raspberry should count once for red fruit, not twice. I keep a set of bag IDs for each flavor family, so a detailed label carries the same weight as a short one. Each berry still counts on its own when I rank individual notes.
+<Image src={rewindCard} alt={`My ${rewind.year} Tasting Card: ${rewind.persona}, an imaginary ${rewind.roaster ? `${rewind.roaster} ` : ""}${rewind.headline} with ${list(rewind.notes.map((n) => n.toLowerCase()))} notes${rewind.bags ? `, from ${rewind.bags} bags` : ""}`} class="w-full rounded-lg" />
 
-The last card combines the most common roaster, origin, process, variety and four top notes into one imaginary bag. It's drawn in the browser with Canvas, so I can save it as a PNG or share it straight from my phone.
+{/* The screenshots, rewind.png and src/data/offroast.json come from scripts/offroast-shots. */}
 
-![2026 Tasting Card showing an imaginary Hydrangea Ethiopia washed SL-28 with peach, milk chocolate, black tea and honey notes, plus yearly totals](../../assets/offroast/rewind.png)
+The tricky part was deciding what to count for the flavor spectrum. A bag labeled strawberry and raspberry should count once for red fruit, not twice. I keep a set of bag IDs for each flavor family, so a detailed label carries the same weight as a short one. Each berry still counts on its own when I rank individual notes.
 
 ## How is it built?
 
@@ -104,6 +114,6 @@ A mobile Lighthouse audit of the [public landing page](https://offroast.app/) ru
 
 An iOS app. The Worker already serves a token-authenticated JSON API for it, the domain can share its passkeys with a native app, and push reminders for bags in or past their peak window are built and waiting for the app to exist.
 
-The data will get more interesting too. My own numbers mostly confirm what I already suspected. A full year of rest times should tell me something I don't know yet.
+The data will get more interesting too. Every bag I open adds an opening date, and a full year of them should finally answer how long I really wait before opening a coffee, and how fast I finish it.
 
 **[Try the demo, no account needed](https://offroast.app/demo).** You can also [read the source](https://github.com/yountdev/offroast) or [visit the landing page](https://offroast.app/).

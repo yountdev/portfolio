@@ -1,0 +1,61 @@
+name: Off Roast screenshots
+
+# Recaptures the Off Roast case study screenshots and facts from a local copy of the newest
+# nightly backup, then opens a pull request when anything changed.
+on:
+  schedule:
+    - cron: "41 12 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: offroast-screenshots
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/New_York
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: yountdev/offroast
+          path: offroast
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: offroast/.nvmrc
+          cache: npm
+          cache-dependency-path: offroast/package-lock.json
+
+      - run: npm ci
+        working-directory: offroast
+
+      - name: Capture screenshots and facts
+        env:
+          OFFROAST_DIR: ${{ github.workspace }}/offroast
+          CLOUDFLARE_API_TOKEN: ${{ secrets.OFFROAST_BACKUP_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CHROME: /usr/bin/google-chrome
+        run: scripts/offroast-shots/run.sh
+
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: offroast-screenshots
+          delete-branch: true
+          sign-commits: true
+          add-paths: |
+            src/assets/offroast/*.png
+            src/data/offroast.json
+          commit-message: "chore: refresh Off Roast case study screenshots"
+          title: "chore: refresh Off Roast case study screenshots"
+          body: |
+            New screenshots and facts from the latest nightly Off Roast backup, captured with Off Roast's current `main`.
+
+            The Files tab shows each image side by side, and `src/data/offroast.json` holds the numbers the case study quotes.
