@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { twoDigits } from "../lib/projects";
+import Icon from "./Icon.astro";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -63,12 +64,12 @@ const num = twoDigits(index + 1);
         {tags.join(" / ")}
       </span>
       <span class="card-cta">
-        Case study{" "}
+        Case study
         <span
           aria-hidden="true"
           class="inline-block motion-safe:transition-transform duration-200 motion-safe:group-hover:translate-x-1"
         >
-          &rarr;
+          <Icon name="arrow-right" />
         </span>
       </span>
     </div>
@@ -196,6 +197,9 @@ const num = twoDigits(index + 1);
   }
   .card-cta {
     flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
     font:
       500 13px/1.2 ui-monospace,
       SFMono-Regular,

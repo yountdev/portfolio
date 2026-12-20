@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Terrain from "../components/Terrain.astro";
 import Main from "../layouts/Main.astro";
@@ -87,7 +88,7 @@ const toolGroups = [
         style="--d: 190ms"
       >
         <a class="action" href="#work">
-          Explore work <span aria-hidden="true">↓</span>
+          Explore work <Icon name="arrow-down" />
         </a>
         <a
           class="link min-h-[44px]"
@@ -95,7 +96,7 @@ const toolGroups = [
           target="_blank"
           rel="noopener noreferrer"
         >
-          GitHub <span aria-hidden="true">↗</span>
+          GitHub <Icon name="arrow-up-right" />
         </a>
       </div>
     </div>
@@ -296,12 +297,18 @@ const toolGroups = [
               <span class="flow-title">Deploy / 1st</span>
               <span class="flow-sub">of each month</span>
             </div>
-            <span class="flow-arrow"></span>
+            <span class="flow-arrow" aria-hidden="true">
+              <span class="flow-arrow-v"><Icon name="arrow-down" /></span>
+              <span class="flow-arrow-h"><Icon name="arrow-right" /></span>
+            </span>
             <div class="flow-node">
               <span class="flow-title">Mobile Lighthouse</span>
               <span class="flow-sub">median of 3 on outlier</span>
             </div>
-            <span class="flow-arrow is-accent"></span>
+            <span class="flow-arrow is-accent" aria-hidden="true">
+              <span class="flow-arrow-v"><Icon name="arrow-down" /></span>
+              <span class="flow-arrow-h"><Icon name="arrow-right" /></span>
+            </span>
             <div class="flow-node is-output">
               <span class="flow-title">history.json</span>
               <span class="flow-sub">live case study gauges</span>
@@ -326,7 +333,7 @@ const toolGroups = [
         </p>
         <div class="note-footer">
           <a class="link min-h-[44px]" href="/performance">
-            See live scores <span aria-hidden="true">→</span>
+            See live scores <Icon name="arrow-right" />
           </a>
         </div>
       </article>
@@ -341,12 +348,18 @@ const toolGroups = [
               <span class="flow-title">2× daily / deploy</span>
               <span class="flow-sub">cron + post-deploy</span>
             </div>
-            <span class="flow-arrow"></span>
+            <span class="flow-arrow" aria-hidden="true">
+              <span class="flow-arrow-v"><Icon name="arrow-down" /></span>
+              <span class="flow-arrow-h"><Icon name="arrow-right" /></span>
+            </span>
             <div class="flow-node">
               <span class="flow-title">HTTPS + TLS probe</span>
               <span class="flow-sub">retry on error, cert check</span>
             </div>
-            <span class="flow-arrow is-accent"></span>
+            <span class="flow-arrow is-accent" aria-hidden="true">
+              <span class="flow-arrow-v"><Icon name="arrow-down" /></span>
+              <span class="flow-arrow-h"><Icon name="arrow-right" /></span>
+            </span>
             <div class="flow-node is-output">
               <span class="flow-title">history.json</span>
               <span class="flow-sub">uptime &amp; cert expiry</span>
@@ -372,7 +385,7 @@ const toolGroups = [
         </p>
         <div class="note-footer">
           <a class="link min-h-[44px]" href="/status">
-            See live status <span aria-hidden="true">→</span>
+            See live status <Icon name="arrow-right" />
           </a>
         </div>
       </article>
@@ -772,8 +785,12 @@ const toolGroups = [
     font-size: 12px;
     line-height: 1;
   }
-  .flow-arrow::before {
-    content: "↓";
+  .flow-arrow-v,
+  .flow-arrow-h {
+    display: inline-flex;
+  }
+  .flow-arrow-h {
+    display: none;
   }
   .flow-arrow.is-accent {
     color: var(--accent);
@@ -830,8 +847,11 @@ const toolGroups = [
       gap: 8px;
       align-items: stretch;
     }
-    .flow-arrow::before {
-      content: "→";
+    .flow-arrow-v {
+      display: none;
+    }
+    .flow-arrow-h {
+      display: inline-flex;
     }
   }
   .note-card h3 {
