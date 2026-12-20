@@ -52,6 +52,12 @@ if ! curl -sf -o /dev/null "http://localhost:$port/"; then
   exit 1
 fi
 
+if [ -n "${SERVE_ONLY:-}" ]; then
+  echo "Serving Off Roast on a copy of the backup at http://localhost:$port/ (Ctrl+C stops it and deletes the copy)"
+  wait "$server_pid"
+  exit 0
+fi
+
 BASE="http://localhost:$port" TOKEN="$token" SCRATCH="$work" \
   OUT_DIR="$root/src/assets/offroast" FACTS="$root/src/data/offroast.json" \
   node "$here/capture.mjs"

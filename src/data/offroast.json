@@ -7,6 +7,11 @@
     "state": "frozen",
     "daysRested": 76
   },
+  "board": {
+    "from": "frozen",
+    "to": "sealed",
+    "action": "Thaw"
+  },
   "mostRestedOpen": {
     "id": 13,
     "name": "Suke Auto",
@@ -37,6 +42,22 @@
       "Bean’s Beans"
     ],
     "topRoastersBags": 45,
+    "origin": {
+      "name": "Colombia",
+      "bags": 17
+    },
+    "process": {
+      "name": "Washed",
+      "bags": 64
+    },
+    "variety": {
+      "name": "Gesha",
+      "bags": 11
+    },
+    "family": {
+      "name": "Floral",
+      "bags": 42
+    },
     "openedCount": 2,
     "medianRestAtOpen": 59,
     "finishedCount": 0,

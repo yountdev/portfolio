@@ -1,15 +1,16 @@
 // Captures the Off Roast case study screenshots and the facts its text quotes, from a local
 // Off Roast server signed in through the dev bypass. Run by run.sh, which sets the env below.
 import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const { BASE, TOKEN, OUT_DIR, FACTS, SCRATCH } = process.env;
+const { BASE, TOKEN, OUT_DIR, FACTS, SCRATCH, OFFROAST_DIR } = process.env;
 for (const [name, value] of Object.entries({
   BASE,
   TOKEN,
   OUT_DIR,
   FACTS,
+  OFFROAST_DIR,
   SCRATCH,
 })) {
   if (!value) throw new Error(`${name} is not set`);
@@ -24,6 +25,7 @@ const CHROME =
   ].find(existsSync);
 if (!CHROME) throw new Error("No Chrome found. Set CHROME.");
 
+const LANDING_URL = process.env.LANDING_URL ?? "https://offroast.app/";
 const DESKTOP = { width: 1440, height: 960, mobile: false };
 const PHONE = { width: 390, height: 844, mobile: true };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -89,12 +91,17 @@ async function launch() {
     });
 
   await send("Page.enable");
-  await send("Emulation.setEmulatedMedia", {
-    features: [
-      { name: "prefers-color-scheme", value: "light" },
-      { name: "prefers-reduced-motion", value: "reduce" },
-    ],
-  });
+  const media = (reducedMotion) =>
+    send("Emulation.setEmulatedMedia", {
+      features: [
+        { name: "prefers-color-scheme", value: "light" },
+        {
+          name: "prefers-reduced-motion",
+          value: reducedMotion ? "reduce" : "no-preference",
+        },
+      ],
+    });
+  await media(true);
 
   async function evaluate(expression) {
     const { result, exceptionDetails } = await send("Runtime.evaluate", {
@@ -111,7 +118,12 @@ async function launch() {
 
   return {
     evaluate,
-    async open(path, { width, height, mobile }) {
+    media,
+    async open(
+      path,
+      { width, height, mobile },
+      { public: isPublic = false } = {},
+    ) {
       await send("Emulation.setDeviceMetricsOverride", {
         width,
         height,
@@ -119,7 +131,9 @@ async function launch() {
         mobile,
       });
       await send("Emulation.setTouchEmulationEnabled", { enabled: mobile });
-      await send("Page.navigate", { url: `${BASE}${path}` });
+      await send("Page.navigate", {
+        url: isPublic ? path : `${BASE}${path}`,
+      });
       for (let i = 0; i < 100; i++) {
         await sleep(100);
         if ((await evaluate("document.readyState")) === "complete") break;
@@ -127,9 +141,10 @@ async function launch() {
       await evaluate("document.fonts.ready.then(() => true)");
       await sleep(800);
       if (
-        await evaluate(
+        !isPublic &&
+        (await evaluate(
           `!!document.querySelector('a[href="/login"], a[href^="/login?"]')`,
-        )
+        ))
       ) {
         fail(`${path} is signed out`);
       }
@@ -142,6 +157,31 @@ async function launch() {
         fail(`${file} looks blank (${bytes.length} bytes)`);
       writeFileSync(join(OUT_DIR, file), bytes);
       console.log(`Saved ${file}`);
+    },
+    async mouse(type, x, y) {
+      await send("Input.dispatchMouseEvent", {
+        type,
+        x,
+        y,
+        button: "left",
+        buttons: type === "mousePressed" || type === "mouseMoved" ? 1 : 0,
+        clickCount: 1,
+        pointerType: "mouse",
+      });
+    },
+    async escape() {
+      await send("Input.dispatchKeyEvent", {
+        type: "keyDown",
+        key: "Escape",
+        code: "Escape",
+        windowsVirtualKeyCode: 27,
+      });
+      await send("Input.dispatchKeyEvent", {
+        type: "keyUp",
+        key: "Escape",
+        code: "Escape",
+        windowsVirtualKeyCode: 27,
+      });
     },
     close() {
       ws.close();
@@ -176,10 +216,86 @@ try {
   );
   const upNext = bags.find((b) => b.id === upNextId);
   if (!upNext) fail("the Queue has no Up next bag");
-  await browser.shoot("case-study.png");
+  await browser.shoot("queue.png");
 
   await browser.open("/", PHONE);
   await browser.shoot("mobile.png");
+
+  // The public landing page, for the homepage card and the case study hero.
+  await browser.open(
+    LANDING_URL,
+    { width: 1440, height: 900, mobile: false },
+    { public: true },
+  );
+  await browser.shoot("landing.png");
+
+  // Picks up the Up next bag and holds it over the column it would move to, then cancels
+  // with Escape. Nothing is dropped, and this only ever runs against the local copy.
+  const dragTo = { frozen: "sealed", sealed: "open" }[upNext.state];
+  if (!dragTo) fail(`no Board move to show for a ${upNext.state} Up next bag`);
+  // The drag tilt follows pointer speed and is off under reduced motion.
+  await browser.media(false);
+  await browser.open("/board", DESKTOP);
+  const path = await browser.evaluate(`(() => {
+    const card = document.querySelector('[data-board-card] a[href="/bags/${upNext.id}"]')?.closest("[data-board-card]");
+    const column = document.querySelector('[data-board-column="${dragTo}"]');
+    if (!card || !column) return null;
+    const from = card.getBoundingClientRect();
+    const to = column.getBoundingClientRect();
+    const x = from.left + from.width * 0.75;
+    const y = from.top + 22;
+    return { x, y, tx: to.left + to.width * 0.5 + 60, ty: to.top + 170 };
+  })()`);
+  if (!path)
+    fail(`the Board has no card for bag ${upNext.id} or no ${dragTo} column`);
+  await browser.mouse("mouseMoved", path.x, path.y);
+  await browser.mouse("mousePressed", path.x, path.y);
+  // Lift the card, settle over the target so the drop slot opens, then swing back in at
+  // speed so the card tilts, and freeze the page's animation loop on that frame.
+  const lead = { x: path.tx + 100, y: path.ty };
+  for (let step = 1; step <= 20; step++) {
+    const k = step / 20;
+    await browser.mouse(
+      "mouseMoved",
+      path.x + (lead.x - path.x) * k,
+      path.y + (lead.y - path.y) * k,
+    );
+    await sleep(20);
+  }
+  await sleep(400);
+  for (let step = 1; step <= 8; step++) {
+    await browser.mouse("mouseMoved", lead.x - (100 * step) / 8, lead.y);
+    await sleep(16);
+  }
+  const drag = await browser.evaluate(`(() => {
+    window.__raf = window.requestAnimationFrame;
+    window.requestAnimationFrame = () => 0;
+    if (!document.body.classList.contains("board-is-dragging")) return null;
+    const tilt = Number(document.querySelector(".board-drag-ghost")?.style.transform.match(/rotate\\((-?[\\d.]+)deg\\)/)?.[1] ?? 0);
+    return { action: document.querySelector(".board-drop-slot")?.textContent.trim() || null, tilt };
+  })()`);
+  const dropAction = drag?.action;
+  const restore = () =>
+    browser.evaluate("window.requestAnimationFrame = window.__raf; true");
+  if (!dropAction) {
+    await restore();
+    await browser.escape();
+    fail("the Board drag didn't start");
+  }
+  if (Math.abs(drag.tilt) < 1)
+    console.warn(`The drag tilt was only ${drag.tilt}°`);
+  await browser.shoot("board.png");
+  await restore();
+  await browser.escape();
+  await sleep(600);
+  await browser.media(true);
+  if (
+    await browser.evaluate(
+      `document.body.classList.contains("board-is-dragging")`,
+    )
+  ) {
+    fail("the Board drag didn't cancel");
+  }
 
   const thawed = (bag) =>
     bag.freezes.some((f) => f.ended_on && f.mode !== "doses");
@@ -208,7 +324,17 @@ try {
   if (!framed) fail(`bag ${historyBag.id} has no History card`);
   await browser.shoot("history.png");
 
+  // The Coffees and Flavors sections, which have the most to look at. Spending stays out.
   await browser.open("/stats", DESKTOP);
+  const statsFramed = await browser.evaluate(`(() => {
+    const heading = [...document.querySelectorAll("h2")].find((h) => h.textContent.trim() === "Coffees");
+    if (!heading) return false;
+    const header = document.querySelector("[data-site-header]");
+    const sticky = header && ["sticky", "fixed"].includes(getComputedStyle(header).position) ? header.offsetHeight : 0;
+    scrollTo(0, heading.getBoundingClientRect().top + scrollY - sticky - 32);
+    return true;
+  })()`);
+  if (!statsFramed) fail("the Stats page has no Coffees section");
   await browser.shoot("stats.png");
 
   await browser.open(`/rewind?year=${rewindYear}&slide=keepsake`, DESKTOP);
@@ -282,9 +408,54 @@ try {
     .sort((a, b) => b.total - a.total)
     .slice(0, 3);
 
+  // Counted the way the Stats page counts: every bag, and a bag with two processes, varieties
+  // or notes in a family counts once for each.
+  const leader = (names) => {
+    const counts = new Map();
+    for (const name of names) counts.set(name, (counts.get(name) ?? 0) + 1);
+    const [name, count] = [...counts].sort((a, b) => b[1] - a[1])[0] ?? [];
+    return name ? { name, bags: count } : null;
+  };
+  const familyLabels = Object.fromEntries(
+    [
+      ...(readFileSync(join(OFFROAST_DIR, "src/lib/ui.ts"), "utf8")
+        .match(/FAMILY_LABEL[^{]*{([^}]*)}/)?.[1]
+        .matchAll(/(\w+):\s*"([^"]+)"/g) ?? []),
+    ].map((m) => [m[1], m[2]]),
+  );
+  if (!Object.keys(familyLabels).length)
+    fail("couldn't read Off Roast's flavor family labels");
+  const topFamily = leader(
+    bags.flatMap((b) => [
+      ...new Set(b.tasting_notes.map((n) => n.family).filter(Boolean)),
+    ]),
+  );
+  const coffees = {
+    origin: leader(bags.map((b) => b.origin?.name).filter(Boolean)),
+    process: leader(
+      bags.flatMap((b) => [...new Set(b.processing.map((p) => p.name))]),
+    ),
+    variety: leader(
+      bags.flatMap((b) => [...new Set(b.varietals.map((v) => v.name))]),
+    ),
+    family: topFamily
+      ? {
+          name:
+            familyLabels[topFamily.name] ??
+            fail(`no label for the ${topFamily.name} family`),
+          bags: topFamily.bags,
+        }
+      : null,
+  };
+  if (Object.values(coffees).some((v) => !v))
+    fail(
+      "couldn't work out the top origin, process, variety and flavor family",
+    );
+
   facts = {
     capturedOn: today,
     upNext: bagSummary(upNext),
+    board: { from: upNext.state, to: dragTo, action: dropAction },
     mostRestedOpen: mostRestedOpen ? bagSummary(mostRestedOpen) : null,
     history: {
       ...bagSummary(historyBag),
@@ -298,6 +469,7 @@ try {
       frozenOnHand: onHand.filter((b) => b.state === "frozen").length,
       topRoasters: topRoasters.map((r) => r.name),
       topRoastersBags: topRoasters.reduce((sum, r) => sum + r.total, 0),
+      ...coffees,
       openedCount: opened.length,
       medianRestAtOpen: median(opened),
       finishedCount: finished.length,

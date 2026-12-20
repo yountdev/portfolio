@@ -13,10 +13,13 @@ import Rest from "../../components/OffRoastRest.astro";
 import queue from "../../assets/offroast/mobile.png";
 import history from "../../assets/offroast/history.png";
 import statsShot from "../../assets/offroast/stats.png";
+import queueDesktop from "../../assets/offroast/queue.png";
+import boardShot from "../../assets/offroast/board.png";
 import rewindCard from "../../assets/offroast/rewind.png";
 import { facts, count, plural, list, longDate, monthYear, lotPhrase, fewOpeningDates } from "../../lib/offroast-facts";
 
-export const { upNext, mostRestedOpen, history: example, stats, rewind } = facts;
+export const { upNext, board, mostRestedOpen, history: example, stats, rewind } = facts;
+export const title = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const skipped = mostRestedOpen && mostRestedOpen.daysRested >= upNext.daysRested ? mostRestedOpen : null;
 
 I buy more specialty coffee than I can drink at once, so most of it waits in a cabinet or the freezer. Off Roast is the app I designed and built to keep track of all of it. It works out how long each bag has really rested and tells me which one to open next.
@@ -42,8 +45,8 @@ That gave me three requirements:
 3. **Never overwrite a date.** Every opening, freeze and thaw is kept, so I can look back later.
 
 <div class="not-prose my-8 grid grid-cols-2 gap-3 md:gap-6">
-  <Image src={queue} alt={`Mobile Queue suggesting ${upNext.name}${upNext.roaster ? ` from ${upNext.roaster}` : ""}, ${upNext.state} at ${upNext.daysRested} days rested`} class="w-full rounded-lg" />
-  <Image src={history} alt={`${example.name} at ${example.daysRested} days rested, with a freeze from ${longDate(example.lastFreeze.start)} to ${longDate(example.lastFreeze.end)}${example.openedOn ? ` and an opening on ${longDate(example.openedOn)}` : ""}`} class="w-full rounded-lg" />
+  <Image src={queue} alt={`Mobile Queue suggesting ${upNext.name}${upNext.roaster ? ` from ${upNext.roaster}` : ""}, ${upNext.state} at ${upNext.daysRested} days rested`} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 320px, 45vw" class="w-full rounded-lg" />
+  <Image src={history} alt={`${example.name} at ${example.daysRested} days rested, with a freeze from ${longDate(example.lastFreeze.start)} to ${longDate(example.lastFreeze.end)}${example.openedOn ? ` and an opening on ${longDate(example.openedOn)}` : ""}`} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 320px, 45vw" class="w-full rounded-lg" />
 </div>
 
 On a phone, the Queue puts the suggested bag and its next action at the top, and each bag below it becomes a card. Desktop gets a table with room to compare coffees side by side.
@@ -58,6 +61,12 @@ Coffee needs to rest after roasting, but the roast date only tells part of the s
 
 By default, the Up next card suggests the most rested bag that isn't currently open. In my Queue that's {upNext.name}{upNext.roaster ? ` from ${upNext.roaster}` : ""}, {upNext.state} at {upNext.daysRested} days.{skipped ? ` ${skipped.name} has rested ${skipped.daysRested > upNext.daysRested ? "longer" : "just as long"}, but it’s already open, so it’s skipped.` : ""}
 
+<Image src={queueDesktop} alt={`Desktop Queue with ${upNext.name} as Up next, ${upNext.daysRested} days rested, above a table of every bag on hand`} widths={[700, 1400, 2000]} sizes="(min-width: 1024px) 660px, 100vw" class="w-full rounded-lg" />
+
+Acting on the pick takes one drag. The Board lays every bag out in columns by state, and picking one up shows what letting go will do. Here I’m holding {upNext.name} over {title(board.to)}, which offers “{board.action}.” A dock at the top takes a bag straight to Empty.
+
+<Image src={boardShot} alt={`Board mid-drag: ${upNext.name} lifted out of ${title(board.from)} and held over ${title(board.to)}, which shows a “${board.action}” drop slot`} widths={[700, 1400, 2000]} sizes="(min-width: 1024px) 660px, 100vw" class="w-full rounded-lg" />
+
 Days rested alone isn't always the right answer, so I added optional rest windows. Each roast level gets a ready and peak range, a roaster can have a longer minimum, and a single bag can override both. With windows on, the ranking changes:
 
 - A sealed bag that's past its peak comes first.
@@ -68,13 +77,13 @@ Days rested alone isn't always the right answer, so I added optional rest window
 
 Keeping every date let me ask better questions than how many bags I had left. How long do I actually wait before opening a coffee, and how quickly do I finish it?
 
-<Image src={statsShot} alt={`Stats for ${stats.totalBags} bags: ${stats.onHand} on hand with ${stats.frozenOnHand} frozen, and a breakdown by roaster led by ${list(stats.topRoasters)}`} class="w-full rounded-lg" />
+<Image src={statsShot} alt={`Stats for ${stats.totalBags} bags: origins led by ${stats.origin.name}, processes led by ${stats.process.name}, varieties led by ${stats.variety.name} and flavor families led by ${stats.family.name}`} widths={[700, 1400, 2000]} sizes="(min-width: 1024px) 660px, 100vw" class="w-full rounded-lg" />
 
 <p>{fewOpeningDates
   ? `History only starts when you record it, though. Most of my ${stats.totalBags} bags came over from the spreadsheet, which never kept an opening date, so only ${plural(stats.openedCount, "bag")} ${stats.openedCount === 1 ? "has" : "have"} one so far.${stats.openedCount === 1 ? ` It rested ${stats.medianRestAtOpen} days before I opened it.` : stats.openedCount === 2 ? ` On average they rested ${stats.medianRestAtOpen} days before I opened them.` : stats.openedCount > 2 ? ` Their median rest before opening is ${stats.medianRestAtOpen} days.` : ""}`
   : `Across my ${stats.totalBags} bags, the median rest before opening is ${stats.medianRestAtOpen} days${stats.medianDaysToFinish !== null ? `, and the median time to finish a bag is ${stats.medianDaysToFinish} days` : ""}.`}</p>
 
-{fewOpeningDates ? "The rest of the page is already useful. " : ""}{count(stats.topRoasters.length).replace(/^./, (c) => c.toUpperCase())} roasters, {list(stats.topRoasters)}, account for {stats.topRoastersBags} of my {stats.totalBags} bags, and {stats.frozenOnHand} of the {stats.onHand} bags I have on hand are in the freezer. That roaster breakdown is the chart I couldn't get out of Notion.
+{fewOpeningDates ? "The rest of the page is already useful. " : ""}{stats.process.name} coffees make up {stats.process.bags} of my {stats.totalBags} bags. {stats.origin.name} leads the origins with {stats.origin.bags}, {stats.variety.name} is the variety I buy most, and {stats.family.name.toLowerCase()} notes show up on {stats.family.bags} bags, more than any other family. {count(stats.topRoasters.length).replace(/^./, (c) => c.toUpperCase())} roasters, {list(stats.topRoasters)}, account for {stats.topRoastersBags} of them. None of that was a chart I could get out of Notion.
 
 ## What is Rewind?
 
@@ -82,7 +91,7 @@ Rewind is a year in review built from the tasting notes I was already saving. It
 
 My {rewind.year} bag is {lotPhrase(rewind)}{rewind.roaster ? `, roasted by ${rewind.roaster},` : ""} that tastes like {list(rewind.notes.map((n) => n.toLowerCase()))}. {rewind.family ? `${rewind.family} notes led my year, and the card calls me ${rewind.persona}.` : `The card calls me ${rewind.persona}.`} It's drawn in the browser with Canvas, so I can save it as a PNG or share it straight from my phone.
 
-<Image src={rewindCard} alt={`My ${rewind.year} Tasting Card: ${rewind.persona}, an imaginary ${rewind.roaster ? `${rewind.roaster} ` : ""}${rewind.headline} with ${list(rewind.notes.map((n) => n.toLowerCase()))} notes${rewind.bags ? `, from ${rewind.bags} bags` : ""}`} class="w-full rounded-lg" />
+<Image src={rewindCard} alt={`My ${rewind.year} Tasting Card: ${rewind.persona}, an imaginary ${rewind.roaster ? `${rewind.roaster} ` : ""}${rewind.headline} with ${list(rewind.notes.map((n) => n.toLowerCase()))} notes${rewind.bags ? `, from ${rewind.bags} bags` : ""}`} widths={[700, 1400, 2000]} sizes="(min-width: 1024px) 660px, 100vw" class="w-full rounded-lg" />
 
 {/* The screenshots, rewind.png and src/data/offroast.json come from scripts/offroast-shots. */}
 

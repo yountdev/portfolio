@@ -156,7 +156,8 @@ const perfScore = latestRun?.scores[key]?.performance;
     >
       <Image
         src={cover}
-        width="1600"
+        widths={[800, 1400, 2000, 2880]}
+        sizes="(min-width: 1480px) 1480px, 100vw"
         loading="eager"
         fetchpriority="high"
         alt={`Screenshot of ${entry.data.title}`}
@@ -228,7 +229,8 @@ const perfScore = latestRun?.scores[key]?.performance;
                 <Image
                   src={next.entry.data.cover}
                   alt={`${next.entry.data.title} website screenshot`}
-                  width={640}
+                  widths={[400, 700, 1000]}
+                  sizes="(min-width: 1024px) 360px, 100vw"
                   loading="lazy"
                   class="w-full aspect-[16/10] object-cover object-top"
                 />

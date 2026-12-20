@@ -40,7 +40,8 @@ const num = twoDigits(index + 1);
       <Image
         src={cover}
         alt={`${title} website screenshot`}
-        width={featured ? 1200 : 900}
+        widths={[600, 900, 1300, 1800]}
+        sizes="(min-width: 1024px) 60vw, 100vw"
         loading={featured ? "eager" : "lazy"}
         fetchpriority={featured ? "high" : undefined}
         class="w-full aspect-[16/10] object-cover object-top"
