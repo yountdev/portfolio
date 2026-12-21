@@ -1,0 +1,653 @@
+[
+  {
+    "sha": "16ebe1ad61c1d962dba4c209dfb3534ec8c3e41d",
+    "date": "2026-12-15T21:03:32.849Z",
+    "event": "push",
+    "scores": {
+      "yount.dev/": {
+        "performance": 68,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "yount.dev/projects/hernandovotes/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "performance": 89,
+        "accessibility": 83,
+        "best-practices": 100,
+        "seo": 92
+      },
+      "yount.dev/projects/kingofhearts/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "king-of-hearts.vercel.app/": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "yount.dev/projects/lotlegends/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lotlegends.us/": {
+        "performance": 67,
+        "accessibility": 96,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "yount.dev/projects/photography/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "alysonnicole.photography/": {
+        "performance": 74,
+        "accessibility": 78,
+        "best-practices": 100,
+        "seo": 82
+      },
+      "yount.dev/projects/poolsbytrinity/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pools-by-trinity.vercel.app/": {
+        "performance": 97,
+        "accessibility": 76,
+        "best-practices": 100,
+        "seo": 91
+      }
+    },
+    "retested": []
+  },
+  {
+    "sha": "0b1576a51ae23ae38dd909471c0c0fccf0a235e6",
+    "date": "2026-12-15T21:09:00.114Z",
+    "event": "push",
+    "scores": {
+      "yount.dev/": {
+        "performance": 45,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "yount.dev/projects/hernandovotes/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "performance": 98,
+        "accessibility": 83,
+        "best-practices": 100,
+        "seo": 92
+      },
+      "yount.dev/projects/kingofhearts/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "king-of-hearts.vercel.app/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "yount.dev/projects/lotlegends/": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lotlegends.us/": {
+        "performance": 86,
+        "accessibility": 96,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "yount.dev/projects/photography/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "alysonnicole.photography/": {
+        "performance": 75,
+        "accessibility": 78,
+        "best-practices": 100,
+        "seo": 82
+      },
+      "yount.dev/projects/poolsbytrinity/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pools-by-trinity.vercel.app/": {
+        "performance": 98,
+        "accessibility": 76,
+        "best-practices": 100,
+        "seo": 91
+      }
+    },
+    "retested": []
+  },
+  {
+    "sha": "74ce728b2df9af8f471200534ac1b384ebb70fa9",
+    "date": "2026-12-16T20:25:44.504Z",
+    "event": "push",
+    "scores": {
+      "yount.dev/": {
+        "performance": 71,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "yount.dev/projects/hernandovotes/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "performance": 88,
+        "accessibility": 83,
+        "best-practices": 100,
+        "seo": 92
+      },
+      "yount.dev/projects/kingofhearts/": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "king-of-hearts.vercel.app/": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "yount.dev/projects/lotlegends/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lotlegends.us/": {
+        "performance": 100,
+        "accessibility": 96,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "yount.dev/projects/photography/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "alysonnicole.photography/": {
+        "performance": 71,
+        "accessibility": 78,
+        "best-practices": 100,
+        "seo": 82
+      },
+      "yount.dev/projects/poolsbytrinity/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pools-by-trinity.vercel.app/": {
+        "performance": 98,
+        "accessibility": 76,
+        "best-practices": 100,
+        "seo": 91
+      }
+    },
+    "retested": []
+  },
+  {
+    "sha": "299930122a7b419f45d19a39df1615d9318d8cfa",
+    "date": "2026-12-19T01:43:51.333Z",
+    "event": "push",
+    "scores": {
+      "yount.dev/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "yount.dev/projects/hernandovotes/": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "performance": 89,
+        "accessibility": 83,
+        "best-practices": 100,
+        "seo": 92
+      },
+      "yount.dev/projects/kingofhearts/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "king-of-hearts.vercel.app/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "yount.dev/projects/lotlegends/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lotlegends.us/": {
+        "performance": 88,
+        "accessibility": 96,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "yount.dev/projects/photography/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "alysonnicole.photography/": {
+        "performance": 73,
+        "accessibility": 78,
+        "best-practices": 100,
+        "seo": 82
+      },
+      "yount.dev/projects/poolsbytrinity/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pools-by-trinity.vercel.app/": {
+        "performance": 97,
+        "accessibility": 76,
+        "best-practices": 100,
+        "seo": 91
+      }
+    },
+    "retested": [
+      "yount.dev/",
+      "alysonnicole.photography/"
+    ]
+  },
+  {
+    "sha": "6f7e2b5fc15076862935daf484556e3ba6bf191a",
+    "date": "2026-12-20T23:51:34.578Z",
+    "event": "push",
+    "scores": {
+      "yount.dev/": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 1285,
+          "cls": 0,
+          "tbt": 19
+        }
+      },
+      "yount.dev/projects/hernandovotes/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 995,
+          "cls": 0,
+          "tbt": 0
+        }
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "performance": 88,
+        "accessibility": 83,
+        "best-practices": 100,
+        "seo": 92,
+        "metrics": {
+          "lcp": 2090,
+          "cls": 0.193,
+          "tbt": 2
+        }
+      },
+      "yount.dev/projects/kingofhearts/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 1045,
+          "cls": 0,
+          "tbt": 1
+        }
+      },
+      "king-of-hearts.vercel.app/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100,
+        "metrics": {
+          "lcp": 1104,
+          "cls": 0,
+          "tbt": 0
+        }
+      },
+      "yount.dev/projects/lotlegends/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 1037,
+          "cls": 0,
+          "tbt": 0
+        }
+      },
+      "lotlegends.us/": {
+        "performance": 86,
+        "accessibility": 96,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 3202,
+          "cls": 0,
+          "tbt": 121
+        }
+      },
+      "yount.dev/projects/offroast/": {
+        "performance": 98,
+        "accessibility": 97,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 1823,
+          "cls": 0,
+          "tbt": 0
+        }
+      },
+      "offroast.app/": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 2951,
+          "cls": 0,
+          "tbt": 0
+        }
+      },
+      "offroast.app/demo": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 988,
+          "cls": 0,
+          "tbt": 199
+        }
+      },
+      "yount.dev/projects/photography/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 1038,
+          "cls": 0,
+          "tbt": 0
+        }
+      },
+      "alysonnicole.photography/": {
+        "performance": 75,
+        "accessibility": 78,
+        "best-practices": 100,
+        "seo": 82,
+        "metrics": {
+          "lcp": 10612,
+          "cls": 0,
+          "tbt": 22
+        }
+      },
+      "yount.dev/projects/poolsbytrinity/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 985,
+          "cls": 0,
+          "tbt": 0
+        }
+      },
+      "pools-by-trinity.vercel.app/": {
+        "performance": 97,
+        "accessibility": 76,
+        "best-practices": 100,
+        "seo": 91,
+        "metrics": {
+          "lcp": 2087,
+          "cls": 0,
+          "tbt": 0
+        }
+      }
+    },
+    "retested": [
+      "yount.dev/"
+    ]
+  },
+  {
+    "sha": "3de896216e77a290e17808274836bffe8ff6119a",
+    "date": "2026-12-21T00:27:01.867Z",
+    "event": "push",
+    "scores": {
+      "yount.dev/": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 1064,
+          "cls": 0,
+          "tbt": 5
+        }
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "performance": 97,
+        "accessibility": 83,
+        "best-practices": 100,
+        "seo": 92,
+        "metrics": {
+          "lcp": 1981,
+          "cls": 0.022,
+          "tbt": 0
+        }
+      },
+      "king-of-hearts.vercel.app/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100,
+        "metrics": {
+          "lcp": 1029,
+          "cls": 0.002,
+          "tbt": 0
+        }
+      },
+      "lotlegends.us/": {
+        "performance": 88,
+        "accessibility": 96,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 3072,
+          "cls": 0,
+          "tbt": 30
+        }
+      },
+      "offroast.app/": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 2950,
+          "cls": 0,
+          "tbt": 0
+        }
+      },
+      "offroast.app/demo": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 1004,
+          "cls": 0,
+          "tbt": 197
+        }
+      },
+      "alysonnicole.photography/": {
+        "performance": 75,
+        "accessibility": 78,
+        "best-practices": 100,
+        "seo": 82,
+        "metrics": {
+          "lcp": 8653,
+          "cls": 0,
+          "tbt": 12
+        }
+      },
+      "pools-by-trinity.vercel.app/": {
+        "performance": 98,
+        "accessibility": 76,
+        "best-practices": 100,
+        "seo": 91,
+        "metrics": {
+          "lcp": 1829,
+          "cls": 0.005,
+          "tbt": 0
+        }
+      }
+    },
+    "retested": [
+      "yount.dev/",
+      "hcsoe-newsletter-project.vercel.app/",
+      "alysonnicole.photography/"
+    ]
+  },
+  {
+    "sha": "27cdbad578beb809df049a422d228e087791aeb9",
+    "date": "2026-12-21T01:33:30.165Z",
+    "event": "push",
+    "scores": {
+      "yount.dev/": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 1029,
+          "cls": 0,
+          "tbt": 16
+        }
+      },
+      "lotlegends.us/": {
+        "performance": 100,
+        "accessibility": 96,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 774,
+          "cls": 0,
+          "tbt": 76
+        }
+      },
+      "offroast.app/": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 2891,
+          "cls": 0,
+          "tbt": 0
+        }
+      },
+      "offroast.app/demo": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 939,
+          "cls": 0,
+          "tbt": 190
+        }
+      },
+      "alysonnicole.photography/": {
+        "performance": 74,
+        "accessibility": 78,
+        "best-practices": 100,
+        "seo": 82,
+        "metrics": {
+          "lcp": 10481,
+          "cls": 0,
+          "tbt": 108
+        }
+      },
+      "threadshot.app/": {
+        "performance": 91,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "metrics": {
+          "lcp": 1909,
+          "cls": 0.173,
+          "tbt": 2
+        }
+      },
+      "threadshot.app/generate?sample=x": {
+        "performance": 79,
+        "accessibility": 96,
+        "best-practices": 100,
+        "seo": 69,
+        "metrics": {
+          "lcp": 3537,
+          "cls": 0.227,
+          "tbt": 73
+        }
+      }
+    },
+    "retested": [
+      "yount.dev/",
+      "lotlegends.us/"
+    ]
+  }
+]
