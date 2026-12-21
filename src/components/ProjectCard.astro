@@ -12,7 +12,6 @@ interface Props {
 const { project, index, featured } = Astro.props;
 const { title, description, year, cover, tags, url } = project.data;
 const host = new URL(url).host;
-const hostParts = host.split(".");
 const num = twoDigits(index + 1);
 ---
 
@@ -27,9 +26,7 @@ const num = twoDigits(index + 1);
     <div class="media-bar">
       <div class="media-left">
         <span class:list={["card-index", featured && "is-primary"]}>{num}</span>
-        <span class="media-host"
-          >{hostParts.map((part, i) => (i > 0 ? <>.<wbr />{part}</> : part))}</span
-        >
+        <span class="media-host">{host}</span>
       </div>
       <span class="meta media-year">{year}</span>
     </div>
@@ -146,7 +143,10 @@ const num = twoDigits(index + 1);
       Menlo,
       monospace;
     color: var(--fg-subtle);
-    overflow-wrap: break-word;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .media-year {
     flex: none;
