@@ -191,8 +191,8 @@ const perfScore = latestRun?.scores[key]?.performance;
                   </a>
                   {h.children.length > 0 && (
                     <ol class="toc-children" data-toc-children={h.slug} aria-label={`${h.text} subsections`} hidden>
-                      {h.children.map((child) => (
-                        <li>
+                      {h.children.map((child, ci) => (
+                        <li style={`--n: ${ci}`}>
                           <a href={`#${child.slug}`} data-toc-link={child.slug} data-toc-parent={h.slug} title={child.text}>
                             <span>{child.text}</span>
                           </a>
@@ -755,6 +755,33 @@ const perfScore = latestRun?.scores[key]?.performance;
   }
   .toc-children[hidden] {
     display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .toc-children:not([hidden]) > li {
+      animation: toc-item-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--n, 0) * 55ms + 60ms);
+    }
+    @supports (interpolate-size: allow-keywords) {
+      .toc-children {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+      }
+      .toc-children:not([hidden]) {
+        animation: toc-grow 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+    }
+  }
+  @keyframes toc-item-in {
+    from {
+      opacity: 0;
+      transform: translateX(-6px);
+    }
+  }
+  @keyframes toc-grow {
+    from {
+      height: 0;
+      margin-bottom: 0;
+    }
   }
   .toc-list .toc-children a {
     min-height: 0;
