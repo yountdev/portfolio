@@ -1,0 +1,278 @@
+<figure class="architecture not-prose my-10" aria-label="Threadshot architecture: a Cloudflare Worker fetches X, Hacker News, Bluesky and Mastodon posts, and Reddit when you bring your own API key; otherwise Reddit is read in your own browser. Both routes feed one editor that produces images, runs headlessly for Express Mode and saves to Cloudflare storage">
+  <div class="lanes">
+    <section class="lane" aria-labelledby="threadshot-server-title">
+      <h3 id="threadshot-server-title"><span>Fetched by the Worker</span></h3>
+      <div class="node runtime">
+        <strong>Cloudflare Worker</strong>
+        <span>X, Hacker News, Bluesky and Mastodon need no key</span>
+        <span>Reddit works too, with your own API key</span>
+        <span>Rate limits, media proxy and quotas</span>
+      </div>
+      <div class="connector"><span>Reads from</span></div>
+      <div class="children">
+        <div class="node">
+          <strong>Site APIs</strong>
+          <span>Posts and replies, including Reddit's with your key</span>
+        </div>
+        <div class="node">
+          <strong>FxTwitter</strong>
+          <span>Full text, and X's fallback</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lane" aria-labelledby="threadshot-reddit-title">
+      <h3 id="threadshot-reddit-title"><span>Read in your own browser</span></h3>
+      <div class="node runtime">
+        <strong>Reddit page</strong>
+        <span>A bookmarklet, extension or Siri Shortcut runs on it</span>
+        <span>Reads the thread with your own session</span>
+      </div>
+      <div class="connector"><span>Hands it to the editor with</span></div>
+      <div class="children">
+        <div class="node">
+          <strong>postMessage</strong>
+          <span>One-time nonce per click</span>
+        </div>
+        <div class="node">
+          <strong>URL fragment</strong>
+          <span>Gzipped when possible, never sent to a server</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="join" aria-hidden="true"><span></span><span></span></div>
+
+  <div class="shared">
+    <span>Editor, in the browser</span>
+    <strong>Preview, styles, redaction and export</strong>
+  </div>
+
+  <div class="connector tail"><span>Output and services</span></div>
+
+  <div class="children three">
+    <div class="node">
+      <strong>Image</strong>
+      <span>PNG, GIF or MP4, drawn in the browser</span>
+    </div>
+    <div class="node">
+      <strong>Express Mode</strong>
+      <span>Browser Rendering runs the same editor headlessly</span>
+    </div>
+    <div class="node">
+      <strong>Accounts</strong>
+      <span>D1, R2 and KV hold history, share links and quotas</span>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .architecture {
+    color: var(--fg);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .lanes {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .lane {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lane h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .node {
+    min-width: 0;
+    padding: 1rem 0.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .node strong {
+    display: block;
+    font: 500 1rem/1.35 "Funnel Display", system-ui, sans-serif;
+  }
+
+  .node span {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--fg-subtle);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .connector {
+    display: grid;
+    justify-items: center;
+    color: var(--fg-subtle);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .connector::before,
+  .connector::after {
+    width: 1px;
+    height: 0.75rem;
+    background: var(--line-strong);
+    content: "";
+  }
+
+  .children {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+  }
+
+  .children .node {
+    padding: 0.875rem 0.5rem;
+  }
+
+  .join {
+    position: relative;
+    height: 1.5rem;
+  }
+
+  .join::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    border-left: 1px dashed var(--line-strong);
+    content: "";
+  }
+
+  .join span {
+    display: none;
+  }
+
+  .shared {
+    max-width: 26rem;
+    margin: 0 auto;
+    padding: 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
+    text-align: center;
+  }
+
+  .shared span {
+    display: block;
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .shared strong {
+    display: block;
+    margin-top: 0.25rem;
+    font: 500 1.25rem/1.35 "Funnel Display", system-ui, sans-serif;
+  }
+
+  @media (min-width: 640px) {
+    /* Subgrid keeps each lane's heading, box, label and children on shared rows. */
+    .lanes {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(4, auto);
+      column-gap: 2rem;
+      row-gap: 0;
+    }
+
+    .lane {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+    }
+
+    .lane h3 {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .children {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .children::before {
+      position: absolute;
+      top: 0;
+      right: calc(25% - 0.1875rem);
+      left: calc(25% - 0.1875rem);
+      height: 1px;
+      background: var(--line-strong);
+      content: "";
+    }
+
+    .children .node::before {
+      position: absolute;
+      top: -0.75rem;
+      left: 50%;
+      width: 1px;
+      height: 0.75rem;
+      background: var(--line-strong);
+      content: "";
+    }
+
+    .children .node {
+      position: relative;
+    }
+
+    .children.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .children.three::before {
+      right: calc(100% / 6);
+      left: calc(100% / 6);
+    }
+
+    .join {
+      height: 2rem;
+    }
+
+    .join::before {
+      top: 1rem;
+    }
+
+    .join::after {
+      position: absolute;
+      top: 1rem;
+      right: calc(25% - 0.5rem);
+      left: calc(25% - 0.5rem);
+      height: 0;
+      border-top: 1px dashed var(--line-strong);
+      content: "";
+    }
+
+    .join span {
+      position: absolute;
+      top: 0;
+      bottom: 1rem;
+      display: block;
+      border-left: 1px dashed var(--line-strong);
+    }
+
+    .join span:first-child {
+      left: calc(25% - 0.5rem);
+    }
+
+    .join span:last-child {
+      right: calc(25% - 0.5rem);
+    }
+  }
+</style>

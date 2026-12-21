@@ -1,0 +1,211 @@
+---
+year: 2026
+title: "Threadshot"
+description: "Turns posts and threads from X, Reddit, Hacker News, Bluesky and Mastodon into clean, shareable images, even from Reddit, which blocks the servers that would normally fetch them."
+rank: 1
+url: "https://threadshot.app"
+lighthouseUrls: ["https://threadshot.app/generate?sample=x"]
+lighthouseLabels: ["Editor"]
+tags: ["Astro", "Svelte", "Cloudflare"]
+cover: "../../assets/threadshot/landing.png"
+---
+
+import landing from "../../assets/threadshot/landing.png";
+import editor from "../../assets/threadshot/editor.png";
+import phone from "../../assets/threadshot/phone.png";
+import xAppPrompt from "../../assets/threadshot/x-app-prompt.png";
+import before from "../../assets/threadshot/before.png";
+import BeforeAfter from "../../components/BeforeAfter.astro";
+import Architecture from "../../components/ThreadshotArchitecture.astro";
+import cardX from "../../assets/threadshot/card-x.png";
+import cardHn from "../../assets/threadshot/card-hn.png";
+import cardBsky from "../../assets/threadshot/card-bsky.png";
+import cardMastodon from "../../assets/threadshot/card-mastodon.png";
+import { loadThreadshotStats } from "../../lib/threadshot-build-stats";
+
+export const build = await loadThreadshotStats();
+
+Threadshot turns a link to a post into a clean, phone-sized image of the post and the replies you choose, with alt text ready to copy. It works with X, Reddit, Hacker News, Bluesky and Mastodon.
+
+Getting the post in the first place takes most of the work. Reddit blocks requests from servers, X has no open API, and a free tool that fetches media for anyone is easy to abuse. Threadshot handles all three without ever holding anyone's Reddit login.
+
+Threadshot began as [shareddit](https://github.com/logankuzyk/shareddit), a Reddit-only app that [Logan Kuzyk](https://github.com/logankuzyk) built in 2021 and 2022. I picked it up in October 2026, rebuilt it on a new stack and added the other four sites. His 367 commits are still in the history, and the README credits him.
+
+<Stats
+  items={[
+    { value: "5", label: "Sites it reads posts from", accent: true },
+    { value: "0", label: "Reddit logins or API keys kept on the server" },
+    { value: String(build.tests), label: "Automated tests, run on every push" },
+  ]}
+/>
+
+You can **[try a sample post](https://threadshot.app/generate?sample=x)** without an account or a link of your own, or paste any public post at [threadshot.app](https://threadshot.app). The code is [on GitHub](https://github.com/yountdev/threadshot). Every screenshot below uses Threadshot's fictional sample posts.
+
+## Why not just send the link?
+
+Because the person on the other end often can't open it cleanly. Without an account, a link to a post on X or Reddit opens behind prompts to install the app, sign in or create an account. Even with an account, an image is easier to take in: it shows up right in the text thread, and nobody has to leave the conversation to see it.
+
+<figure class="not-prose my-8 mx-auto max-w-[260px]">
+  <Image src={xAppPrompt} alt="A link to an X post opened in Safari on an iPhone without the app: a 'See this post in the app' prompt with an Open X button covers the post, with Log in and Open app buttons above it" widths={[400, 700, 1000]} sizes="260px" class="w-full rounded-[2rem] border border-line" />
+  <figcaption class="mt-3 text-sm leading-snug text-fg-subtle">A link to an X post, opened on a phone without the app. The names and the post are blurred here.</figcaption>
+</figure>
+
+Reddit adds its own problem. Sharing one comment, or a back-and-forth between a few people, in a way the other person can follow is surprisingly hard. Apollo, a popular third-party Reddit app, could share a post or comment chain as an image, but Apollo shut down in 2023 when Reddit started charging for its API. Threadshot's export began as an Apollo-style share image, and choosing exactly which comments to include is still one of its main features.
+
+## What does it do?
+
+Paste a link, or press paste anywhere on the page, and the post opens in an editor beside a live preview. Each site gets the same clean card:
+
+<div class="not-prose my-8 grid grid-cols-2 items-start gap-4 md:gap-6">
+  <figure>
+    <Image src={cardX} alt="An X post and its reply with a photo of a hand plane, drawn as a Threadshot card" widths={[300, 600, 900]} sizes="(min-width: 1024px) 320px, 45vw" class="w-full rounded-lg border border-line" />
+    <figcaption class="mt-2 text-sm leading-snug text-fg-subtle">X</figcaption>
+  </figure>
+  <figure>
+    <Image src={cardHn} alt="A Hacker News story and nested comments, drawn as a Threadshot card" widths={[300, 600, 900]} sizes="(min-width: 1024px) 320px, 45vw" class="w-full rounded-lg border border-line" />
+    <figcaption class="mt-2 text-sm leading-snug text-fg-subtle">Hacker News</figcaption>
+  </figure>
+  <figure>
+    <Image src={cardBsky} alt="A Bluesky post, drawn as a Threadshot card" widths={[300, 600, 900]} sizes="(min-width: 1024px) 320px, 45vw" class="w-full rounded-lg border border-line" />
+    <figcaption class="mt-2 text-sm leading-snug text-fg-subtle">Bluesky</figcaption>
+  </figure>
+  <figure>
+    <Image src={cardMastodon} alt="A Mastodon post, drawn as a Threadshot card" widths={[300, 600, 900]} sizes="(min-width: 1024px) 320px, 45vw" class="w-full rounded-lg border border-line" />
+    <figcaption class="mt-2 text-sm leading-snug text-fg-subtle">Mastodon</figcaption>
+  </figure>
+</div>
+
+From there you decide what goes in the image:
+
+- Pick individual comments from a Reddit thread or an X reply chain instead of cropping around them.
+- Start from one of eight style presets, and open the fine controls only when you need them. A style can be saved to your account or sent to someone as a link.
+- Redact names and text before the image is made.
+- Export a PNG at 3x, or a GIF or MP4 when the post has a video. Long posts split into a set of readable images, and multi-photo posts can export one image per picture.
+
+<figure class="not-prose my-8">
+  <Image src={editor} alt="The Threadshot editor on a sample Reddit thread: export button, alt text, eight style presets and collapsed option groups beside a preview of the post with its first comments" widths={[700, 1400, 2000, 2880]} sizes="(min-width: 1024px) 660px, 100vw" class="w-full rounded-lg" />
+  <figcaption class="mt-3 text-sm leading-snug text-fg-subtle">Export and style controls come first. Every other option sits under a one-line summary.</figcaption>
+</figure>
+
+### The editor on a phone
+
+The Siri Shortcut, and sharing to the installed app on Android, both open the editor on a phone, so the layout works at that width: the card on top, the export button under it, then the options.
+
+<figure class="not-prose my-8 mx-auto max-w-[260px]">
+  <Image src={phone} alt="The Threadshot editor on a phone: the finished card, a Download PNG button and the alt text below it" widths={[400, 700, 1000]} sizes="260px" class="w-full rounded-[2rem] border border-line" />
+  <figcaption class="mt-3 text-sm leading-snug text-fg-subtle">The editor at phone width.</figcaption>
+</figure>
+
+### Alt text and keyboard use
+
+Every export comes with alt text that describes the post, its pictures and the length of any video, ready to copy. In the editor, the crop moves and resizes from the keyboard, arrow keys step through the segmented controls and color swatches, and every frame color has a name.
+
+## What did I change?
+
+The original was a Reddit-only app built with Next.js, React and Chakra UI, and it read threads through Reddit's API. I got it running again, moved it to Astro and Tailwind, and replaced React with Svelte 5. Astro renders each page on a Cloudflare Worker, and Svelte runs the interactive parts, from the editor to the paste box on the home page.
+
+On top of that I added the four other sites, the one-tap routes for Reddit, accounts, GIF and MP4 export, Express Mode and the abuse protection described below.
+
+<BeforeAfter
+  before={before}
+  after={landing}
+  beforeAlt="The original shareddit home page: a title, the line 'The comprehensive reddit screenshot tool', a field for a Reddit URL and a Generate Image button on a white page"
+  afterAlt="The current Threadshot home page: a headline, a field for pasting a post link, buttons for the five sources and a preview of a finished image of an X post"
+  beforeLabel="shareddit"
+  afterLabel="Threadshot"
+  label="Compare shareddit with Threadshot"
+  caption="The home page as I found it and as it is now. Drag the handle, or focus it and use the arrow keys."
+/>
+
+## How does it work?
+
+A post reaches the editor by one of two routes, depending on whether the site lets a server read it:
+
+<Architecture />
+
+### Reddit, from your browser
+
+Reddit doesn't let a server read a thread without credentials, so Threadshot reads it on the Reddit page you already have open and hands it over from there. Your Reddit login never leaves Reddit.
+
+My first revived version kept one Reddit API key on the server. Moving the reading into the visitor's browser removed that key, and each request now comes from the person making it, with their own session, IP address and browser.
+
+On desktop, a bookmarklet does the reading. Because it runs on reddit.com, its request for the thread's JSON is an ordinary same-origin load. It opens Threadshot in a new window and sends the thread across with `postMessage`. Each click carries a one-time nonce in the window's URL and in every message, so the window accepts data only from the page it just loaded, and the same window can be reused between clicks.
+
+The browser extensions do the same from a toolbar button. The Chrome, Edge and Firefox builds are generated from the bookmarklet's source, so they can't drift apart, and a test checks their manifests. The Safari extension mirrors the same script. They ask only for `activeTab` and `scripting`, so they can touch a page only after you click the button.
+
+On iPhone and iPad, the Siri Shortcut runs a script on the Reddit page in Safari and passes the thread to the editor in the URL fragment, which browsers don't send to servers. It gzips the thread when it can and sends it uncompressed when it can't. Since anyone could craft a link like that, the editor cleans the data before drawing anything.
+
+Anyone with their own Reddit app can paste its key instead. The key lives in the browser's local storage and goes to the Worker with each request, which calls Reddit's API with it. The server never stores or logs it.
+
+### The other four sites
+
+These four let a server read public posts, so the Worker fetches them with no key. Hacker News, Bluesky and Mastodon have public APIs. X doesn't, so posts load from the syndication endpoint that X's own embedded posts use, with the token derived the way X's embed script derives it. FxTwitter's public API supplies the full text of long posts and takes over when X refuses a request.
+
+X can also translate a post. Threadshot shows X's translation behind a toggle, notes the original language under it and sizes the card to the translated text.
+
+### Express Mode, no editor
+
+Express Mode is for when you just want the picture. Share a post to the Siri Shortcut and the Share sheet comes back with the finished image, without opening the editor.
+
+Behind it, a Worker opens the real editor in headless Chromium through Cloudflare Browser Rendering, in a mode with no controls, waits for the image and returns it. Because it's the real editor, an Express image matches what the editor would make, and there's no second renderer to keep in step. A shortcut key ties each request to an account and a daily quota. The key is shown once and stored only as a SHA-256 hash.
+
+## How is it built?
+
+Threadshot is one Astro project deployed as one Cloudflare Worker. The pages, the API, Express Mode and the nightly cleanup ship together, so there's no separate backend to keep in step with the site. It's TypeScript from end to end.
+
+### What runs in the browser
+
+Images are drawn and encoded in a browser, never on the Worker: the visitor's own, or a headless one for Express Mode.
+
+- **Astro 7** renders each page on the Worker, and **Svelte 5** runs the interactive parts: the editor, the paste box on the home page and the account pages.
+- **Tailwind 4** handles styling. The fonts are self-hosted: **Archivo** for headings, **IBM Plex Sans** for the interface and **Inter** inside the exported cards.
+- **modern-screenshot** turns the live preview into a PNG at 3x, so the saved image is the preview.
+- **gifenc** encodes GIFs and **mediabunny** encodes MP4s, both in the browser.
+- A small **ZIP writer** of my own bundles split posts and per-photo exports into one download. It stores the PNGs without compressing them again, since they're compressed already.
+- **DOMPurify** cleans post and comment HTML down to the tags Reddit's markdown produces, and it strips class names so a crafted link can't borrow the site's own styles to fake its interface.
+- **SimpleWebAuthn** handles passkeys on both sides.
+- A **web app manifest** with a share target puts Threadshot in Android's Share sheet once it's installed.
+
+### What runs on Cloudflare
+
+- **D1** holds accounts, passkeys, sessions, saved styles and export history, across {build.migrations} migrations.
+- **R2** holds opt-in history thumbnails, public share-link images and a cache of pictures, GIFs and videos.
+- **KV** holds the daily quotas.
+- Nineteen **Workers rate-limit bindings** each guard one route, from post lookups on each site to sign-in and Express Mode.
+- The **Cache API** keeps responses at the data center that served them, so repeat requests for a popular post don't go back to the site it came from.
+- **Browser Rendering**, driven with Cloudflare's **Puppeteer** fork, runs Express Mode.
+- **Turnstile** protects sign-up, and **Analytics Engine** counts exports anonymously.
+- A nightly **cron** on the same Worker removes expired share links and orphaned thumbnails.
+
+### Accounts without passwords
+
+You don't need an account to make an image. Signing in adds a searchable history with pins and tags, styles that follow you between devices, GIF and MP4 export, and public share links. Accounts use passkeys only, with recovery codes in place of an email address, so the service holds no passwords or email addresses, and the recovery codes are stored as hashes.
+
+### Guarding against abuse
+
+A service that fetches posts and media for anyone will attract abuse, so a lot of the work is defensive. The API routes have per-visitor rate limits, and the media proxy checks content types and sizes. GIF and MP4 exports have daily quotas per site, per account and per visitor. Sign-up sits behind Turnstile. A security pass fixed an XSS bug, proxy poisoning and a way to exhaust the quota store, and added regression tests.
+
+### Checked on every push
+
+GitHub Actions runs five steps on every push and pull request: the {build.tests} tests, type checks with `astro check` and `svelte-check`, ESLint, a production build, and a build of the browser extensions. The tests use Node's built-in runner on the TypeScript files directly, with no test framework or compile step. They cover each site's parser, the quota and rate-limit rules, the media cache, history search, post splitting, share cleanup and Express Mode's request handling.
+
+## How fast is it?
+
+The mobile Lighthouse audits cover the [home page](https://threadshot.app/) and the [editor](https://threadshot.app/generate?sample=x) on a sample post. They run with each portfolio deployment and once a month. The editor builds its page in the browser, so its numbers include the time JavaScript takes to do that.
+
+<Lighthouse
+  pages={[
+    { url: frontmatter.url, label: "Home page" },
+    { url: frontmatter.lighthouseUrls[0], label: "Editor" },
+  ]}
+/>
+
+## What's left to do?
+
+Reddit is still the awkward one. Without credentials on the server, the one-tap routes depend on a bookmarklet, an extension or the Siri Shortcut, and pasting a bare Reddit link works only if you bring your own key.
+
+X is the other risk. Long posts depend on FxTwitter, a service I don't run, and both X and FxTwitter have already refused requests in ways that needed a fix.
+
+Next up is finishing the Chrome, Edge and Firefox extensions, which are still beta builds. After that, most of the work is keeping pace with five sites that can change what they allow at any time.
+
+**[Read the source on GitHub](https://github.com/yountdev/threadshot)**, or [try Threadshot](https://threadshot.app/).
