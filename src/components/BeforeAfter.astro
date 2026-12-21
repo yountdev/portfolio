@@ -221,8 +221,13 @@ const widths = [700, 1400, 2000, 2880];
     figure.setAttribute("data-ready", "");
 
     let frame = 0;
-    const stop = () => cancelAnimationFrame(frame);
-    // A person touching the slider ends the demo. Programmatic changes don't fire input.
+    let observer: IntersectionObserver | undefined;
+    // A person touching the slider ends the demo, or cancels it before it starts.
+    // Programmatic changes don't fire input.
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+    };
     range.addEventListener("input", () => {
       stop();
       show(Number(range.value));
@@ -251,10 +256,10 @@ const widths = [700, 1400, 2000, 2880];
     };
 
     if (reduceMotion.matches) continue;
-    const observer = new IntersectionObserver(
+    observer = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
-        observer.disconnect();
+        observer?.disconnect();
         sweep();
       },
       { threshold: 0.6 },
