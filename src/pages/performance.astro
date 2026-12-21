@@ -166,6 +166,16 @@ const tracked: TrackedRow[] = baseSites.map((row) => {
   };
 });
 
+const groups = tracked.reduce<{ main: TrackedRow; children: TrackedRow[] }[]>(
+  (acc, row) => {
+    const last = acc.at(-1);
+    if (row.child && last) last.children.push(row);
+    else acc.push({ main: row, children: [] });
+    return acc;
+  },
+  [],
+);
+
 const latestRun = history.at(-1);
 const totalRuns = history.length;
 
@@ -332,7 +342,12 @@ const steps = [
                         <span class="site-name">
                           {row.child ? row.childLabel : row.label}
                         </span>
-                        <span class="site-host">{row.sublabel}</span>
+                        <span class="site-host">
+                          {row.sublabel}
+                          {tracked[i + 1]?.child && (
+                            <span class="site-tag">Landing page</span>
+                          )}
+                        </span>
                       </a>
                     </td>
                     {categoryEntries.map(([id]) => {
@@ -360,7 +375,7 @@ const steps = [
                       );
                     })}
                     <td class="num-col">
-                      {row.sparkline ? (
+                      {row.sparkline && row.perfSeries.length >= 2 ? (
                         <div class="trend-cell">
                           <svg
                             class={`sparkline ${row.sparkline.bandName}`}
@@ -398,11 +413,24 @@ const steps = [
                             <span class="sr-only">{row.trendSummary}</span>
                           )}
                         </div>
+                      ) : row.perfSeries.length === 1 ? (
+                        <span class="meta text-fg-subtle">
+                          new
+                          <span class="sr-only">
+                            {row.trendSummary}
+                          </span>
+                        </span>
                       ) : (
                         <span class="text-fg-subtle">--</span>
                       )}
                     </td>
-                    <td class="num-col meta">{row.tested ?? "Pending"}</td>
+                    <td class="num-col meta">
+                      {row.child && tracked[i - 1]?.tested === row.tested ? (
+                        <span class="text-fg-subtle">same run</span>
+                      ) : (
+                        (row.tested ?? "Pending")
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -411,11 +439,20 @@ const steps = [
         </div>
 
         <ul class="scores-cards" aria-label="Latest mobile scores by site">
-          {tracked.map((row) => (
+          {groups.map((group) => (
             <li class="score-card">
+              {[group.main, ...group.children].map((row, pi, pages) => (
+              <div class={`card-page${row.child ? " card-child" : ""}`}>
               <a href={row.href} class="site-link card-site-link">
-                <span class="site-name">{row.label}</span>
-                <span class="site-host">{row.sublabel}</span>
+                <span class="site-name">
+                  {row.child ? row.childLabel : row.label}
+                </span>
+                <span class="site-host">
+                  {row.sublabel}
+                  {pages[pi + 1]?.child && (
+                    <span class="site-tag">Landing page</span>
+                  )}
+                </span>
               </a>
 
               <dl class="card-metrics">
@@ -450,7 +487,7 @@ const steps = [
 
               <div class="card-meta-row">
                 <div class="card-trend">
-                  {row.sparkline ? (
+                  {row.sparkline && row.perfSeries.length >= 2 ? (
                     <div class="trend-cell trend-cell-start">
                       <svg
                         class={`sparkline ${row.sparkline.bandName}`}
@@ -489,11 +526,19 @@ const steps = [
                       )}
                     </div>
                   ) : (
-                    <span class="meta">No trend yet</span>
+                    <span class="meta">
+                      {row.perfSeries.length === 1 ? "New, no trend yet" : "No trend yet"}
+                    </span>
                   )}
                 </div>
-                <span class="meta">Tested {row.tested ?? "Pending"}</span>
+                <span class="meta">
+                  {row.child && pages[pi - 1]?.tested === row.tested
+                    ? "Same run"
+                    : `Tested ${row.tested ?? "Pending"}`}
+                </span>
               </div>
+              </div>
+              ))}
             </li>
           ))}
         </ul>
@@ -827,6 +872,26 @@ const steps = [
   .scores-table tbody tr.is-child .site-name {
     font-size: 0.875rem;
     color: var(--fg-muted, var(--fg));
+  }
+  .site-tag {
+    margin-left: 8px;
+    padding: 0 5px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-size: 10px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .card-child {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  @media (hover: hover) {
+    .scores-table tbody tr.has-child:hover + tr.is-child,
+    .scores-table tbody tr:has(+ tr.is-child:hover) {
+      background: color-mix(in srgb, var(--ink) 55%, transparent);
+    }
   }
   .scores-table tbody tr:last-child td {
     border-bottom: none;
