@@ -53,8 +53,8 @@ jobs:
         run: |
           urls=(--url="$SITE/")
           for f in src/content/projects/*.mdx; do
-            if awk '/^---[[:space:]]*$/ { if (++n == 2) exit } n == 1 && /^hidden:[[:space:]]*true[[:space:]]*$/ { found = 1 } END { exit !found }' "$f"; then
-              echo "Skipping hidden project $f"
+            if awk '/^---[[:space:]]*$/ { if (++n == 2) exit } n == 1 && /^(hidden|archived):[[:space:]]*true[[:space:]]*$/ { found = 1 } END { exit !found }' "$f"; then
+              echo "Skipping hidden or archived project $f"
               continue
             fi
             client=$(awk '/^---[[:space:]]*$/ { if (++n == 2) exit } n == 1 && sub(/^url:[[:space:]]*/, "") { gsub(/"/, ""); print }' "$f")

@@ -1,7 +1,7 @@
 ---
 import Icon from "../components/Icon.astro";
 import Main from "../layouts/Main.astro";
-import { getVisibleProjects } from "../lib/projects";
+import { getMonitoredProjects } from "../lib/projects";
 import { siteKey } from "../lib/status.js";
 import { loadStatusHistory } from "../lib/status-history";
 import {
@@ -13,7 +13,7 @@ import {
 } from "../lib/status-view";
 
 const siteOrigin = Astro.site?.origin ?? "https://yount.dev";
-const projects = await getVisibleProjects();
+const projects = await getMonitoredProjects();
 
 const siteSpecs: Array<BaseSiteMeta & { url: string }> = [
   {

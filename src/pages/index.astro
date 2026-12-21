@@ -3,9 +3,10 @@ import Icon from "../components/Icon.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Terrain from "../components/Terrain.astro";
 import Main from "../layouts/Main.astro";
-import { getVisibleProjects } from "../lib/projects";
+import { getMonitoredProjects, getVisibleProjects } from "../lib/projects";
 
 const projects = await getVisibleProjects();
+const liveCount = (await getMonitoredProjects()).length;
 
 const highlights = [
   { value: "2019", label: "First paid client site" },
@@ -371,7 +372,7 @@ const toolGroups = [
                 ))
               }
             </div>
-            <span class="flow-meta">{projects.length + 1} live sites</span>
+            <span class="flow-meta">{liveCount + 1} live sites</span>
           </div>
         </div>
         <h3>Monitoring uptime &amp; TLS</h3>

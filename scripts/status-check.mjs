@@ -27,7 +27,7 @@ function discoverUrls() {
     const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
     if (!match) continue;
     const fm = match[1];
-    if (/^hidden:\s*true\s*$/m.test(fm)) continue;
+    if (/^(hidden|archived):\s*true\s*$/m.test(fm)) continue;
     const urlMatch = fm.match(/^url:\s*["']?([^"'\r\n]+)["']?\s*$/m);
     if (urlMatch?.[1]) {
       urls.push(urlMatch[1].trim());

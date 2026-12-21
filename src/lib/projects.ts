@@ -11,4 +11,9 @@ export async function getVisibleProjects() {
     );
 }
 
+// Visible projects that are still online, for uptime and Lighthouse tracking
+export async function getMonitoredProjects() {
+  return (await getVisibleProjects()).filter((p) => !p.data.archived);
+}
+
 export const twoDigits = (n: number) => String(n).padStart(2, "0");
