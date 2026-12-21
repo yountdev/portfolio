@@ -105,8 +105,8 @@ const perfScore = latestRun?.scores[key]?.performance;
         {
           archived && (
             <span class="archive-note meta">
-              Archived. The original site is no longer online; this is a
-              preserved copy.
+              Archived. It's no longer on its original domain; this is my
+              copy of the site.
             </span>
           )
         }
@@ -147,11 +147,17 @@ const perfScore = latestRun?.scores[key]?.performance;
           </a>
         </dd>
       </div>
+      {(!archived || typeof perfScore === "number") && (
       <div class="spec-perf">
         <dt class="meta">Mobile performance</dt>
         <dd class="tabular-nums">
           {
-            typeof perfScore === "number" ? (
+            archived ? (
+              <span class={`perf-score ${band(perfScore!)}`}>
+                <span>{perfScore}</span>
+                <span class="text-fg-subtle">/ 100</span>
+              </span>
+            ) : typeof perfScore === "number" ? (
               <a href="/performance" class={`perf-link ${band(perfScore)}`}>
                 <span>{perfScore}</span>
                 <span class="text-fg-subtle">/ 100</span>
@@ -167,6 +173,7 @@ const perfScore = latestRun?.scores[key]?.performance;
           }
         </dd>
       </div>
+      )}
     </dl>
 
     <div
@@ -224,9 +231,11 @@ const perfScore = latestRun?.scores[key]?.performance;
               >
                 {archived ? "View archived copy" : "Visit live site"} <Icon name="arrow-up-right" />
               </a>
-              <a href="/performance" class="meta hover:text-accent">
-                All Lighthouse scores <Icon name="arrow-right" />
-              </a>
+              {!archived && (
+                <a href="/performance" class="meta hover:text-accent">
+                  All Lighthouse scores <Icon name="arrow-right" />
+                </a>
+              )}
             </div>
           </aside>
         )
@@ -658,7 +667,8 @@ const perfScore = latestRun?.scores[key]?.performance;
     word-break: normal;
     overflow-wrap: break-word;
   }
-  .perf-link {
+  .perf-link,
+  .perf-score {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -668,13 +678,16 @@ const perfScore = latestRun?.scores[key]?.performance;
       Menlo,
       monospace;
   }
-  .perf-link.pass > span:first-child {
+  .perf-link.pass > span:first-child,
+  .perf-score.pass > span:first-child {
     color: var(--pass);
   }
-  .perf-link.average > span:first-child {
+  .perf-link.average > span:first-child,
+  .perf-score.average > span:first-child {
     color: var(--average);
   }
-  .perf-link.fail > span:first-child {
+  .perf-link.fail > span:first-child,
+  .perf-score.fail > span:first-child {
     color: var(--fail);
   }
   @media (hover: hover) {
