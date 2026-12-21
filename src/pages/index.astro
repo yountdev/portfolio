@@ -3,9 +3,10 @@ import Icon from "../components/Icon.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Terrain from "../components/Terrain.astro";
 import Main from "../layouts/Main.astro";
-import { getVisibleProjects } from "../lib/projects";
+import { getMonitoredProjects, getVisibleProjects } from "../lib/projects";
 
 const projects = await getVisibleProjects();
+const liveCount = (await getMonitoredProjects()).length;
 
 const highlights = [
   { value: "2019", label: "First paid client site" },
@@ -57,13 +58,11 @@ const toolGroups = [
     index: "05",
     title: "Web & workflow",
     items: [
-      "TypeScript",
-      "GitHub Actions",
-      "Astro",
-      "Svelte",
+      "TypeScript & Tailwind",
+      "Astro & Svelte",
       "Cloudflare Workers",
-      "SQLite",
-      "Tailwind CSS",
+      "GitHub Actions",
+      "SQLite & D1",
     ],
   },
 ];
@@ -111,12 +110,12 @@ const toolGroups = [
         {Math.max(...projects.map((p) => p.data.year))}
       </span>
     </div>
-    <ol class="grid gap-3 sm:gap-6 md:grid-cols-2 xl:grid-cols-6">
+    <ol class="grid gap-3 sm:gap-6 md:grid-cols-2 xl:grid-cols-12">
       {projects.map((project, index) => (
         <li
           class:list={[
             index === 0 && "md:col-span-full",
-            index > 0 && (index < 3 ? "xl:col-span-3" : "xl:col-span-2"),
+            index > 0 && "xl:col-span-4",
           ]}
         >
           <ProjectCard {project} {index} featured={index === 0} />
@@ -140,7 +139,10 @@ const toolGroups = [
           <p>
             I build static sites for local businesses and web apps like{" "}
             <a class="link" href="/projects/offroast">Off Roast</a>, my coffee
-            tracker. On the IT side, I focus on practical security and
+            tracker, and{" "}
+            <a class="link" href="/projects/threadshot">Threadshot</a>, an
+            open-source app I revived that turns posts into images. On the IT
+            side, I focus on practical security and
             reliability: keeping systems updated, encrypted, and accessible
             when people need them.
           </p>
@@ -210,7 +212,7 @@ const toolGroups = [
             </div>
             <p>
               Keeping workstations, VoIP, printers, and network drops running
-              day to day, while maintaining the internal knowledge base.
+              day to day, while maintaining an internal knowledge base.
             </p>
           </li>
           <li data-current="true">
@@ -373,7 +375,7 @@ const toolGroups = [
                 ))
               }
             </div>
-            <span class="flow-meta">{projects.length + 1} live sites</span>
+            <span class="flow-meta">{liveCount + 1} live sites</span>
           </div>
         </div>
         <h3>Monitoring uptime &amp; TLS</h3>
@@ -467,6 +469,10 @@ const toolGroups = [
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px 32px;
     margin-top: 24px;
+  }
+  .about-paragraphs :global(.link) {
+    display: inline;
+    padding-block: 0;
   }
   .about-paragraphs p {
     color: var(--fg-muted);

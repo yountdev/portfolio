@@ -20,6 +20,8 @@ const projectCollection = defineCollection({
       lighthouseLabels: z.array(z.string()).default([]),
       cover: image(),
       hidden: z.boolean().optional(),
+      // No longer online: url is a preserved copy and is not monitored
+      archived: z.boolean().optional(),
     }),
 });
 

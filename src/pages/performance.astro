@@ -3,11 +3,11 @@ import Icon from "../components/Icon.astro";
 import Main from "../layouts/Main.astro";
 import { BANDS, band, CATEGORIES, pageKey } from "../lib/lighthouse.js";
 import { loadLighthouseHistory } from "../lib/lighthouse-history";
-import { getVisibleProjects } from "../lib/projects";
+import { getMonitoredProjects } from "../lib/projects";
 
 const [history, projects] = await Promise.all([
   loadLighthouseHistory(),
-  getVisibleProjects(),
+  getMonitoredProjects(),
 ]);
 
 type BandName = (typeof BANDS)[number]["name"];

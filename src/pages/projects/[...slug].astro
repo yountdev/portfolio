@@ -52,7 +52,7 @@ const studyCovers = import.meta.glob<{ default: ImageMetadata }>(
 const cover =
   studyCovers[`../../assets/${entry.id}/case-study.png`]?.default ??
   entry.data.cover;
-const { tags } = entry.data;
+const { tags, archived } = entry.data;
 const siteHost = new URL(entry.data.url).host;
 const lastDot = siteHost.lastIndexOf(".");
 const hostLead = lastDot > 0 ? siteHost.slice(0, lastDot) : "";
@@ -102,15 +102,23 @@ const perfScore = latestRun?.scores[key]?.performance;
         style="--d: 90ms"
       >
         {entry.data.description}
+        {
+          archived && (
+            <span class="archive-note meta">
+              Archived. It's no longer on its original domain; this is my
+              copy of the site.
+            </span>
+          )
+        }
       </p>
       <div class="reveal md:col-span-4 md:text-right" style="--d: 180ms">
         <a
           href={entry.data.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="action min-h-[44px]"
+          class:list={["action min-h-[44px]", archived && "is-secondary"]}
         >
-          Visit live site <Icon name="arrow-up-right" />
+          {archived ? "View archived copy" : "Visit live site"} <Icon name="arrow-up-right" />
         </a>
       </div>
     </div>
@@ -125,7 +133,7 @@ const perfScore = latestRun?.scores[key]?.performance;
         <dd>{tags.length > 0 ? tags.join(" / ") : "Web build"}</dd>
       </div>
       <div class="spec-site">
-        <dt class="meta">Live site</dt>
+        <dt class="meta">{archived ? "Archived copy" : "Live site"}</dt>
         <dd>
           <a
             href={entry.data.url}
@@ -139,11 +147,17 @@ const perfScore = latestRun?.scores[key]?.performance;
           </a>
         </dd>
       </div>
+      {(!archived || typeof perfScore === "number") && (
       <div class="spec-perf">
         <dt class="meta">Mobile performance</dt>
         <dd class="tabular-nums">
           {
-            typeof perfScore === "number" ? (
+            archived ? (
+              <span class={`perf-score ${band(perfScore!)}`}>
+                <span>{perfScore}</span>
+                <span class="text-fg-subtle">/ 100</span>
+              </span>
+            ) : typeof perfScore === "number" ? (
               <a href="/performance" class={`perf-link ${band(perfScore)}`}>
                 <span>{perfScore}</span>
                 <span class="text-fg-subtle">/ 100</span>
@@ -159,6 +173,7 @@ const perfScore = latestRun?.scores[key]?.performance;
           }
         </dd>
       </div>
+      )}
     </dl>
 
     <div
@@ -214,11 +229,13 @@ const perfScore = latestRun?.scores[key]?.performance;
                 rel="noopener noreferrer"
                 class="rail-live-link meta hover:text-accent"
               >
-                Visit live site <Icon name="arrow-up-right" />
+                {archived ? "View archived copy" : "Visit live site"} <Icon name="arrow-up-right" />
               </a>
-              <a href="/performance" class="meta hover:text-accent">
-                All Lighthouse scores <Icon name="arrow-right" />
-              </a>
+              {!archived && (
+                <a href="/performance" class="meta hover:text-accent">
+                  All Lighthouse scores <Icon name="arrow-right" />
+                </a>
+              )}
             </div>
           </aside>
         )
@@ -492,6 +509,29 @@ const perfScore = latestRun?.scores[key]?.performance;
 </script>
 
 <style>
+  .action.is-secondary {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--line-strong);
+  }
+  @media (hover: hover) {
+    .action.is-secondary:hover {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+  }
+  .action.is-secondary:active {
+    background: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .archive-note {
+    display: block;
+    margin-top: 16px;
+    font-size: 0.8125rem;
+    color: var(--fg-subtle);
+  }
   :global(img[data-zoomable]) {
     cursor: zoom-in;
   }
@@ -627,7 +667,8 @@ const perfScore = latestRun?.scores[key]?.performance;
     word-break: normal;
     overflow-wrap: break-word;
   }
-  .perf-link {
+  .perf-link,
+  .perf-score {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -637,13 +678,16 @@ const perfScore = latestRun?.scores[key]?.performance;
       Menlo,
       monospace;
   }
-  .perf-link.pass > span:first-child {
+  .perf-link.pass > span:first-child,
+  .perf-score.pass > span:first-child {
     color: var(--pass);
   }
-  .perf-link.average > span:first-child {
+  .perf-link.average > span:first-child,
+  .perf-score.average > span:first-child {
     color: var(--average);
   }
-  .perf-link.fail > span:first-child {
+  .perf-link.fail > span:first-child,
+  .perf-score.fail > span:first-child {
     color: var(--fail);
   }
   @media (hover: hover) {

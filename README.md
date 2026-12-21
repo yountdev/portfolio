@@ -85,7 +85,7 @@ src/
 public/               Favicons, web manifest, social image, fonts
 ```
 
-To add a project, drop a new `.mdx` file in `src/content/projects/` with the front matter the schema asks for (`title`, `year`, `description`, `url`, `cover`, `tags`). Set `rank` to control its order on the homepage, or `hidden: true` to keep it off the site.
+To add a project, drop a new `.mdx` file in `src/content/projects/` with the front matter the schema asks for (`title`, `year`, `description`, `url`, `cover`, `tags`). Set `rank` to control its order on the homepage, or `hidden: true` to keep it off the site. Set `archived: true` for a site that is no longer online: `url` then points to a preserved copy, the card and case study say so, and it is left out of uptime and Lighthouse tracking.
 
 ## Fonts
 

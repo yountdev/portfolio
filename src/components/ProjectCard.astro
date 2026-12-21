@@ -10,9 +10,8 @@ interface Props {
   featured: boolean;
 }
 const { project, index, featured } = Astro.props;
-const { title, description, year, cover, tags, url } = project.data;
+const { title, description, year, cover, tags, url, archived } = project.data;
 const host = new URL(url).host;
-const hostParts = host.split(".");
 const num = twoDigits(index + 1);
 ---
 
@@ -27,9 +26,9 @@ const num = twoDigits(index + 1);
     <div class="media-bar">
       <div class="media-left">
         <span class:list={["card-index", featured && "is-primary"]}>{num}</span>
-        <span class="media-host"
-          >{hostParts.map((part, i) => (i > 0 ? <>.<wbr />{part}</> : part))}</span
-        >
+        <span class:list={["media-host", archived && "is-archived"]}>
+          {archived ? "Archived" : host}
+        </span>
       </div>
       <span class="meta media-year">{year}</span>
     </div>
@@ -146,7 +145,15 @@ const num = twoDigits(index + 1);
       Menlo,
       monospace;
     color: var(--fg-subtle);
-    overflow-wrap: break-word;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .media-host.is-archived {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 11px;
   }
   .media-year {
     flex: none;
@@ -277,7 +284,7 @@ const num = twoDigits(index + 1);
   @media (min-width: 1024px) {
     .project-card.is-featured {
       display: grid;
-      grid-template-columns: 7fr 5fr;
+      grid-template-columns: 3fr 2fr;
     }
     .is-featured .card-media {
       border-bottom: none;
@@ -285,9 +292,22 @@ const num = twoDigits(index + 1);
     }
     .is-featured .media-frame {
       flex: 1;
+      display: grid;
+    }
+    .is-featured .media-frame :global(img) {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+    .is-featured .card-title {
+      font-size: clamp(2.5rem, 4.4vw, 4.25rem);
+    }
+    .is-featured .card-desc {
+      margin-top: 20px;
+      font-size: 1.25rem;
+      line-height: 1.55;
     }
     .is-featured .card-body {
-      padding: 32px;
+      padding: 40px;
       justify-content: space-between;
     }
     .is-featured .card-content {

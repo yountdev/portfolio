@@ -20,10 +20,11 @@ export const BANDS = [
 export const band = (score) =>
   BANDS.findLast((b) => score >= b.min)?.name ?? "fail";
 
-// "https://lotlegends.us" -> "lotlegends.us/"
+// "https://lotlegends.us" -> "lotlegends.us/"; the query is kept so the outlier
+// rerun loads the same page
 export const pageKey = (url) => {
   const u = new URL(url);
-  return `${u.host}${u.pathname}`;
+  return `${u.host}${u.pathname}${u.search}`;
 };
 
 // Core Web Vitals thresholds from web.dev: good up to `good`, poor above `poor`
