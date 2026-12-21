@@ -91,11 +91,14 @@ const ariaLabel = `Lighthouse scores for ${results
               {r.latest ? (
                 <>
                   <ul class="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
-                    {Object.entries(CATEGORIES).map(([id, label]) => {
+                    {Object.entries(CATEGORIES).map(([id, label], ci) => {
                       const score = r.latest?.scores[r.key][id] ?? 0;
                       const scoreBand = band(score);
                       return (
-                        <li class={`${scoreBand} font-mono`}>
+                        <li
+                          class={`${scoreBand} font-mono`}
+                          style={`--i: ${ri * 4 + ci}`}
+                        >
                           <span class="score text-3xl leading-none tabular-nums">
                             <span class="sr-only">{label}: </span>
                             {score}
@@ -117,7 +120,10 @@ const ariaLabel = `Lighthouse scores for ${results
                     })}
                   </ul>
                   {Object.keys(r.metrics).length > 0 && (
-                    <dl class="metrics relative mt-3 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-fg-subtle">
+                    <dl
+                      class="metrics relative mt-3 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-fg-subtle"
+                      style={`--i: ${ri * 4 + 4}`}
+                    >
                       {(Object.keys(METRICS) as (keyof typeof METRICS)[]).map(
                         (id) => {
                           const value = r.metrics[id];
@@ -189,6 +195,29 @@ const ariaLabel = `Lighthouse scores for ${results
   }
 </section>
 
+<script is:inline>
+  (() => {
+    const card = document.currentScript?.previousElementSibling;
+    if (
+      !card ||
+      !("IntersectionObserver" in window) ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    card.dataset.anim = "wait";
+    new IntersectionObserver(
+      (entries, observer) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+        requestAnimationFrame(() => {
+          card.dataset.anim = "run";
+        });
+      },
+      { threshold: 0.4 },
+    ).observe(card);
+  })();
+</script>
+
 <style>
   .lighthouse {
     --pass: #0cce6b;
@@ -213,20 +242,34 @@ const ariaLabel = `Lighthouse scores for ${results
   .fill {
     background: var(--tone);
   }
-  @keyframes grow {
-    from {
-      transform: scaleX(0);
-      transform-origin: left;
-    }
+  .score {
+    display: inline-block;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .fill {
-        animation: grow linear both;
-        animation-timeline: view();
-        animation-range: entry 20% entry 100%;
-      }
-    }
+
+  .lighthouse[data-anim] {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lighthouse[data-anim] .fill {
+    clip-path: inset(0 100% 0 0);
+  }
+  .lighthouse[data-anim] .score,
+  .lighthouse[data-anim] .metrics {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  .lighthouse[data-anim="run"] .fill {
+    clip-path: inset(0);
+    transition: clip-path 1100ms var(--ease);
+    transition-delay: calc(var(--i) * 70ms + 120ms);
+  }
+  .lighthouse[data-anim="run"] .score,
+  .lighthouse[data-anim="run"] .metrics {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 600ms ease-out,
+      transform 700ms var(--ease);
+    transition-delay: calc(var(--i) * 70ms);
   }
   .metric {
     cursor: default;
