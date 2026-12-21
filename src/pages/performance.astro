@@ -105,7 +105,7 @@ const baseSites = [
         href: `/projects/${p.id}`,
         key: pageKey(p.data.url),
       },
-      ...p.data.lighthouseUrls.map((url) => {
+      ...(p.data.lighthouseUrls ?? []).map((url) => {
         const pageUrl = new URL(url);
         const path = pageUrl.pathname.replace(/^\/+|\/+$/g, "") || "homepage";
         return {
@@ -165,7 +165,13 @@ const tracked: TrackedRow[] = baseSites.map((row) => {
 const latestRun = history.at(-1);
 const totalRuns = history.length;
 
-const siteLabelByKey = new Map(baseSites.map((s) => [s.key, s.shortLabel]));
+const siteLabelByKey = new Map([
+  ...baseSites.map((s): [string, string] => [s.key, s.shortLabel]),
+  ...projects.map((p): [string, string] => [
+    pageKey(`${siteOrigin}/projects/${p.id}/`),
+    `${p.data.title} (case study)`,
+  ]),
+]);
 
 const runHistoryLog = [...history].reverse().map((run) => {
   const entries = Object.entries(run.scores ?? {})
@@ -197,7 +203,7 @@ const runHistoryLog = [...history].reverse().map((run) => {
 
 const pipelineNodes = [
   {
-    title: "Deploy / 1st",
+    title: "Deploy or monthly",
     sub: "wait-for-deploy.sh",
     accent: false,
   },
@@ -866,7 +872,7 @@ const steps = [
     align-items: center;
     justify-content: center;
     gap: 6px;
-    min-width: 4.25ch;
+    min-width: 4rem;
     padding: 4px 8px;
     border-radius: 4px;
     font:
@@ -1009,6 +1015,15 @@ const steps = [
     border-top: 1px solid var(--line);
     max-height: 28rem;
     overflow-y: auto;
+    background:
+      linear-gradient(var(--surface) 30%, transparent) top / 100% 2rem no-repeat
+        local,
+      linear-gradient(transparent, var(--surface) 70%) bottom / 100% 2rem
+        no-repeat local,
+      linear-gradient(rgb(0 0 0 / 0.5), transparent) top / 100% 0.75rem
+        no-repeat scroll,
+      linear-gradient(transparent, rgb(0 0 0 / 0.5)) bottom / 100% 0.75rem
+        no-repeat scroll;
   }
   .history-list {
     display: flex;
