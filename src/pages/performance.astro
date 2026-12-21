@@ -107,7 +107,7 @@ const baseSites = [
         href: `/projects/${p.id}`,
         key: pageKey(p.data.url),
       },
-      ...(p.data.lighthouseUrls ?? []).map((url) => {
+      ...(p.data.lighthouseUrls ?? []).map((url, i) => {
         const pageUrl = new URL(url);
         const path = pageUrl.pathname.replace(/^\/+|\/+$/g, "") || "homepage";
         return {
@@ -115,7 +115,9 @@ const baseSites = [
           shortLabel: `${p.data.title} ${path}`,
           sublabel: `${pageUrl.host}/${path}`,
           child: true,
-          childLabel: `${path.charAt(0).toUpperCase()}${path.slice(1)} page`,
+          childLabel:
+            p.data.lighthouseLabels?.[i] ??
+            `${path.charAt(0).toUpperCase()}${path.slice(1)}`,
           href: `/projects/${p.id}`,
           key: pageKey(url),
         };
@@ -143,12 +145,12 @@ const tracked: TrackedRow[] = baseSites.map((row) => {
         ? `+${delta}`
         : delta < 0
           ? `${delta}`
-          : "steady";
+          : "+0";
   const deltaTone: TrackedRow["deltaTone"] =
     delta === null || delta === 0 ? "flat" : delta > 0 ? "up" : "down";
   const trendSummary =
     perfSeries.length >= 2
-      ? `Performance trend over ${perfSeries.length} runs: ${perfSeries.join(", ")} (${deltaLabel === "steady" ? "steady since previous run" : `${deltaLabel} since previous run`})`
+      ? `Performance trend over ${perfSeries.length} runs: ${perfSeries.join(", ")} (${deltaLabel} since previous run)`
       : perfSeries.length === 1
         ? `Performance across 1 recorded run: ${perfSeries[0]}`
         : null;
@@ -345,7 +347,7 @@ const steps = [
                         <span class="site-host">
                           {row.sublabel}
                           {tracked[i + 1]?.child && (
-                            <span class="site-tag">Landing page</span>
+                            <span class="site-tag">Landing</span>
                           )}
                         </span>
                       </a>
@@ -425,11 +427,9 @@ const steps = [
                       )}
                     </td>
                     <td class="num-col meta">
-                      {row.child && tracked[i - 1]?.tested === row.tested ? (
-                        <span class="text-fg-subtle">same run</span>
-                      ) : (
-                        (row.tested ?? "Pending")
-                      )}
+                      {row.child && tracked[i - 1]?.tested === row.tested
+                        ? null
+                        : (row.tested ?? "Pending")}
                     </td>
                   </tr>
                 ))}
@@ -450,7 +450,7 @@ const steps = [
                 <span class="site-host">
                   {row.sublabel}
                   {pages[pi + 1]?.child && (
-                    <span class="site-tag">Landing page</span>
+                    <span class="site-tag">Landing</span>
                   )}
                 </span>
               </a>
@@ -531,11 +531,9 @@ const steps = [
                     </span>
                   )}
                 </div>
-                <span class="meta">
-                  {row.child && pages[pi - 1]?.tested === row.tested
-                    ? "Same run"
-                    : `Tested ${row.tested ?? "Pending"}`}
-                </span>
+                {!(row.child && pages[pi - 1]?.tested === row.tested) && (
+                  <span class="meta">Tested {row.tested ?? "Pending"}</span>
+                )}
               </div>
               </div>
               ))}

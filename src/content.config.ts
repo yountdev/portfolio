@@ -16,6 +16,8 @@ const projectCollection = defineCollection({
       url: z.url(),
       // Extra pages audited by Lighthouse besides url
       lighthouseUrls: z.array(z.url()).default([]),
+      // Names for lighthouseUrls, in order, shown on /performance
+      lighthouseLabels: z.array(z.string()).default([]),
       cover: image(),
       hidden: z.boolean().optional(),
     }),
