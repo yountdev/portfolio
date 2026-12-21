@@ -277,7 +277,7 @@ const num = twoDigits(index + 1);
   @media (min-width: 1024px) {
     .project-card.is-featured {
       display: grid;
-      grid-template-columns: 7fr 5fr;
+      grid-template-columns: 3fr 2fr;
     }
     .is-featured .card-media {
       border-bottom: none;
@@ -285,9 +285,22 @@ const num = twoDigits(index + 1);
     }
     .is-featured .media-frame {
       flex: 1;
+      display: grid;
+    }
+    .is-featured .media-frame :global(img) {
+      height: 100%;
+      aspect-ratio: auto;
+    }
+    .is-featured .card-title {
+      font-size: clamp(2.5rem, 4.4vw, 4.25rem);
+    }
+    .is-featured .card-desc {
+      margin-top: 20px;
+      font-size: 1.25rem;
+      line-height: 1.55;
     }
     .is-featured .card-body {
-      padding: 32px;
+      padding: 40px;
       justify-content: space-between;
     }
     .is-featured .card-content {
