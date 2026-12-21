@@ -190,15 +190,19 @@ const perfScore = latestRun?.scores[key]?.performance;
                     <span>{h.text}</span>
                   </a>
                   {h.children.length > 0 && (
-                    <ol class="toc-children" data-toc-children={h.slug} aria-label={`${h.text} subsections`} hidden>
-                      {h.children.map((child, ci) => (
-                        <li style={`--n: ${ci}`}>
+                    <div class="toc-collapse" data-toc-children={h.slug} inert>
+                    <div class="toc-collapse-inner">
+                    <ol class="toc-children" aria-label={`${h.text} subsections`}>
+                      {h.children.map((child) => (
+                        <li>
                           <a href={`#${child.slug}`} data-toc-link={child.slug} data-toc-parent={h.slug} title={child.text}>
                             <span>{child.text}</span>
                           </a>
                         </li>
                       ))}
                     </ol>
+                    </div>
+                    </div>
                   )}
                 </li>
               ))}
@@ -406,8 +410,8 @@ const perfScore = latestRun?.scores[key]?.performance;
     if (links.length === 0) return;
 
     const map = new Map<string, HTMLAnchorElement>();
-    const childLists = new Map<string, HTMLOListElement>();
-    for (const list of document.querySelectorAll<HTMLOListElement>("[data-toc-children]")) {
+    const childLists = new Map<string, HTMLElement>();
+    for (const list of document.querySelectorAll<HTMLElement>("[data-toc-children]")) {
       if (list.dataset.tocChildren) childLists.set(list.dataset.tocChildren, list);
     }
     const targets: HTMLElement[] = [];
@@ -430,7 +434,11 @@ const perfScore = latestRun?.scores[key]?.performance;
         if (id === slug || id === parentSlug) link.setAttribute("data-active", "true");
         else link.removeAttribute("data-active");
       }
-      for (const [id, list] of childLists) list.hidden = id !== parentSlug;
+      for (const [id, list] of childLists) {
+        const open = id === parentSlug;
+        list.toggleAttribute("data-open", open);
+        list.toggleAttribute("inert", !open);
+      }
     };
 
     const update = () => {
@@ -753,34 +761,24 @@ const perfScore = latestRun?.scores[key]?.performance;
     padding-left: 12px;
     border-left: 1px solid var(--line);
   }
-  .toc-children[hidden] {
-    display: none;
+  .toc-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  .toc-collapse[data-open] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .toc-collapse-inner {
+    min-height: 0;
+    overflow: hidden;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .toc-children:not([hidden]) > li {
-      animation: toc-item-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: calc(var(--n, 0) * 55ms + 60ms);
-    }
-    @supports (interpolate-size: allow-keywords) {
-      .toc-children {
-        interpolate-size: allow-keywords;
-        overflow: clip;
-      }
-      .toc-children:not([hidden]) {
-        animation: toc-grow 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
-      }
-    }
-  }
-  @keyframes toc-item-in {
-    from {
-      opacity: 0;
-      transform: translateX(-6px);
-    }
-  }
-  @keyframes toc-grow {
-    from {
-      height: 0;
-      margin-bottom: 0;
+    .toc-collapse {
+      transition:
+        grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 220ms ease;
     }
   }
   .toc-list .toc-children a {
