@@ -57,7 +57,6 @@ jobs:
               echo "Skipping hidden project $f"
               continue
             fi
-            urls+=(--url="$SITE/projects/$(basename "$f" .mdx)/")
             client=$(awk '/^---[[:space:]]*$/ { if (++n == 2) exit } n == 1 && sub(/^url:[[:space:]]*/, "") { gsub(/"/, ""); print }' "$f")
             [ -n "$client" ] && urls+=(--url="$client")
             extras=$(awk '/^---[[:space:]]*$/ { if (++n == 2) exit } n == 1 && sub(/^lighthouseUrls:[[:space:]]*/, "") { print }' "$f")
