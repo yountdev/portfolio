@@ -1,0 +1,2185 @@
+[
+  {
+    "sha": "16ebe1ad61c1d962dba4c209dfb3534ec8c3e41d",
+    "date": "2026-12-15T21:00:57.102Z",
+    "event": "push",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 443,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 73,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 95,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 44,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 151,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 44,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 196,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-17T00:40:00.000Z",
+        "certDaysLeft": 32,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 337,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 50,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 189,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 44,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "0b1576a51ae23ae38dd909471c0c0fccf0a235e6",
+    "date": "2026-12-15T21:06:29.365Z",
+    "event": "push",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 302,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 73,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 186,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 44,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 209,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 44,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 306,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-17T00:40:00.000Z",
+        "certDaysLeft": 32,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 724,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 50,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 318,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 44,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "0b1576a51ae23ae38dd909471c0c0fccf0a235e6",
+    "date": "2026-12-16T04:58:55.429Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 396,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 73,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 435,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 44,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 492,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 44,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 362,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-17T00:40:00.000Z",
+        "certDaysLeft": 31,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 478,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 50,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 332,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 44,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "0b1576a51ae23ae38dd909471c0c0fccf0a235e6",
+    "date": "2026-12-16T16:58:54.858Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 443,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 72,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 327,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 43,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 427,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 43,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 464,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-17T00:40:00.000Z",
+        "certDaysLeft": 31,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 504,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 49,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 333,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 43,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "74ce728b2df9af8f471200534ac1b384ebb70fa9",
+    "date": "2026-12-16T20:23:24.631Z",
+    "event": "push",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 372,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 72,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 188,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 43,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 201,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 43,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 252,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-17T00:40:00.000Z",
+        "certDaysLeft": 31,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 411,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 49,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 261,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 43,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "74ce728b2df9af8f471200534ac1b384ebb70fa9",
+    "date": "2026-12-17T05:00:29.079Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 227,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 72,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 149,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 43,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 277,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 43,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 340,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-17T00:40:00.000Z",
+        "certDaysLeft": 30,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 483,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 49,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 265,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 43,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "74ce728b2df9af8f471200534ac1b384ebb70fa9",
+    "date": "2026-12-17T16:58:41.736Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 348,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 71,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 422,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 42,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 241,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 42,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 167,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-17T00:40:00.000Z",
+        "certDaysLeft": 30,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 179,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 48,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 159,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 42,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "74ce728b2df9af8f471200534ac1b384ebb70fa9",
+    "date": "2026-12-18T05:01:35.610Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 451,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 71,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 277,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 42,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 261,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 42,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 271,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-17T00:40:00.000Z",
+        "certDaysLeft": 29,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 499,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 48,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 298,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 42,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "74ce728b2df9af8f471200534ac1b384ebb70fa9",
+    "date": "2026-12-18T16:54:00.479Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 305,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 70,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 110,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 41,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 97,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 41,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 136,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-17T00:40:00.000Z",
+        "certDaysLeft": 29,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 138,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 47,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 119,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 41,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "299930122a7b419f45d19a39df1615d9318d8cfa",
+    "date": "2026-12-19T01:40:52.593Z",
+    "event": "push",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 399,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 70,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 114,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 41,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 130,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 41,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 277,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-17T00:40:00.000Z",
+        "certDaysLeft": 28,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 422,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 47,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 167,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 41,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "299930122a7b419f45d19a39df1615d9318d8cfa",
+    "date": "2026-12-19T04:55:10.761Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 381,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 70,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 151,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 41,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 136,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 41,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 337,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-17T00:40:00.000Z",
+        "certDaysLeft": 28,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 178,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 47,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 318,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 41,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "299930122a7b419f45d19a39df1615d9318d8cfa",
+    "date": "2026-12-19T16:53:27.562Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 354,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 69,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 186,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 40,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 317,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 40,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 85,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-17T00:40:00.000Z",
+        "certDaysLeft": 28,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 440,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 46,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 331,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 40,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "299930122a7b419f45d19a39df1615d9318d8cfa",
+    "date": "2026-12-20T04:55:58.087Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 230,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 69,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 144,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 40,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 251,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 40,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 294,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-17T00:40:00.000Z",
+        "certDaysLeft": 27,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 495,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 46,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 350,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 40,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "299930122a7b419f45d19a39df1615d9318d8cfa",
+    "date": "2026-12-20T17:16:49.558Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 802,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 68,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 257,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 39,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 261,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 39,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 262,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-03-20T14:44:42.000Z",
+        "certDaysLeft": 89,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 450,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 45,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 304,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 39,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "6f7e2b5fc15076862935daf484556e3ba6bf191a",
+    "date": "2026-12-20T23:48:08.859Z",
+    "event": "push",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 476,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 68,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 496,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 39,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 478,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 39,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 475,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-03-20T14:44:42.000Z",
+        "certDaysLeft": 89,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "offroast.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 424,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-12T23:29:13.000Z",
+        "certDaysLeft": 53,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 926,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 45,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 515,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 39,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "3155207b8af156e1cdbb83425489776446ee82db",
+    "date": "2026-12-21T00:20:14.845Z",
+    "event": "push",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 373,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 68,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 228,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 39,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 371,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 39,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 318,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-03-20T14:44:42.000Z",
+        "certDaysLeft": 89,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "offroast.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 440,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-12T23:29:13.000Z",
+        "certDaysLeft": 53,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 616,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 45,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 284,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 39,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "3de896216e77a290e17808274836bffe8ff6119a",
+    "date": "2026-12-21T00:24:12.334Z",
+    "event": "push",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 747,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 68,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "hcsoe-newsletter-project.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 593,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 39,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "king-of-hearts.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 700,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 39,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 585,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-03-20T14:44:42.000Z",
+        "certDaysLeft": 89,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "offroast.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 697,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-12T23:29:13.000Z",
+        "certDaysLeft": 53,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 683,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 45,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "pools-by-trinity.vercel.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 679,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-01-29T11:46:09.000Z",
+        "certDaysLeft": 39,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "27cdbad578beb809df049a422d228e087791aeb9",
+    "date": "2026-12-21T01:31:25.065Z",
+    "event": "push",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 692,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 68,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 303,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-03-20T14:44:42.000Z",
+        "certDaysLeft": 89,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "offroast.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 420,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-12T23:29:13.000Z",
+        "certDaysLeft": 53,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 394,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 45,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "threadshot.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 454,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-24T17:21:50.000Z",
+        "certDaysLeft": 65,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "27cdbad578beb809df049a422d228e087791aeb9",
+    "date": "2026-12-21T05:17:38.521Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 605,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 68,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 179,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-03-20T14:44:42.000Z",
+        "certDaysLeft": 89,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "offroast.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 345,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-12T23:29:13.000Z",
+        "certDaysLeft": 53,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 290,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 45,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "threadshot.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 485,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-24T17:21:50.000Z",
+        "certDaysLeft": 65,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "27cdbad578beb809df049a422d228e087791aeb9",
+    "date": "2026-12-21T17:01:57.303Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 654,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 67,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 120,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-03-20T14:44:42.000Z",
+        "certDaysLeft": 88,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "offroast.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 413,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-12T23:29:13.000Z",
+        "certDaysLeft": 53,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 254,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 44,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "threadshot.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 650,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-24T17:21:50.000Z",
+        "certDaysLeft": 65,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "27cdbad578beb809df049a422d228e087791aeb9",
+    "date": "2026-12-22T05:07:24.761Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 518,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 67,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 479,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-03-20T14:44:42.000Z",
+        "certDaysLeft": 88,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "offroast.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 713,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-20T01:09:47.000Z",
+        "certDaysLeft": 59,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 776,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 44,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "threadshot.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 453,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-24T17:21:50.000Z",
+        "certDaysLeft": 64,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "27cdbad578beb809df049a422d228e087791aeb9",
+    "date": "2026-12-22T17:05:30.525Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 349,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 66,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 126,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-03-20T14:44:42.000Z",
+        "certDaysLeft": 87,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "offroast.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 532,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-20T01:09:47.000Z",
+        "certDaysLeft": 59,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 516,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 43,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "threadshot.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 470,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-24T17:21:50.000Z",
+        "certDaysLeft": 64,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "27cdbad578beb809df049a422d228e087791aeb9",
+    "date": "2026-12-23T05:08:05.352Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 384,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 66,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 147,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-03-20T14:44:42.000Z",
+        "certDaysLeft": 87,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "offroast.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 515,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-20T01:09:47.000Z",
+        "certDaysLeft": 58,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 683,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 43,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "threadshot.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 432,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-24T17:21:50.000Z",
+        "certDaysLeft": 63,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "27cdbad578beb809df049a422d228e087791aeb9",
+    "date": "2026-12-23T17:05:00.900Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 1015,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 65,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 196,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-03-20T14:44:42.000Z",
+        "certDaysLeft": 86,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "offroast.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 904,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-20T01:09:47.000Z",
+        "certDaysLeft": 58,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 573,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 42,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "threadshot.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 530,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-24T17:21:50.000Z",
+        "certDaysLeft": 63,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "27cdbad578beb809df049a422d228e087791aeb9",
+    "date": "2026-12-24T05:10:12.124Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 435,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 65,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 256,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-03-20T14:44:42.000Z",
+        "certDaysLeft": 86,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "offroast.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 498,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-20T01:09:47.000Z",
+        "certDaysLeft": 57,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 508,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 42,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "threadshot.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 509,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-24T17:21:50.000Z",
+        "certDaysLeft": 62,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "27cdbad578beb809df049a422d228e087791aeb9",
+    "date": "2026-12-24T17:02:16.053Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 229,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 64,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 185,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-03-20T14:44:42.000Z",
+        "certDaysLeft": 85,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "offroast.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 363,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-20T01:09:47.000Z",
+        "certDaysLeft": 57,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 410,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 41,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "threadshot.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 474,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-24T17:21:50.000Z",
+        "certDaysLeft": 62,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "27cdbad578beb809df049a422d228e087791aeb9",
+    "date": "2026-12-25T05:12:51.490Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 499,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 64,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 299,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-03-20T14:44:42.000Z",
+        "certDaysLeft": 85,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "offroast.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 529,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-20T01:09:47.000Z",
+        "certDaysLeft": 56,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 339,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 41,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "threadshot.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 460,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-24T17:21:50.000Z",
+        "certDaysLeft": 61,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "27cdbad578beb809df049a422d228e087791aeb9",
+    "date": "2026-12-25T21:22:18.786Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 209,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 63,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 72,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-03-20T14:44:42.000Z",
+        "certDaysLeft": 84,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "offroast.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 308,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-20T01:09:47.000Z",
+        "certDaysLeft": 56,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 193,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 40,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "threadshot.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 237,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-24T17:21:50.000Z",
+        "certDaysLeft": 60,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  },
+  {
+    "sha": "27cdbad578beb809df049a422d228e087791aeb9",
+    "date": "2026-12-26T11:03:23.835Z",
+    "event": "schedule",
+    "checks": {
+      "yount.dev/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 350,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-27T15:58:00.000Z",
+        "certDaysLeft": 63,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "lotlegends.us/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 136,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-03-20T14:44:42.000Z",
+        "certDaysLeft": 84,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "offroast.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 481,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-20T01:09:47.000Z",
+        "certDaysLeft": 55,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      },
+      "alysonnicole.photography/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 491,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-04T09:43:52.000Z",
+        "certDaysLeft": 39,
+        "certIssuer": "Let's Encrypt",
+        "retried": false,
+        "error": null
+      },
+      "threadshot.app/": {
+        "ok": true,
+        "status": 200,
+        "latencyMs": 373,
+        "tlsVersion": "TLSv1.3",
+        "certValid": true,
+        "certValidTo": "2027-02-24T17:21:50.000Z",
+        "certDaysLeft": 60,
+        "certIssuer": "Google Trust Services",
+        "retried": false,
+        "error": null
+      }
+    }
+  }
+]
